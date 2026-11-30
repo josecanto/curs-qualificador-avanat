@@ -9,15 +9,15 @@ descripcio: Models de càlcul, Números ID, qualificació per criteris, mínims 
 
 ## 1 · Automatitzar és fer explícites les decisions
 
-En Carles cursa PXSI I a distància. Per a la **CE1** ha fet tres pràctiques de programació:
+En Carles cursa Informàtica I a distància. Per a la **CE3** (programació) ha fet tres pràctiques:
 
 | ID a Aules | Pràctica | Nota |
 |---|---|---|
-| `CE1_P1` | Calculadora de despeses (setmana 3) | 4 |
-| `CE1_P2` | Gestor de notes amb llistes (setmana 7) | 6 |
-| `CE1_PFINAL` | Joc de preguntes amb fitxers (setmana 12) | 8 |
+| `CE3_P1` | Calculadora de despeses (setmana 3) | 4 |
+| `CE3_P2` | Gestor de notes amb llistes (setmana 7) | 6 |
+| `CE3_PFINAL` | Joc de preguntes amb fitxers (setmana 12) | 8 |
 
-> ✋ **Quina nota reflecteix millor el grau d'assoliment de la CE1, i per què?** Doneu una lògica, no només una xifra.
+> ✋ **Quina nota reflecteix millor el grau d'assoliment de la CE3, i per què?** Doneu una lògica, no només una xifra.
 
 Hi ha tres respostes defensables:
 
@@ -48,19 +48,19 @@ Hi ha tres respostes defensables:
 **Acumulatiu**
 
 ```
-=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 ```
 
 **Evolutiu**: si la pràctica final té nota, val la final; si no, la segona.
 
 ```
-=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])
+=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 **Suficiència**: la final, si la mitjana de les anteriors arriba a 5.
 
 ```
-=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])
+=if(average([[CE3_P1]];[[CE3_P2]])>=5;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 ### Un exemple complet en FP
@@ -87,24 +87,24 @@ Cada ítem que apareix en una fórmula necessita un **Número ID**, entre claud�
 
 | Element | ID | Exemple |
 |---|---|---|
-| Competència específica | `CE1` | PXSI I, ESPA |
+| Competència específica | `CE1` | Informàtica I, ESPA |
 | Resultat d'aprenentatge | `RA4` | AFI |
 | Criteri d'una CE | `CA1_3` | Criteri 1.3 |
 | Criteri d'un RA | `RA4_E` | Criteri 4.e) |
-| Evidència | `CE1_P2` · `RA4_FINAL` | Pràctica 2 · dossier final |
+| Evidència | `CE3_P2` · `RA4_FINAL` | Pràctica 2 · dossier final |
 
 > ⚠ **Majúscules i guió baix; sense espais, accents ni punts** (`CA1.3` no és un bon ID). Dissenyeu la nomenclatura en paper abans de crear els ítems.
 
 ## 4 · Qualificar per criteris
 
-Una tasca sol evidenciar diversos criteris. La pràctica final d'en Carles evidencia el 1.2 (resoldre el problema), el 1.3 (programar i validar l'aplicació) i el 1.4 (respectar les llicències). Si només li posem un 8 global, no sabem si ha fallat en les llicències.
+Una tasca sol evidenciar diversos criteris. La pràctica final d'en Carles evidencia el 3.1 (identificar l'estructura del programa), el 3.2 (usar la sintaxi del llenguatge) i el 3.3 (elaborar el programa, provar-lo i depurar-lo). Si només li posem un 8 global, no sabem si ha fallat en la depuració.
 
 La solució són els **ítems manuals**: columnes del qualificador no vinculades a cap activitat. Podeu crear-ne una per criteri i calcular la competència a partir d'elles.
 
 **Una CE com a mitjana dels seus criteris**
 
 ```
-=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
+=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 ```
 
 **Un RA amb criteris que no pesen igual** (es dona més pes a emplenar el model, 4.e)
@@ -117,7 +117,7 @@ La solució són els **ítems manuals**: columnes del qualificador no vinculades
 
 ### Altres usos dels ítems manuals
 
-- **Progrés:** `=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)`
+- **Progrés:** `=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)`
 - **Ajust professional** limitat a un punt, documentat i visible.
 - **Control** (ocults a l'alumnat): percentatge de lliuraments, dispersió entre grups.
 
@@ -192,7 +192,7 @@ Cada comparació val 1 si la tasca té nota: dues de quatre dona un 5.
 
 ## 7 · Què mostrar i què amagar
 
-Si qualifiqueu per criteris, PXSI I té 20 criteris i l'àmbit d'ESPA més de 40. Mostrar-ho tot no és transparència: és sobrecàrrega.
+Si qualifiqueu per criteris, Informàtica I té 13 criteris i l'àmbit d'ESPA més de 40. Mostrar-ho tot no és transparència: és sobrecàrrega.
 
 | ✓ Mostrar a l'alumnat | ⊘ Amagar (només docent) |
 |---|---|

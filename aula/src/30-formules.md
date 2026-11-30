@@ -4,7 +4,7 @@ nav: Guia de fórmules
 kicker: Referència
 titol: Guia de fórmules per a Aules
 lead: Com s'escriuen les fórmules al qualificador d'Aules, les tres regles que eviten quasi tots els errors i les fórmules del taller llestes per a copiar.
-descripcio: Sintaxi d'Aules, errors típics i les fórmules del taller per a PXSI I, AFI i ESPA, comprovades i llestes per a copiar.
+descripcio: Sintaxi d'Aules, errors típics i les fórmules del taller per a Informàtica I, AFI i ESPA, comprovades i llestes per a copiar.
 ---
 
 ## 1 · Com és una fórmula d'Aules
@@ -27,12 +27,12 @@ descripcio: Sintaxi d'Aules, errors típics i les fórmules del taller per a PXS
 |---|---|---|
 | `average(a;b;…)` | Mitjana | `average([[CA1_1]];[[CA1_2]])` |
 | `sum(a;b;…)` | Suma | `sum([[CE2_T1]];[[CE2_T2]])` |
-| `max(a;b;…)` | El valor més alt | `max([[CE1_P1]];[[CE1_P2]])` |
+| `max(a;b;…)` | El valor més alt | `max([[CE3_P1]];[[CE3_P2]])` |
 | `min(a;b;…)` | El valor més baix | `min([[RA1]];[[RA2]];[[RA3]])` |
 | `round(x;d)` | Arredoneix a *d* decimals | `round([[RA4]];1)` |
 | `if(cond;a;b)` | Si la condició es compleix, *a*; si no, *b* | `if([[RA5]]>=5;[[RA5]];0)` |
 | `and(c1;c2;…)` | Cert si es compleixen totes | `and([[CE8]]>=4;[[CE9]]>=4)` |
-| `or(c1;c2;…)` | Cert si se'n compleix alguna | `or([[CE1_P1]]>0;[[CE1_P2]]>0)` |
+| `or(c1;c2;…)` | Cert si se'n compleix alguna | `or([[CE3_P1]]>0;[[CE3_P2]]>0)` |
 
 **Comparadors:** `>`, `<`, `>=`, `<=`, `==` (igual). Una comparació val 1 si és certa i 0 si és falsa; això permet comptar coses, com les tasques lliurades.
 
@@ -56,7 +56,7 @@ Els decimals podeu escriure'ls amb coma (`0,7`); el punt (`0.7`) també s'accept
 Una tasca sense qualificar compta com a 0 dins de la fórmula. Per a preguntar «té nota?», useu `[[X]]>0`:
 
 ```
-=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])
+=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 Si totes les notes que usa la fórmula estan buides, el resultat també queda buit.
@@ -73,52 +73,52 @@ Aules fa les comparacions **abans** que les sumes i les restes. `[[A]]-[[B]]>2` 
 
 Totes s'han comprovat amb el motor de càlcul de Moodle i valors de prova. Els **pesos** són exemples: substituïu-los pels de la vostra programació.
 
-### Batxillerat · PXSI I
+### Batxillerat · Informàtica I
 
 **Una CE com a mitjana dels seus criteris**
 
 ```
-=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
+=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 ```
 
-**Nota de la matèria** (CE1 35 %, CE2 20 %, CE3 15 %, CE4 20 %, CE5 10 %)
+**Nota de la matèria** (CE1 25 %, CE2 30 %, CE3 30 %, CE4 15 %)
 
 ```
-=[[CE1]]*0,35+[[CE2]]*0,2+[[CE3]]*0,15+[[CE4]]*0,2+[[CE5]]*0,1
+=[[CE1]]*0,25+[[CE2]]*0,3+[[CE3]]*0,3+[[CE4]]*0,15
 ```
 
 **Acumulatiu**
 
 ```
-=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 ```
 
 **Evolutiu**
 
 ```
-=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])
+=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 **Suficiència**
 
 ```
-=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])
+=if(average([[CE3_P1]];[[CE3_P2]])>=5;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 **Millor de tres pràctiques**
 
 ```
-=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 ```
 
 **Progrés** i **progrés normalitzat**
 
 ```
-=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
+=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)
 ```
 
 ```
-=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)
+=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)
 ```
 
 ### FP · AFI · Gestió de la documentació jurídica i empresarial

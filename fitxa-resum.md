@@ -7,7 +7,7 @@
 
 | Ensenyament | Categories | Ítems |
 |---|---|---|
-| Batxillerat · PXSI I | `CE1`–`CE5` | Criteris `CA1_1`…`CA5_4` i evidències `CE1_P1`… |
+| Batxillerat · Informàtica I | `CE1`–`CE4` | Criteris `CA1_1`…`CA4_3` i evidències `CE3_P1`… |
 | FP · AFI · GDJE | `RA1`–`RA5` | Criteris `RA1_A`…`RA5_K` i evidències `RA4_T1`… |
 | ESPA · ACT mòdul IV | `CE1`–`CE11` | Criteris del nivell II `CA1_1`…`CA11_4` |
 
@@ -22,7 +22,7 @@ Les tasques són **evidències** de criteris, no unitats d'avaluació.
 | Suficiència | La final, si abans hi ha un mínim (≥ 5) | 8 |
 
 ## 3. Números ID
-- `CE1`, `RA4` per a les categories; `CA1_3`, `RA4_E` per als criteris; `CE1_PFINAL`, `RA4_T2` per a les evidències.
+- `CE1`, `RA4` per a les categories; `CA1_3`, `RA4_E` per als criteris; `CE3_PFINAL`, `RA4_T2` per a les evidències.
 - Majúscules i guió baix; sense espais, accents ni punts.
 - Claudàtors **dobles** només dins de la fórmula: `[[CA1_3]]`.
 
@@ -31,8 +31,8 @@ Les tasques són **evidències** de criteris, no unitats d'avaluació.
 
 | Decisió | Fórmula per a Aules |
 |---|---|
-| CE a partir dels criteris | `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])` |
-| Última evidència | `=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])` |
+| CE a partir dels criteris | `=average([[CA3_1]];[[CA3_2]];[[CA3_3]])` |
+| Última evidència | `=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])` |
 | Mòdul FP amb mínim per RA | `=if(min([[RA1]];…;[[RA5]])>=5;ponderada;min(4;ponderada))` |
 | Compensació amb llindar | `=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))` |
 | Percentatge de lliuraments | `=(([[T1]]>0)+([[T2]]>0)+([[T3]]>0)+([[T4]]>0))/4*10` |

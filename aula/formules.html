@@ -216,7 +216,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <tr>
 <td><code>max(a;b;…)</code></td>
 <td>El valor més alt</td>
-<td><code>max([[CE1_P1]];[[CE1_P2]])</code></td>
+<td><code>max([[CE3_P1]];[[CE3_P2]])</code></td>
 </tr>
 <tr>
 <td><code>min(a;b;…)</code></td>
@@ -241,7 +241,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <tr>
 <td><code>or(c1;c2;…)</code></td>
 <td>Cert si se'n compleix alguna</td>
-<td><code>or([[CE1_P1]]&gt;0;[[CE1_P2]]&gt;0)</code></td>
+<td><code>or([[CE3_P1]]&gt;0;[[CE3_P2]]&gt;0)</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -274,7 +274,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p>Els decimals podeu escriure'ls amb coma (<code>0,7</code>); el punt (<code>0.7</code>) també s'accepta.</p>
 <h3>2. Una nota buida val 0</h3>
 <p>Una tasca sense qualificar compta com a 0 dins de la fórmula. Per a preguntar «té nota?», useu <code>[[X]]&gt;0</code>:</p>
-<pre><code>=if([[CE1_PFINAL]]&gt;0;[[CE1_PFINAL]];[[CE1_P2]])
+<pre><code>=if([[CE3_PFINAL]]&gt;0;[[CE3_PFINAL]];[[CE3_P2]])
 </code></pre>
 <p>Si totes les notes que usa la fórmula estan buides, el resultat també queda buit.</p>
 <h3>3. Poseu parèntesis a les comparacions</h3>
@@ -296,29 +296,29 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </section>
 <section class="card" id="4-les-formules-del-taller"><h2><span class="num">4</span>Les fórmules del taller</h2>
 <p>Totes s'han comprovat amb el motor de càlcul de Moodle i valors de prova. Els <strong>pesos</strong> són exemples: substituïu-los pels de la vostra programació.</p>
-<h3>Batxillerat · PXSI I</h3>
+<h3>Batxillerat · Informàtica I</h3>
 <p><strong>Una CE com a mitjana dels seus criteris</strong></p>
-<pre><code>=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
+<pre><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 </code></pre>
-<p><strong>Nota de la matèria</strong> (CE1 35 %, CE2 20 %, CE3 15 %, CE4 20 %, CE5 10 %)</p>
-<pre><code>=[[CE1]]*0,35+[[CE2]]*0,2+[[CE3]]*0,15+[[CE4]]*0,2+[[CE5]]*0,1
+<p><strong>Nota de la matèria</strong> (CE1 25 %, CE2 30 %, CE3 30 %, CE4 15 %)</p>
+<pre><code>=[[CE1]]*0,25+[[CE2]]*0,3+[[CE3]]*0,3+[[CE4]]*0,15
 </code></pre>
 <p><strong>Acumulatiu</strong></p>
-<pre><code>=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+<pre><code>=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 </code></pre>
 <p><strong>Evolutiu</strong></p>
-<pre><code>=if([[CE1_PFINAL]]&gt;0;[[CE1_PFINAL]];[[CE1_P2]])
+<pre><code>=if([[CE3_PFINAL]]&gt;0;[[CE3_PFINAL]];[[CE3_P2]])
 </code></pre>
 <p><strong>Suficiència</strong></p>
-<pre><code>=if(average([[CE1_P1]];[[CE1_P2]])&gt;=5;[[CE1_PFINAL]];[[CE1_P2]])
+<pre><code>=if(average([[CE3_P1]];[[CE3_P2]])&gt;=5;[[CE3_PFINAL]];[[CE3_P2]])
 </code></pre>
 <p><strong>Millor de tres pràctiques</strong></p>
-<pre><code>=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+<pre><code>=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 </code></pre>
 <p><strong>Progrés</strong> i <strong>progrés normalitzat</strong></p>
-<pre><code>=if(and([[CE1_P1]]&gt;0;[[CE1_PFINAL]]&gt;0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
+<pre><code>=if(and([[CE3_P1]]&gt;0;[[CE3_PFINAL]]&gt;0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)
 </code></pre>
-<pre><code>=if(and([[CE1_P1]]&gt;0;[[CE1_PFINAL]]&gt;0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)
+<pre><code>=if(and([[CE3_P1]]&gt;0;[[CE3_PFINAL]]&gt;0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)
 </code></pre>
 <h3>FP · AFI · Gestió de la documentació jurídica i empresarial</h3>
 <p><strong>Un RA a partir dels seus criteris amb pesos</strong></p>
@@ -407,7 +407,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </section>
 </main>
 <nav class="pager" aria-label="Material anterior i següent"><a href="sessio-2.html"><small>← Anterior</small><b>Sessió 2</b></a><a class="next" href="referents.html"><small>Següent →</small><b>Referents d&#x27;avaluació</b></a></nav>
-<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (Informàtica I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
 <script>
 (function(){
   // Botó «Copia» a les fórmules

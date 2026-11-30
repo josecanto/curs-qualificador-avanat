@@ -4,7 +4,7 @@
 
 Aquest document és el text que cal dir, diapositiva per diapositiva, amb el temps de cada tram, per a les dues sessions síncrones. Les frases en cita (`>`) són per a dir en veu alta. El text en *cursiva i claudàtors* són accions teues: què cliques, què mostres, què demanes al xat. Les línies que comencen per ⚠ són avisos per a tu. Les diapositives es numeren per sessió: **1.4** és la diapositiva 4 de la Sessió 1.
 
-Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació, Xarxes i Sistemes Informàtics I), **FP** (CFGS Administració i Finances, mòdul de Gestió de la documentació jurídica i empresarial) i **ESPA** (àmbit cientificotecnològic, mòdul IV). Teniu les competències, els resultats d'aprenentatge i els criteris literals a `normativa/`. Les fórmules estan en sintaxi d'Aules i s'han comprovat amb el motor de Moodle (Annex A de `guio-formador.md`).
+Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica I), **FP** (CFGS Administració i Finances, mòdul de Gestió de la documentació jurídica i empresarial) i **ESPA** (àmbit cientificotecnològic, mòdul IV). Teniu les competències, els resultats d'aprenentatge i els criteris literals a `normativa/`. Les fórmules estan en sintaxi d'Aules i s'han comprovat amb el motor de Moodle (Annex A de `guio-formador.md`).
 
 ## Resum de temps
 
@@ -32,7 +32,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 1. Obri la sala de Teams 2 minuts abans, amb una pantalla de benvinguda.
 2. Pestanyes: presentació, Aules (curs de proves) i, a la Sessió 1, el formulari del qüestionari inicial amb els resultats.
 3. Sessió 1: el qualificador per unitats obert però minimitzat (`captures/s1-01-qualificador-mal-dissenyat.png` com a pla B).
-4. Sessió 2: els cursos de proves organitzats per CE (PXSI I, ESPA) i per RA (AFI), amb els estudiants de prova (en Carles, la Rosa) i la còpia de seguretat per a restaurar.
+4. Sessió 2: els cursos de proves organitzats per CE (Informàtica I, ESPA) i per RA (AFI), amb els estudiants de prova (en Carles, la Rosa) i la còpia de seguretat per a restaurar.
 5. Activa la gravació.
 
 **Pla B si cau Aules:** continua amb les diapositives i les captures; penja la demostració gravada al curs.
@@ -117,15 +117,15 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 **Objectiu:** provocar la discrepància entre les respostes.
 
-> Mireu estes dades. Són tres pràctiques de programació d'un alumne de 1r de Batxillerat, a la matèria de Programació, Xarxes i Sistemes Informàtics I. Totes tres aporten evidències de la competència específica 1: resoldre problemes desenvolupant programari.
+> Mireu estes dades. Són tres pràctiques de programació d'un alumne de 1r de Batxillerat, a la matèria d'Informàtica I. Totes tres aporten evidències de la competència específica 3: analitzar problemes i resoldre'ls dissenyant i implementant programes.
 
-| Evidència de CE1 | Nota |
+| Evidència de CE3 | Nota |
 |---|---|
 | Pràctica 1 | 4 |
 | Pràctica 2 | 6 |
 | Pràctica final | 8 |
 
-> Quina nota té en la competència específica 1?
+> Quina nota té en la competència específica 3?
 
 *[Pausa. Apareixeran «la mitjana: 6» i «un 8, perquè és l'última evidència».]*
 
@@ -143,7 +143,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 *[Pausa. Resposta esperada: sí, i ha millorat molt.]*
 
-> Però si fem la mitjana, el sistema diu un 6. El seu grau d'assoliment actual de la CE1 està molt més a prop del 8. **La mitjana no mesura el progrés: mesura el passat.** Dona el mateix pes als errors del principi que a l'evidència final.
+> Però si fem la mitjana, el sistema diu un 6. El seu grau d'assoliment actual de la CE3 està molt més a prop del 8. **La mitjana no mesura el progrés: mesura el passat.** Dona el mateix pes als errors del principi que a l'evidència final.
 
 ## Diapositiva 1.8 · Tres conseqüències (0:30 – 0:35 · 5 min)
 
@@ -203,7 +203,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 |---|---|---|
 | Què s'avalua | Competències específiques | Resultats d'aprenentatge |
 | Com es concreta | Criteris d'avaluació | Criteris d'avaluació |
-| Exemple | PXSI I: 5 CE i 20 criteris · ESPA ACT: 11 CE | AFI, GDJE: 5 RA amb criteris a)–k) |
+| Exemple | Informàtica I: 4 CE i 13 criteris · ESPA ACT: 11 CE | AFI, GDJE: 5 RA amb criteris a)–k) |
 
 > Estes són les unitats reals d'avaluació. No les tasques ni els temes.
 
@@ -217,7 +217,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 > Fragmenta l'aprenentatge, no diu quin criteri falla, penalitza el progrés i no està alineat amb la normativa d'avaluació.
 
-> El model per referents organitza el qualificador per competències específiques o per resultats d'aprenentatge. Les tasques no són el centre: són **evidències** de criteris. Una pràctica de programació no és una nota; és una prova del grau d'assoliment dels criteris 1.2, 1.3 i 1.4.
+> El model per referents organitza el qualificador per competències específiques o per resultats d'aprenentatge. Les tasques no són el centre: són **evidències** de criteris. Una pràctica de programació no és una nota; és una prova del grau d'assoliment dels criteris 3.1, 3.2 i 3.3.
 
 | Model tradicional | Model per referents |
 |---|---|
@@ -391,15 +391,15 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 **Objectiu:** posar el grup davant una decisió que normalment no es pren.
 
-> En Carles cursa PXSI I a distància. Per a la competència específica 1 ha fet tres pràctiques de programació:
+> En Carles cursa Informàtica I a distància. Per a la competència específica 3, la de programació, ha fet tres pràctiques:
 
 | ID a Aules | Pràctica | Nota |
 |---|---|---|
-| `CE1_P1` | Calculadora de despeses (setmana 3) | 4 |
-| `CE1_P2` | Gestor de notes amb llistes (setmana 7) | 6 |
-| `CE1_PFINAL` | Joc de preguntes amb fitxers (setmana 12) | 8 |
+| `CE3_P1` | Calculadora de despeses (setmana 3) | 4 |
+| `CE3_P2` | Gestor de notes amb llistes (setmana 7) | 6 |
+| `CE3_PFINAL` | Joc de preguntes amb fitxers (setmana 12) | 8 |
 
-> Quina nota reflecteix millor el grau d'assoliment de la CE1 al final del curs? Escriviu al xat una nota i, sobretot, la lògica.
+> Quina nota reflecteix millor el grau d'assoliment de la CE3 al final del curs? Escriviu al xat una nota i, sobretot, la lògica.
 
 *[Espera 90 segons. Agrupa: (a) «el 8, és el seu nivell actual» — evolutiu; (b) «la mitjana, un 6» — acumulatiu; (c) «depén del disseny».]*
 
@@ -411,7 +411,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 > Totes tres són defensables. El problema és quan no hem decidit i Aules, per defecte, fa la mitjana. **Fer la mitjana també és una decisió: no és neutre.** En Carles tindria un 6 encara que el seu grau d'assoliment actual siga un 8.
 
-*[Mostra al curs de proves les categories `CE1`–`CE5` i com es calcula el total per defecte.]*
+*[Mostra al curs de proves les categories `CE1`–`CE4` i com es calcula el total per defecte.]*
 
 ## Diapositiva 2.6 · Què vol dir automatitzar (0:18 – 0:22 · 4 min)
 
@@ -428,7 +428,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 > El model acumulatiu fa la mitjana de totes les evidències.
 
 ```
-=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 ```
 
 > Té sentit quan les evidències són comparables i voleu premiar la constància. El risc: en Carles. Dona un 6.
@@ -440,7 +440,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 > El model evolutiu diu que l'última evidència és la més representativa.
 
 ```
-=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])
+=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 > Si la pràctica final té nota, val la final; si no, la segona. En Carles té un 8. Fixeu-vos en dos detalls d'Aules: separem amb punt i coma, i preguntem «té nota?» amb «més gran que zero», perquè una tasca sense nota val zero dins de la fórmula.
@@ -454,7 +454,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 > El model de suficiència prioritza la final, però només si abans hi ha un mínim.
 
 ```
-=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])
+=if(average([[CE3_P1]];[[CE3_P2]])>=5;[[CE3_PFINAL]];[[CE3_P2]])
 ```
 
 > Pensant en una matèria o mòdul vostre, quin triaríeu? Escriviu-ho al xat amb el motiu.
@@ -491,10 +491,10 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 | Element | ID | Exemple |
 |---|---|---|
-| Competència específica | `CE1` | PXSI I, ESPA |
+| Competència específica | `CE1` | Informàtica I, ESPA |
 | Resultat d'aprenentatge | `RA4` | AFI |
 | Criteri d'avaluació | `CA1_3` · `RA4_E` | Criteri 1.3 · criteri 4.e) |
-| Evidència | `CE1_P2` · `RA4_FINAL` | Pràctica 2 · dossier final |
+| Evidència | `CE3_P2` · `RA4_FINAL` | Pràctica 2 · dossier final |
 
 > Majúscules i guió baix; sense espais, accents ni punts. Dissenyeu-la en paper abans de crear els ítems: quan tingueu deu referències en una fórmula, llegir-la dependrà d'això.
 
@@ -508,7 +508,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 **Objectiu:** plantejar el problema que resolen els ítems manuals.
 
-> Penseu en la pràctica final d'en Carles. Què evidencia? El criteri 1.2, resoldre el problema aplicant el pensament computacional; el 1.3, programar l'aplicació i validar-la; i el 1.4, respectar les llicències del codi que reutilitza. Si li posem un 8 global, no sabem si ha fallat en les llicències.
+> Penseu en la pràctica final d'en Carles. Què evidencia? El criteri 3.1, identificar l'estructura del programa i les seues parts; el 3.2, usar correctament la sintaxi del llenguatge; i el 3.3, elaborar el programa, provar-lo i depurar-lo. Si li posem un 8 global, no sabem si ha fallat en la depuració.
 
 > I en AFI, un contracte emplenat evidencia el 4.d, el 4.e i el 4.f. Aules, per defecte, dona una nota per tasca. La solució: **ítems manuals**.
 
@@ -516,10 +516,10 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 **Objectiu:** presentar la qualificació per criteris.
 
-> Un ítem manual és una columna del qualificador no vinculada a cap activitat. Podeu crear-ne una per criteri —`CA1_1`, `CA1_2`, `CA1_3`, `CA1_4`— i calcular la competència a partir d'elles:
+> Un ítem manual és una columna del qualificador no vinculada a cap activitat. Podeu crear-ne una per criteri —`CA3_1`, `CA3_2`, `CA3_3`— i calcular la competència a partir d'elles:
 
 ```
-=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
+=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 ```
 
 > Si els criteris no pesen igual, ho escriviu. Per exemple, el RA4 d'AFI donant més pes a emplenar el model (4.e):
@@ -537,7 +537,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 > **Progrés:** un ítem que fa visible la millora.
 
 ```
-=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
+=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)
 ```
 
 > **Ajust professional:** un ítem que permet sumar com a màxim un punt en casos excepcionals, documentats i visibles. Si l'useu, que forme part del disseny des del principi.
@@ -672,7 +672,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 **Objectiu:** decidir la visibilitat des del que l'alumnat necessita.
 
-> Si qualifiqueu per criteris, PXSI I té vint criteris i l'àmbit cientificotecnològic d'ESPA en té més de quaranta. Mostrar-ho tot no és transparència: és sobrecàrrega.
+> Si qualifiqueu per criteris, Informàtica I té vint criteris i l'àmbit cientificotecnològic d'ESPA en té més de quaranta. Mostrar-ho tot no és transparència: és sobrecàrrega.
 
 | ✓ Mostrar a l'alumnat | ⊘ Amagar (només docent) |
 |---|---|
@@ -702,11 +702,11 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació
 
 > Amb un 70 % per a la final i un 30 % per al procés: 7,1. Per a una alumna que treballa, quin model és més just?
 
-## Diapositiva 2.27 · Cas 2 · L'alumne constant · PXSI I (1:40 – 1:43 · 3 min)
+## Diapositiva 2.27 · Cas 2 · L'alumne constant · Informàtica I (1:40 – 1:43 · 3 min)
 
 **Objectiu:** llegir l'absència de progrés com a pregunta.
 
-> En Marc, de PXSI I, ho lliura tot i oscil·la entre 6 i 7 en totes les CE, amb un 8 constant en CE5 pels fòrums i només un 40 % de pràctiques de xarxes. Problema de disseny o de motivació? Un ítem de progrés en CE1 dona 0: és una informació concreta per a parlar amb ell.
+> En Marc, d'Informàtica I, ho lliura tot i oscil·la entre 6 i 7 en programació i ciutadania digital, amb un 8 constant en CE2 pels treballs col·laboratius i només un 40 % de les pràctiques de muntatge (CE1). Problema de disseny o de motivació? Un ítem de progrés en CE3 dona 0: és una informació concreta per a parlar amb ell.
 
 ⚠ Si vas tard, salta els casos 2 i 4.
 

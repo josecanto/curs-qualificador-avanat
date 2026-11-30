@@ -2,7 +2,7 @@
 
 > **Versió CEEDCV** (branca `claude/ceedcv`). Adaptació del taller *Qualificador avançat en les EOI* per al professorat del **Centre Específic d'Educació a Distància de la Comunitat Valenciana**. Els exemples són de tres ensenyaments del centre:
 >
-> - **Batxillerat** · *Programació, Xarxes i Sistemes Informàtics I* (competències específiques i criteris d'avaluació).
+> - **Batxillerat** · *Informàtica I* (competències específiques i criteris d'avaluació).
 > - **FP · CFGS Administració i Finances** · mòdul *Gestió de la documentació jurídica i empresarial* (resultats d'aprenentatge i criteris d'avaluació).
 > - **ESPA** · *Àmbit cientificotecnològic*, mòdul IV (competències específiques i criteris del nivell II).
 
@@ -37,7 +37,7 @@ En acabar el taller, les persones participants sabran:
 
 | Ensenyament | Referents d'avaluació | Al qualificador | Fitxa normativa |
 |---|---|---|---|
-| Batxillerat · PXSI I | 5 competències específiques · 20 criteris | Categories `CE1`–`CE5`, ítems `CA1_1`… | [`normativa/pxsi-1-batxillerat.md`](normativa/pxsi-1-batxillerat.md) |
+| Batxillerat · Informàtica I | 4 competències específiques · 13 criteris | Categories `CE1`–`CE4`, ítems `CA1_1`… | [`normativa/informatica-1-batxillerat.md`](normativa/informatica-1-batxillerat.md) |
 | FP · AFI · GDJE (0647) | 5 resultats d'aprenentatge · criteris a)–k) | Categories `RA1`–`RA5`, ítems `RA4_E`… | [`normativa/afi-gestio-documentacio-juridica.md`](normativa/afi-gestio-documentacio-juridica.md) |
 | ESPA · ACT mòdul IV | 11 competències específiques · criteris del nivell II | Categories `CE1`–`CE11`, ítems `CA2_3`… | [`normativa/espa-act-nivell-2.md`](normativa/espa-act-nivell-2.md) |
 
@@ -49,7 +49,7 @@ En acabar el taller, les persones participants sabran:
 | [`text-formador.md`](text-formador.md) | Text per a dir, diapositiva per diapositiva, de les dues sessions |
 | [`text-formador.html`](text-formador.html) | El mateix text en format web navegable |
 | [`exercicis.md`](exercicis.md) | Activitats de les sessions, treball en línia i exercicis de fórmules amb solucions |
-| [`casos-practics.md`](casos-practics.md) | Cinc casos pràctics del Bloc D amb alumnat de PXSI I, AFI i ESPA |
+| [`casos-practics.md`](casos-practics.md) | Cinc casos pràctics del Bloc D amb alumnat d'Informàtica I, AFI i ESPA |
 | [`fitxa-resum.md`](fitxa-resum.md) | Fitxa d'una pàgina per a repartir en acabar |
 | [`normativa/`](normativa/) | Competències, resultats d'aprenentatge i criteris literals dels tres ensenyaments, amb la font |
 | [`captures.md`](captures.md) | Llista de captures d'Aules: fetes i pendents |
@@ -63,7 +63,7 @@ En acabar el taller, les persones participants sabran:
 
 1. **Prepareu un curs de proves** a Aules EaD amb un qualificador «per unitats» per a la Sessió 1 i un altre organitzat per CE o RA per a la Sessió 2 (vegeu `guio-formador.md`, secció 2).
 2. **Fórmules.** Totes les fórmules del material s'han executat amb el motor de Moodle 3.9, 4.1 i 4.5. Proveu-ne almenys una a la vostra instància d'Aules (`if(…;…;…)`, separador `;`).
-3. **Normativa.** Cotejeu els textos de `normativa/` amb les fonts oficials abans d'usar-los en una programació: el Decret 108/2022 està modificat pel Decret 66/2024, i el text del mòdul d'AFI prové d'una programació que reproduïx el RD 1584/2011.
+3. **Normativa.** Cotejeu els textos de `normativa/` amb les fonts oficials abans d'usar-los en una programació: la matèria d'Informàtica I és la del Decret 103/2026 (DOGV de 02.07.2026), que substituïx PXSI a partir del curs 2026-2027; i el text del mòdul d'AFI prové d'una programació que reproduïx el RD 1584/2011.
 4. **Pesos i mínims.** Els percentatges de les CE i els RA, i la regla de «cada RA ha d'arribar a 5», són **exemples didàctics**: el que val és el que fixe la programació del departament.
 5. Feu les captures pendents de `captures.md`.
 

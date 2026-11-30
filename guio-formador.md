@@ -19,7 +19,7 @@
 | Hora | Durada | Bloc | Tipus |
 |---|---|---|---|
 | 0:00 – 0:10 | 10 min | **Obertura:** benvinguda, repàs de la Sessió 1, xat | Exposició + xat |
-| 0:10 – 0:40 | 30 min | **A. Automatitzar = fer explícites les decisions pedagògiques** | Cas d'en Carles (PXSI I), tres models, IDs |
+| 0:10 – 0:40 | 30 min | **A. Automatitzar = fer explícites les decisions pedagògiques** | Cas d'en Carles (Informàtica I), tres models, IDs |
 | 0:40 – 1:05 | 25 min | **B. Qualificar per criteris, ítems manuals i condicions** | Criteris, progrés, ajust, compensació, mínims per RA |
 | 1:05 – 1:20 | 15 min | **C. Llegir el qualificador com a docent** | Cas de la Rosa (ESPA), informes, patrons, abandó |
 | 1:20 – 1:30 | 10 min | **Pausa activa** | — |
@@ -35,7 +35,7 @@
 
 | Ensenyament | Referents | Sigles al qualificador | Fitxa |
 |---|---|---|---|
-| **Batxillerat** · Programació, Xarxes i Sistemes Informàtics I | 5 CE · 20 criteris | `CE1`–`CE5`, `CA1_1`… | `normativa/pxsi-1-batxillerat.md` |
+| **Batxillerat** · Informàtica I | 4 CE · 13 criteris | `CE1`–`CE4`, `CA1_1`… | `normativa/informatica-1-batxillerat.md` |
 | **FP** · CFGS Administració i Finances · Gestió de la documentació jurídica i empresarial (0647) | 5 RA · criteris a)–k) | `RA1`–`RA5`, `RA4_E`… | `normativa/afi-gestio-documentacio-juridica.md` |
 | **ESPA** · Àmbit cientificotecnològic, mòdul IV (nivell II) | 11 CE · criteris del nivell II | `CE1`–`CE11`, `CA2_3`… | `normativa/espa-act-nivell-2.md` |
 
@@ -46,13 +46,13 @@
 ## 2. Preparació prèvia (fer-la 2–3 dies abans)
 
 ### 2.1 Cursos de demostració
-1. Un curs de proves amb un **qualificador per unitats** per a la Sessió 1. Podeu usar la captura `captures/s1-01-qualificador-mal-dissenyat.png` (és d'un curs de llengües, però el problema és idèntic: categories per unitat, mitjanes i tasques repetides) o, millor, reproduir-lo amb temes de PXSI o unitats de treball d'AFI.
+1. Un curs de proves amb un **qualificador per unitats** per a la Sessió 1. Podeu usar la captura `captures/s1-01-qualificador-mal-dissenyat.png` (és d'un curs de llengües, però el problema és idèntic: categories per unitat, mitjanes i tasques repetides) o, millor, reproduir-lo amb temes d'Informàtica I o unitats de treball d'AFI.
 2. **Còpia de seguretat** per a restaurar-lo a la Sessió 2.
 3. Un curs organitzat **per referents d'avaluació**:
-   - PXSI I: categories `CE1`–`CE5`; dins de `CE1`, els ítems `CA1_1`–`CA1_4` i les pràctiques `CE1_P1`, `CE1_P2`, `CE1_PFINAL`.
+   - Informàtica I: categories `CE1`–`CE4`; dins de `CE3` (programació), els ítems `CA3_1`–`CA3_3` i les pràctiques `CE3_P1`, `CE3_P2`, `CE3_PFINAL`.
    - AFI: categories `RA1`–`RA5` i un ítem calculat de nota del mòdul amb mínim per RA.
    - ESPA: algunes CE de l'àmbit i un ítem amagat de percentatge de lliuraments.
-4. Estudiants de prova amb les notes dels casos (en Carles: 4/6/8 en CE1; la Rosa: CE1 8, CE3 7, CE8 3, CE10 6).
+4. Estudiants de prova amb les notes dels casos (en Carles: 4/6/8 en CE3; la Rosa: CE1 8, CE3 7, CE8 3, CE10 6).
 
 ### 2.2 Materials per a l'alumnat
 - **Qüestionari inicial** (Sessió 1, Bloc 1) amb resultats projectables.
@@ -91,7 +91,7 @@ Proveu les fórmules de l'Annex A al curs de proves. Comproveu també com és el
 
 | Tram | Temps | Què passa |
 |---|---|---|
-| Presentació del cas | 5 min | PXSI I, CE1: pràctica 1 = 4, pràctica 2 = 6, pràctica final = 8. «Quina nota té en CE1?» |
+| Presentació del cas | 5 min | Informàtica I, CE3 (programació): pràctica 1 = 4, pràctica 2 = 6, pràctica final = 8. «Quina nota té en CE3?» |
 | Debat inicial | 5 min | Apareixen «6 (mitjana)» i «8 (última evidència)» |
 | Anàlisi guiada | 10 min | Ha après? Què diu el sistema? Tres conseqüències |
 | Cas avançat | 5 min | AFI: RA1 7, RA2 7, RA4 3, RA5 6. La mitjana aprova el mòdul… amb un RA no assolit |
@@ -124,7 +124,7 @@ Proveu les fórmules de l'Annex A al curs de proves. Comproveu també com és el
    | «Exàmens 60 %, pràctiques 30 %, actitud 10 %» | Pes de cada CE o RA, fixat a la programació |
    | Fragmenta i amaga quin criteri falla | Mostra quin criteri o RA cal reforçar |
 
-3. **(7 min) Avaluació contínua ben entesa** i particularitats del CEEDCV: alumnat adult, ritme irregular, entregues a distància. Una tasca pot evidenciar diversos criteris (una pràctica de PXSI: `CA1_2`, `CA1_3` i `CA1_4`; un contracte d'AFI: `RA4_D`, `RA4_E` i `RA4_F`).
+3. **(7 min) Avaluació contínua ben entesa** i particularitats del CEEDCV: alumnat adult, ritme irregular, entregues a distància. Una tasca pot evidenciar diversos criteris (una pràctica d'Informàtica I: `CA3_1`, `CA3_2` i `CA3_3`; un contracte d'AFI: `RA4_D`, `RA4_E` i `RA4_F`).
 
 **Frase per fixar:** *«No es tracta de calcular millor les notes, sinó de representar millor l'aprenentatge.»*
 
@@ -134,7 +134,7 @@ Proveu les fórmules de l'Annex A al curs de proves. Comproveu també com és el
 
 **Objectiu:** aplicar la mirada pedagògica a un qualificador real.
 
-Captura: `s1-01-qualificador-mal-dissenyat.png` (curs de llengües organitzat per unitats). Si podeu, substituïu-la per un qualificador equivalent de PXSI («Tema 1 … Tema 4») o d'AFI («UT1 … UT6»).
+Captura: `s1-01-qualificador-mal-dissenyat.png` (curs de llengües organitzat per unitats). Si podeu, substituïu-la per un qualificador equivalent d'Informàtica I («Tema 1 … Tema 4») o d'AFI («UT1 … UT6»).
 
 | Pas | Temps | Dinàmica |
 |---|---|---|
@@ -179,17 +179,17 @@ Captura: `s1-01-qualificador-mal-dissenyat.png` (curs de llengües organitzat pe
 
 | Tram | Temps | Contingut |
 |---|---|---|
-| A.1 | 8 min | **En Carles (PXSI I, CE1):** `CE1_P1` = 4, `CE1_P2` = 6, `CE1_PFINAL` = 8. Xat: quina nota en CE1 i per què? Si no decidim, Aules fa la mitjana: **no és neutre** |
+| A.1 | 8 min | **En Carles (Informàtica I, CE3):** `CE3_P1` = 4, `CE3_P2` = 6, `CE3_PFINAL` = 8. Xat: quina nota en CE3 i per què? Si no decidim, Aules fa la mitjana: **no és neutre** |
 | A.2 | 4 min | **Automatitzar** = prendre una decisió una vegada i escriure-la com a regla. Coherència, equitat, transparència |
 | A.3 | 10 min | **Tres models:** acumulatiu, evolutiu i de suficiència |
 | A.4 | 5 min | **Exemple complet** AFI, RA4: `RA4_T1`, `RA4_T2`, `RA4_FINAL` → «prioritza l'última evidència» |
-| A.5 | 3 min | **Nomenclatura d'IDs:** `CE1`, `CA1_3`, `RA4_E`, `CE1_PFINAL` |
+| A.5 | 3 min | **Nomenclatura d'IDs:** `CE1`, `CA1_3`, `RA4_E`, `CE3_PFINAL` |
 
 | Model | Lògica | Fórmula |
 |---|---|---|
-| Acumulatiu | Totes les evidències valen igual | `=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])` |
-| Evolutiu | L'última evidència és el grau d'assoliment actual | `=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])` |
-| Suficiència | La final, si abans hi ha un mínim | `=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])` |
+| Acumulatiu | Totes les evidències valen igual | `=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])` |
+| Evolutiu | L'última evidència és el grau d'assoliment actual | `=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])` |
+| Suficiència | La final, si abans hi ha un mínim | `=if(average([[CE3_P1]];[[CE3_P2]])>=5;[[CE3_PFINAL]];[[CE3_P2]])` |
 
 ---
 
@@ -197,7 +197,7 @@ Captura: `s1-01-qualificador-mal-dissenyat.png` (curs de llengües organitzat pe
 
 1. **(5 min) El problema:** una tasca evidencia diversos criteris, però Aules li dona una sola nota.
 2. **(7 min) Ítems manuals:**
-   - **Un ítem per criteri** (`CA1_2`, `CA1_3`, `CA1_4`) i la CE com a mitjana dels seus criteris: `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])`.
+   - **Un ítem per criteri** (`CA3_1`, `CA3_2`, `CA3_3`) i la CE com a mitjana dels seus criteris: `=average([[CA3_1]];[[CA3_2]];[[CA3_3]])`.
    - **Progrés** i **ajust professional** limitat.
 3. **(13 min) Condicions.** Xat previ: un criteri real en llengua natural. Després:
    - **Mínim per RA (FP):** el mòdul només s'aprova si cada RA arriba a 5; si no, la nota queda com a màxim en 4.
@@ -223,7 +223,7 @@ Captura: `s1-01-qualificador-mal-dissenyat.png` (curs de llengües organitzat pe
 ## 13. Sessió 2 · Bloc D · Ocultació i casos (1:30 – 1:50)
 
 1. **(6 min) Ocultació estratègica:** mostrar notes per CE o RA, nota de cada activitat, criteris en text, feedback i nota final; amagar ítems intermedis, criteris desglossats fins al feedback, ítems d'ajust i de control.
-2. **(14 min) Cinc casos** (`casos-practics.md`): 1 AFI · 2 PXSI I · 3 ESPA · 4 ESPA (coordinació entre grups) · 5 AFI (judici professional). **Si aneu tard: casos 1, 3 i 5.**
+2. **(14 min) Cinc casos** (`casos-practics.md`): 1 AFI · 2 Informàtica I · 3 ESPA · 4 ESPA (coordinació entre grups) · 5 AFI (judici professional). **Si aneu tard: casos 1, 3 i 5.**
 
 ---
 
@@ -286,13 +286,13 @@ Totes les fórmules d'este annex s'han executat amb el **motor de càlcul de Moo
 
 | Ús | Fórmula per a Aules | Proves superades |
 |---|---|---|
-| **PXSI** · CE1 com a mitjana dels criteris | `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])` | 6/7/8/5 → 6,5 |
-| **PXSI** · Nota de la matèria (pesos d'exemple) | `=[[CE1]]*0,35+[[CE2]]*0,2+[[CE3]]*0,15+[[CE4]]*0,2+[[CE5]]*0,1` | 8/6/5/7/9 → 7,05 |
-| **PXSI** · Acumulatiu (Carles) | `=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])` | 4/6/8 → 6 |
-| **PXSI** · Evolutiu (Carles) | `=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])` | 4/6/8 → 8 · final buida → 6 |
-| **PXSI** · Suficiència (Carles) | `=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])` | 4/6/8 → 8 · 3/4/8 → 4 |
-| **PXSI** · Progrés (cas 2) | `=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)` | 6→6: 0 · 4→7: 3 |
-| **PXSI** · Progrés normalitzat (cas 2) | `=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)` | 3→7: 5,7 · 7→8: 3,3 |
+| **Informàtica I** · CE3 com a mitjana dels criteris | `=average([[CA3_1]];[[CA3_2]];[[CA3_3]])` | 6/7/8 → 7 |
+| **Informàtica I** · Nota de la matèria (pesos d'exemple) | `=[[CE1]]*0,25+[[CE2]]*0,3+[[CE3]]*0,3+[[CE4]]*0,15` | 8/6/5/7 → 6,35 |
+| **Informàtica I** · Acumulatiu (Carles) | `=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])` | 4/6/8 → 6 |
+| **Informàtica I** · Evolutiu (Carles) | `=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])` | 4/6/8 → 8 · final buida → 6 |
+| **Informàtica I** · Suficiència (Carles) | `=if(average([[CE3_P1]];[[CE3_P2]])>=5;[[CE3_PFINAL]];[[CE3_P2]])` | 4/6/8 → 8 · 3/4/8 → 4 |
+| **Informàtica I** · Progrés (cas 2) | `=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)` | 6→6: 0 · 4→7: 3 |
+| **Informàtica I** · Progrés normalitzat (cas 2) | `=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)` | 3→7: 5,7 · 7→8: 3,3 |
 | **AFI** · RA4 a partir dels criteris amb pesos | `=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)` | tot 6 → 6 |
 | **AFI** · Mòdul amb mínim de 5 per RA (pesos d'exemple) | `=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])>=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))` | tot 6 → 6 · RA5 = 4 → 4 · 7/6/8/5/9 → 7 |
 | **AFI** · 70 % final + 30 % procés en RA4 (cas 1) | `=if([[RA4_FINAL]]>0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))` | 4/6/8 → 7,1 · final buida → 5 |
@@ -306,7 +306,7 @@ Totes les fórmules d'este annex s'han executat amb el **motor de càlcul de Moo
 
 **Límits que cal conéixer:**
 - El resultat d'un element calculat queda entre la seua qualificació mínima i màxima: un progrés negatiu es mostra com a 0 si el mínim és 0.
-- Una mitjana ponderada simple (com la nota de PXSI o de l'àmbit) també es pot fer sense fórmula, amb l'agregació *Mitjana ponderada de qualificacions* de la categoria. La fórmula és necessària quan hi ha condicions (mínims, compensació, evolutiu).
+- Una mitjana ponderada simple (com la nota d'Informàtica I o de l'àmbit) també es pot fer sense fórmula, amb l'agregació *Mitjana ponderada de qualificacions* de la categoria. La fórmula és necessària quan hi ha condicions (mínims, compensació, evolutiu).
 - Els **pesos** i la regla del **mínim per RA** són exemples: cal aplicar els de la programació i la normativa d'avaluació vigent de cada ensenyament.
 
 ### A.4 Altres coses per verificar

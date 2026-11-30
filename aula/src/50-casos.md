@@ -4,7 +4,7 @@ nav: Casos pràctics
 kicker: Sessió 2 · Bloc D
 titol: Cinc casos pràctics
 lead: Cinc situacions d'alumnat del CEEDCV en Batxillerat, FP i ESPA. Mireu les dades, feu la vostra lectura i, després del debat, obriu l'anàlisi.
-descripcio: Cinc escenaris d'AFI, PXSI I i ESPA: progrés, constància, criteris, coordinació i judici professional.
+descripcio: Cinc escenaris d'AFI, Informàtica I i ESPA: progrés, constància, criteris, coordinació i judici professional.
 ---
 
 ## Com treballar cada cas
@@ -51,26 +51,25 @@ Amb 4, 6 i 8: 8 × 0,7 + 5 × 0,3 = **7,1**.
 
 > 💬 **Debat.** És més just el 70/30 que el 100 % evolutiu? Per a una alumna adulta que treballa, quin model té més sentit?
 
-## 2 · La paradoxa de l'alumne constant (PXSI I)
+## 2 · La paradoxa de l'alumne constant (Informàtica I)
 
-En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques de PXSI I a temps i participa al fòrum. Les notes quasi no canvien. Aprova, però el docent té la sensació que hauria pogut arribar molt més lluny.
+En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques d'Informàtica I a temps i participa en els treballs en grup. Les notes quasi no canvien. Aprova, però el docent té la sensació que hauria pogut arribar molt més lluny.
 
 | CE | S2 | S4 | S6 | S8 | S10 | S12 | Lliurat |
 |---|---|---|---|---|---|---|---|
-| CE1 · Programació | 6 | 7 | 6 | 7 | 6 | 6 | 100 % |
-| CE2 · Sistemes informàtics | 7 | 6 | 7 | 6 | 7 | 6 | 100 % |
-| CE3 · Xarxes | — | — | 6 | — | — | 7 | 40 % |
-| CE4 · Serveis en xarxa | 6 | 6 | 7 | 6 | 6 | 6 | 100 % |
-| CE5 · Ciutadania digital (fòrums) | 8 | 8 | 8 | 8 | 8 | 8 | 100 % |
+| CE1 · Sistemes informàtics (muntatge i configuració) | — | — | 6 | — | — | 7 | 40 % |
+| CE2 · Continguts digitals i treball col·laboratiu | 8 | 8 | 8 | 8 | 8 | 8 | 100 % |
+| CE3 · Programació | 6 | 7 | 6 | 7 | 6 | 6 | 100 % |
+| CE4 · Ciutadania digital | 7 | 6 | 7 | 6 | 7 | 6 | 100 % |
 
-> ✋ **La vostra lectura.** Nota ≈ 6,5, alumne constant i sense incidències. Tot correcte?
+> ✋ **La vostra lectura.** Nota ≈ 6,9, alumne constant i sense incidències. Tot correcte?
 
 <details markdown="1">
 <summary>Lectura pedagògica</summary>
 
-- **Oscil·lació perfecta** entre 6 i 7 en CE1 i CE2: les pràctiques no discriminen prou als extrems.
-- **CE3 subrepresentada** (40 %): les pràctiques de xarxes demanen muntar un entorn a casa; potser les evita.
-- **CE5 alta i competències tècniques estables:** maximitza la participació, però la programació no avança.
+- **Oscil·lació perfecta** entre 6 i 7 en CE3 i CE4: les pràctiques no discriminen prou als extrems.
+- **CE1 subrepresentada** (40 %): les pràctiques de muntatge i configuració demanen maquinari a casa; potser les evita.
+- **CE2 alta i programació estable:** sempre un 8 en els treballs col·laboratius (criteri 2.2), però la programació no avança.
 - **Cap variació des de la primera setmana:** les pràctiques no són un repte.
 
 | Hipòtesi A · disseny | Hipòtesi B · motivació |
@@ -79,10 +78,10 @@ En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques de PX
 | No hi ha reptes de dificultat alta | Evita la dificultat per no baixar notes |
 | **Intervenció:** ampliacions opcionals | **Intervenció:** parlar dels seus objectius |
 
-**Ítem de progrés en CE1** (en Marc: de 6 a 6 → 0)
+**Ítem de progrés en CE3** (en Marc: de 6 a 6 → 0)
 
 ```
-=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
+=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)
 ```
 
 </details>

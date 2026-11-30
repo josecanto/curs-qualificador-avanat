@@ -181,7 +181,7 @@ def main():
 {targetes(cos)}
 </main>
 {pager}
-<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (Informàtica I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
 <script>{JS}</script>
 </body>
 </html>

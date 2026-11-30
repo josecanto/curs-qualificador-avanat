@@ -30,7 +30,7 @@ Tots els exemples del taller són de tres ensenyaments del CEEDCV. La lògica é
 
 | Ensenyament | Referents d'avaluació | Al qualificador |
 |---|---|---|
-| **Batxillerat** · Programació, Xarxes i Sistemes Informàtics I | 5 competències específiques · 20 criteris | `CE1`–`CE5` · `CA1_1`… |
+| **Batxillerat** · Informàtica I | 4 competències específiques · 13 criteris | `CE1`–`CE4` · `CA1_1`… |
 | **FP** · CFGS Administració i Finances · Gestió de la documentació jurídica i empresarial | 5 resultats d'aprenentatge · criteris a)–k) | `RA1`–`RA5` · `RA4_E`… |
 | **ESPA** · Àmbit cientificotecnològic, mòdul IV | 11 competències específiques · criteris del nivell II | `CE1`–`CE11` · `CA2_3`… |
 
@@ -62,6 +62,6 @@ Les sessions síncrones es fan per Teams i queden gravades. Per als dubtes, teni
 | **CA** | Criteri d'avaluació d'una competència específica (`CA1_3` = criteri 1.3) |
 | **RA** | Resultat d'aprenentatge (FP) |
 | **RA4_E** | Criteri e) del resultat d'aprenentatge 4 |
-| **PXSI I** | Programació, Xarxes i Sistemes Informàtics I |
+| **Informàtica I** | Informàtica I |
 | **AFI · GDJE** | Administració i Finances · Gestió de la documentació jurídica i empresarial |
 | **ESPA · ACT** | Educació Secundària per a Persones Adultes · Àmbit cientificotecnològic |

@@ -19,15 +19,15 @@ Un patró molt habitual: els criteris d'avaluació són a la programació, però
 
 ## 2 · La mitjana no reflecteix l'aprenentatge
 
-Tres pràctiques de programació d'un alumne de PXSI I. Totes tres aporten evidències de la **CE1** (resoldre problemes desenvolupant programari):
+Tres pràctiques de programació d'un alumne d'Informàtica I. Totes tres aporten evidències de la **CE3** (resoldre problemes dissenyant i implementant programes):
 
-| Evidència de CE1 | Nota |
+| Evidència de CE3 | Nota |
 |---|---|
 | Pràctica 1 | 4 |
 | Pràctica 2 | 6 |
 | Pràctica final | 8 |
 
-La **mitjana** és 6. Però l'alumne ha passat d'un 4 a un 8: el seu grau d'assoliment actual de la CE1 està molt més a prop del 8.
+La **mitjana** és 6. Però l'alumne ha passat d'un 4 a un 8: el seu grau d'assoliment actual de la CE3 està molt més a prop del 8.
 
 > 💡 **La mitjana és correcta matemàticament, però no pedagògicament.** Dona el mateix pes als errors del principi que a l'evidència final. Mesura el passat, no el progrés.
 
@@ -61,7 +61,7 @@ Al CEEDCV convivim amb dos marcs:
 | Què s'avalua | **Competències específiques** de la matèria o àmbit | **Resultats d'aprenentatge** del mòdul |
 | Com es concreta | **Criteris d'avaluació** de cada CE | **Criteris d'avaluació** de cada RA |
 | Paper de les tasques | Evidències dels criteris | Evidències dels criteris |
-| Exemple | PXSI I: 5 CE i 20 criteris · ESPA ACT: 11 CE | AFI, GDJE: 5 RA amb criteris a)–k) |
+| Exemple | Informàtica I: 4 CE i 13 criteris · ESPA ACT: 11 CE | AFI, GDJE: 5 RA amb criteris a)–k) |
 
 | Model tradicional | Model per referents |
 |---|---|
@@ -74,7 +74,7 @@ Al CEEDCV convivim amb dos marcs:
 
 > 💡 L'avaluació contínua **no** és fer moltes activitats ni fer la mitjana de totes. És **valorar la millor evidència disponible del grau d'assoliment actual**.
 
-A més, **una tasca pot evidenciar diversos criteris**. Un contracte d'arrendament emplenat a l'aplicació evidencia el criteri 4.d (recopilar la informació), el 4.e (emplenar el model) i el 4.f (verificar les dades). Una pràctica de programació, els criteris 1.2, 1.3 i 1.4.
+A més, **una tasca pot evidenciar diversos criteris**. Un contracte d'arrendament emplenat a l'aplicació evidencia el criteri 4.d (recopilar la informació), el 4.e (emplenar el model) i el 4.f (verificar les dades). Una pràctica de programació d'Informàtica I, els criteris 3.1, 3.2 i 3.3.
 
 > «No es tracta de calcular millor les notes, sinó de representar millor l'aprenentatge.»
 

@@ -5,7 +5,7 @@
 | Cas | Ensenyament | Tema |
 |---|---|---|
 | 1 | FP · AFI · Gestió de la documentació jurídica i empresarial | Millora real o esforç concentrat al final |
-| 2 | Batxillerat · PXSI I | Alumne constant que no progressa |
+| 2 | Batxillerat · Informàtica I | Alumne constant que no progressa |
 | 3 | ESPA · Àmbit cientificotecnològic, mòdul IV | El grup millora per la raó equivocada |
 | 4 | ESPA · Àmbit cientificotecnològic, mòdul IV | Una competència que cada tutor avalua diferent |
 | 5 | FP · AFI · Gestió de la documentació jurídica i empresarial | El qualificador i la docent no coincideixen |
@@ -57,24 +57,23 @@ Amb 4, 6 i 8 → 8 × 0,7 + 5 × 0,3 = **7,1**.
 
 ---
 
-## Cas 2 · La paradoxa de l'alumne constant (PXSI I)
+## Cas 2 · La paradoxa de l'alumne constant (Informàtica I)
 
-**Context.** En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques de *Programació, Xarxes i Sistemes Informàtics I* a temps i participa al fòrum. Les notes quasi no canvien. Aprova, però el docent té la sensació que hauria pogut arribar molt més lluny.
+**Context.** En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques d'*Informàtica I* a temps i participa en els treballs en grup. Les notes quasi no canvien. Aprova, però el docent té la sensació que hauria pogut arribar molt més lluny.
 
 | CE | S2 | S4 | S6 | S8 | S10 | S12 | Lliurat |
 |---|---|---|---|---|---|---|---|
-| CE1 · Programació | 6 | 7 | 6 | 7 | 6 | 6 | 100 % |
-| CE2 · Sistemes informàtics | 7 | 6 | 7 | 6 | 7 | 6 | 100 % |
-| CE3 · Xarxes | — | — | 6 | — | — | 7 | 40 % |
-| CE4 · Serveis en xarxa | 6 | 6 | 7 | 6 | 6 | 6 | 100 % |
-| CE5 · Ciutadania digital (fòrums, criteri 5.2) | 8 | 8 | 8 | 8 | 8 | 8 | 100 % |
+| CE1 · Sistemes informàtics (muntatge i configuració) | — | — | 6 | — | — | 7 | 40 % |
+| CE2 · Continguts digitals i treball col·laboratiu | 8 | 8 | 8 | 8 | 8 | 8 | 100 % |
+| CE3 · Programació | 6 | 7 | 6 | 7 | 6 | 6 | 100 % |
+| CE4 · Ciutadania digital | 7 | 6 | 7 | 6 | 7 | 6 | 100 % |
 
-**Nivell 1.** Nota ≈ 6,5. Alumne constant i sense incidències.
+**Nivell 1.** Nota ≈ 6,9. Alumne constant i sense incidències.
 
 **Nivell 2.**
-- **Oscil·lació perfecta** entre 6 i 7 en CE1 i CE2: les pràctiques no discriminen prou als extrems.
-- **CE3 subrepresentada** (40 %): les pràctiques de xarxes demanen muntar un entorn a casa; potser les evita.
-- **CE5 alta i competències tècniques estables:** sap maximitzar la participació al fòrum, però la programació no avança.
+- **Oscil·lació perfecta** entre 6 i 7 en CE3 i CE4: les pràctiques no discriminen prou als extrems.
+- **CE1 subrepresentada** (40 %): les pràctiques de muntatge i configuració demanen maquinari a casa; potser les evita.
+- **CE2 alta i programació estable:** treu sempre un 8 en els treballs col·laboratius (criteri 2.2), però la programació no avança.
 - **Cap variació des de la primera setmana:** les pràctiques no li suposen un repte.
 
 | Hipòtesi A · disseny | Hipòtesi B · motivació |
@@ -83,13 +82,13 @@ Amb 4, 6 i 8 → 8 × 0,7 + 5 × 0,3 = **7,1**.
 | No hi ha reptes de programació de dificultat alta | Evita la dificultat per no baixar notes |
 | **Intervenció:** pràctiques amb ampliacions opcionals | **Intervenció:** parlar dels seus objectius |
 
-**Ítem de progrés en CE1**
+**Ítem de progrés en CE3**
 ```
-=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
+=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)
 ```
 En Marc: de 6 a 6, progrés 0. Versió normalitzada, que no perjudica qui ja partia d'alt:
 ```
-=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)
+=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)
 ```
 De 3 a 7 → 5,7. De 7 a 8 → 3,3.
 

@@ -3,7 +3,7 @@ fitxer: practiques.html
 nav: Quadern de pràctiques
 kicker: Activitats i exercicis
 titol: Quadern de pràctiques
-lead: Les activitats de les dues sessions i els exercicis de fórmules amb exemples de PXSI I, AFI i ESPA. Intenteu-los abans d'obrir la solució.
+lead: Les activitats de les dues sessions i els exercicis de fórmules amb exemples d'Informàtica I, AFI i ESPA. Intenteu-los abans d'obrir la solució.
 descripcio: Activitats de les sessions, exercicis de fórmules amb solució desplegable i autoavaluació.
 ---
 
@@ -40,7 +40,7 @@ Expliqueu en dues frases per què el qualificador diu una cosa i la realitat una
 | Activitat | Què heu d'escriure al xat |
 |---|---|
 | 2.1 · El vostre qualificador en una frase | Una metàfora, una queixa o un orgull |
-| 2.2 · Quina nota té en Carles en CE1? | PXSI I, pràctiques 4 · 6 · 8: la nota i la lògica |
+| 2.2 · Quina nota té en Carles en CE3? | Informàtica I, pràctiques 4 · 6 · 8: la nota i la lògica |
 | 2.3 · Quin model triaríeu? | Acumulatiu, evolutiu o de suficiència, i per què, pensant en una matèria o mòdul vostre |
 | 2.4 · Un criteri real | Un criteri en llengua natural (p. ex. «per a aprovar el mòdul cal superar tots els RA») |
 | 2.5 · Quin patró veieu més? | «El patró que més he vist és el ___, sobretot en…» |
@@ -51,24 +51,24 @@ Expliqueu en dues frases per què el qualificador diu una cosa i la realitat una
 
 Escriviu les fórmules amb la sintaxi d'Aules: `;` entre arguments i coma decimal. Teniu la [guia de fórmules](formules.html) i els [referents d'avaluació](referents.html) a mà.
 
-### Exercici 1 · Una CE a partir dels seus criteris (PXSI I)
+### Exercici 1 · Una CE a partir dels seus criteris (Informàtica I)
 
-La nota de la CE1 és la mitjana dels quatre criteris de 1r: `CA1_1`, `CA1_2`, `CA1_3` i `CA1_4`.
+La nota de la CE3 (programació) és la mitjana dels seus tres criteris: `CA3_1`, `CA3_2` i `CA3_3`.
 
 <details markdown="1">
 <summary>Solució</summary>
 
 ```
-=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
+=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 ```
 
-Amb 6, 7, 8 i 5 dona 6,5.
+Amb 6, 7 i 8 dona 7.
 
 </details>
 
-### Exercici 2 · La millor de tres pràctiques (PXSI I)
+### Exercici 2 · La millor de tres pràctiques (Informàtica I)
 
-La nota del criteri 1.3 és la millor de les pràctiques `CE1_P1`, `CE1_P2` i `CE1_PFINAL`.
+La nota del criteri 3.3 és la millor de les pràctiques `CE3_P1`, `CE3_P2` i `CE3_PFINAL`.
 
 *Pista:* hi ha una funció que retorna el valor més alt.
 
@@ -76,7 +76,7 @@ La nota del criteri 1.3 és la millor de les pràctiques `CE1_P1`, `CE1_P2` i `C
 <summary>Solució</summary>
 
 ```
-=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 ```
 
 </details>
@@ -152,7 +152,7 @@ Dues tasques de quatre → 5. Totes → 10.
 1. `=average([[CA1_1]],[[CA1_2]])`
 2. `=if([[RA5]]-[[RA4]]>2;1;0)`
 3. `if(min([[RA1]];[[RA2]])>=5;1;0)`
-4. `=max([CE1_P1];[CE1_P2])`
+4. `=max([CE3_P1];[CE3_P2])`
 5. `=average([[CA1.1]];[[CA1.2]])`
 
 <details markdown="1">

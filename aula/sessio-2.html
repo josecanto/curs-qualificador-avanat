@@ -160,7 +160,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
   <p class="lead">Partim de decisions pedagògiques explícites, qualifiquem per criteris i construïm el sistema que ho aplica. Després aprenem a llegir el que el qualificador ens diu de l&#x27;alumnat.</p>
 </header>
 <section class="card" id="1-automatitzar-es-fer-explicites-les-decisions"><h2><span class="num">1</span>Automatitzar és fer explícites les decisions</h2>
-<p>En Carles cursa PXSI I a distància. Per a la <strong>CE1</strong> ha fet tres pràctiques de programació:</p>
+<p>En Carles cursa Informàtica I a distància. Per a la <strong>CE3</strong> (programació) ha fet tres pràctiques:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -171,24 +171,24 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </thead>
 <tbody>
 <tr>
-<td><code>CE1_P1</code></td>
+<td><code>CE3_P1</code></td>
 <td>Calculadora de despeses (setmana 3)</td>
 <td>4</td>
 </tr>
 <tr>
-<td><code>CE1_P2</code></td>
+<td><code>CE3_P2</code></td>
 <td>Gestor de notes amb llistes (setmana 7)</td>
 <td>6</td>
 </tr>
 <tr>
-<td><code>CE1_PFINAL</code></td>
+<td><code>CE3_PFINAL</code></td>
 <td>Joc de preguntes amb fitxers (setmana 12)</td>
 <td>8</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote class="activitat">
-<p>✋ <strong>Quina nota reflecteix millor el grau d'assoliment de la CE1, i per què?</strong> Doneu una lògica, no només una xifra.</p>
+<p>✋ <strong>Quina nota reflecteix millor el grau d'assoliment de la CE3, i per què?</strong> Doneu una lògica, no només una xifra.</p>
 </blockquote>
 <p>Hi ha tres respostes defensables:</p>
 <ul>
@@ -258,13 +258,13 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </tbody>
 </table></div>
 <p><strong>Acumulatiu</strong></p>
-<pre><code>=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
+<pre><code>=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
 </code></pre>
 <p><strong>Evolutiu</strong>: si la pràctica final té nota, val la final; si no, la segona.</p>
-<pre><code>=if([[CE1_PFINAL]]&gt;0;[[CE1_PFINAL]];[[CE1_P2]])
+<pre><code>=if([[CE3_PFINAL]]&gt;0;[[CE3_PFINAL]];[[CE3_P2]])
 </code></pre>
 <p><strong>Suficiència</strong>: la final, si la mitjana de les anteriors arriba a 5.</p>
-<pre><code>=if(average([[CE1_P1]];[[CE1_P2]])&gt;=5;[[CE1_PFINAL]];[[CE1_P2]])
+<pre><code>=if(average([[CE3_P1]];[[CE3_P2]])&gt;=5;[[CE3_PFINAL]];[[CE3_P2]])
 </code></pre>
 <h3>Un exemple complet en FP</h3>
 <p>AFI, Gestió de la documentació jurídica i empresarial, <strong>RA4</strong> (emplenar els models de contractació privats):</p>
@@ -315,7 +315,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <tr>
 <td>Competència específica</td>
 <td><code>CE1</code></td>
-<td>PXSI I, ESPA</td>
+<td>Informàtica I, ESPA</td>
 </tr>
 <tr>
 <td>Resultat d'aprenentatge</td>
@@ -334,7 +334,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </tr>
 <tr>
 <td>Evidència</td>
-<td><code>CE1_P2</code> · <code>RA4_FINAL</code></td>
+<td><code>CE3_P2</code> · <code>RA4_FINAL</code></td>
 <td>Pràctica 2 · dossier final</td>
 </tr>
 </tbody>
@@ -344,10 +344,10 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </blockquote>
 </section>
 <section class="card" id="4-qualificar-per-criteris"><h2><span class="num">4</span>Qualificar per criteris</h2>
-<p>Una tasca sol evidenciar diversos criteris. La pràctica final d'en Carles evidencia el 1.2 (resoldre el problema), el 1.3 (programar i validar l'aplicació) i el 1.4 (respectar les llicències). Si només li posem un 8 global, no sabem si ha fallat en les llicències.</p>
+<p>Una tasca sol evidenciar diversos criteris. La pràctica final d'en Carles evidencia el 3.1 (identificar l'estructura del programa), el 3.2 (usar la sintaxi del llenguatge) i el 3.3 (elaborar el programa, provar-lo i depurar-lo). Si només li posem un 8 global, no sabem si ha fallat en la depuració.</p>
 <p>La solució són els <strong>ítems manuals</strong>: columnes del qualificador no vinculades a cap activitat. Podeu crear-ne una per criteri i calcular la competència a partir d'elles.</p>
 <p><strong>Una CE com a mitjana dels seus criteris</strong></p>
-<pre><code>=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
+<pre><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 </code></pre>
 <p><strong>Un RA amb criteris que no pesen igual</strong> (es dona més pes a emplenar el model, 4.e)</p>
 <pre><code>=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
@@ -357,7 +357,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </blockquote>
 <h3>Altres usos dels ítems manuals</h3>
 <ul>
-<li><strong>Progrés:</strong> <code>=if(and([[CE1_P1]]&gt;0;[[CE1_PFINAL]]&gt;0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)</code></li>
+<li><strong>Progrés:</strong> <code>=if(and([[CE3_P1]]&gt;0;[[CE3_PFINAL]]&gt;0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)</code></li>
 <li><strong>Ajust professional</strong> limitat a un punt, documentat i visible.</li>
 <li><strong>Control</strong> (ocults a l'alumnat): percentatge de lliuraments, dispersió entre grups.</li>
 </ul>
@@ -531,7 +531,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p>Cada comparació val 1 si la tasca té nota: dues de quatre dona un 5.</p>
 </section>
 <section class="card" id="7-que-mostrar-i-que-amagar"><h2><span class="num">7</span>Què mostrar i què amagar</h2>
-<p>Si qualifiqueu per criteris, PXSI I té 20 criteris i l'àmbit d'ESPA més de 40. Mostrar-ho tot no és transparència: és sobrecàrrega.</p>
+<p>Si qualifiqueu per criteris, Informàtica I té 13 criteris i l'àmbit d'ESPA més de 40. Mostrar-ho tot no és transparència: és sobrecàrrega.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -591,7 +591,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </section>
 </main>
 <nav class="pager" aria-label="Material anterior i següent"><a href="sessio-1.html"><small>← Anterior</small><b>Sessió 1</b></a><a class="next" href="formules.html"><small>Següent →</small><b>Guia de fórmules</b></a></nav>
-<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (Informàtica I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
 <script>
 (function(){
   // Botó «Copia» a les fórmules

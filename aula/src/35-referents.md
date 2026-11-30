@@ -4,7 +4,7 @@ nav: Referents d'avaluació
 kicker: Normativa
 titol: Referents d'avaluació
 lead: Les competències específiques, els resultats d'aprenentatge i els criteris d'avaluació dels tres ensenyaments que usem com a exemple, amb els Números ID proposats per al qualificador.
-descripcio: Competències, resultats d'aprenentatge i criteris de PXSI I, AFI i ESPA, amb els IDs per al qualificador.
+descripcio: Competències, resultats d'aprenentatge i criteris d'Informàtica I, AFI i ESPA, amb els IDs per al qualificador.
 ---
 
 ## Com usar esta pàgina
@@ -13,69 +13,53 @@ Cada ensenyament té una taula amb les competències específiques (CE) o els re
 
 > ⚠ Cotejeu sempre els textos amb la font oficial abans d'usar-los en una programació. La font de cada ensenyament s'indica al seu apartat.
 
-## Batxillerat · Programació, Xarxes i Sistemes Informàtics I
+## Batxillerat · Informàtica I
 
-**Font:** Decret 108/2022, de 5 d'agost, del Consell, pel qual s'establix l'ordenació i el currículum de Batxillerat (DOGV núm. 9404, de 12.08.2022), annex de la matèria *Programació, Xarxes i Sistemes Informàtics I i II*. Text extret del PDF oficial del DOGV.
+**Font:** Decret 103/2026, de 26 de juny, del Consell, de modificació del Decret 108/2022, de 5 d'agost, pel qual s'establixen l'ordenació i el currículum de Batxillerat (DOGV núm. 10396, de 02.07.2026), annex: currículum de la matèria optativa *Informàtica*. Text extret del PDF oficial del DOGV.
 
-> ⚠ El Decret 108/2022 ha sigut modificat pel **Decret 66/2024, de 21 de juny**. Abans d'usar estos textos en una programació, comproveu-los amb la versió consolidada.
->
-> ℹ️ Al currículum valencià de Batxillerat LOMLOE no hi ha cap matèria anomenada «Informàtica I»: la matèria d'informàtica de primer és **PXSI I**.
+> ℹ️ El Decret 103/2026 **suprimix la matèria optativa Programació, Xarxes i Sistemes Informàtics I i II** i la substituïx per **Informàtica I i II**, «amb un enfocament més transversal cap a l'alumnat de totes les modalitats». Els canvis de primer curs s'apliquen a partir del curs **2026-2027**. Informàtica I és una optativa de 1r de Batxillerat; Informàtica II, de 2n, té continuïtat amb ella.
 
 | CE | Enunciat |
 |---|---|
-| **CE1** | Analitzar problemes de diferents contextos i tipus i afrontar la seua resolució mitjançant el desenvolupament de programari, aplicant el pensament computacional. |
-| **CE2** | Dissenyar, instal·lar, configurar i administrar sistemes informàtics en l'entorn personal i de grups de treball reduïts utilitzant-los de manera segura i sostenible. |
-| **CE3** | Dissenyar, configurar i administrar xarxes informàtiques segures per a grups de treball reduïts. |
-| **CE4** | Aprofitar i utilitzar de manera eficient sistemes d'informació connectats en xarxa per a grups de treball reduïts. |
-| **CE5** | Exercir una ciutadania digital crítica, responsable i solidària enfront dels principals reptes d'una societat digitalitzada. |
+| **CE1** | Muntar i configurar sistemes informàtics i xarxes en l'àmbit domèstic, aplicant els coneixements sobre els diferents elements i les seues característiques bàsiques, i documentant de manera bàsica el procés. |
+| **CE2** | Generar, editar, emmagatzemar, publicar i explotar dades i continguts mitjançant aplicacions d'escriptori, en el núvol, ferramentes de treball col·laboratiu, sistemes d'intel·ligència artificial generativa i gestors de bases de dades. |
+| **CE3** | Analitzar problemes tècnics en contextos reals i aplicar tècniques de pensament computacional per a resoldre'ls, dissenyant i implementant programes informàtics mitjançant l'ús de tècniques i ferramentes de desenrotllament de programari. |
+| **CE4** | Exercir una ciutadania digital ètica i responsable, identificant els principals riscos i amenaces per a la salut i seguretat, així com les principals mesures i bones pràctiques per a fer front a estos, i analitzant l'impacte de la intel·ligència artificial i les tecnologies emergents en la societat. |
 
 <details markdown="1">
 <summary>Criteris · CE1</summary>
 
-- **1.1.** Analitzar problemes de diferents contextos i tipus mitjançant l'abstracció i modelització de la realitat.
-- **1.2.** Resoldre problemes de complexitat mitjana, aplicant el pensament computacional de forma guiada.
-- **1.3.** Programar de forma guiada aplicacions de complexitat mitjana i validar-les.
-- **1.4.** Aplicar i respectar els drets d'autoria, llicències de drets i explotació durant la creació de programari.
+- **1.1** Identificar els principals elements d'un sistema informàtic i les seues característiques, analitzant els elements més apropiats en funció del cost i de les necessitats de l'usuari.
+- **1.2** Muntar elements de maquinari i instal·lar i configurar els aspectes bàsics del sistema operatiu i de les principals aplicacions en un sistema informàtic d'àmbit domèstic.
+- **1.3** Sintetitzar el procés de muntatge i configuració d'un sistema informàtic mitjançant l'elaboració de documentació que resumisca el procés.
 
 </details>
 
 <details markdown="1">
 <summary>Criteris · CE2</summary>
 
-- **2.1.** Utilitzar amb precisió les unitats de mesura i sistemes de representació de la informació.
-- **2.2.** Raonar la selecció i interacció de components d'un sistema informàtic en l'entorn personal sobre la base dels requeriments.
-- **2.3.** Instal·lar, configurar i administrar sistemes operatius d'ús personal.
-- **2.4.** Instal·lar, configurar i administrar aplicacions d'ús personal.
+- **2.1** Aplicar de manera adequada les principals funcionalitats dels processadors de textos, fulls de càlcul, presentacions i altres aplicacions de generació de continguts, per a crear, reelaborar i integrar continguts digitals, en diferents formats, seleccionant les ferramentes més adequades per a cada funcionalitat.
+- **2.2** Utilitzar en xicotets grups de treball ferramentes de treball col·laboratiu per a generar productes finals, en diferents formats.
+- **2.3** Difondre i publicar, individualment i en grup, continguts i productes finals, utilitzant les ferramentes i aplicacions més adequades per a cada tasca.
+- **2.4** Integrar l'ús de les principals aplicacions de generació de continguts com a ferramenta de generació de coneixement en les diferents activitats acadèmiques i personals.
 
 </details>
 
 <details markdown="1">
 <summary>Criteris · CE3</summary>
 
-- **3.1.** Identificar els precursors i l'origen de les xarxes de comunicació i les fites més destacades de la seua evolució en el transcurs dels dos últims segles.
-- **3.2.** Analitzar el disseny de l'arquitectura d'una xarxa informàtica per a grups de treball reduïts.
-- **3.3.** Configurar i connectar de manera segura els elements d'una xarxa informàtica per a grups de treball reduïts.
+- **3.1** Identificar l'estructura d'un programa informàtic i les seues diferents parts.
+- **3.2** Conéixer les principals instruccions i característiques de la sintaxi d'almenys un llenguatge de programació estructurat.
+- **3.3** Elaborar programes senzills que resolguen problemes, provant-los i depurant-los per a detectar errors i corregir-los.
 
 </details>
 
 <details markdown="1">
 <summary>Criteris · CE4</summary>
 
-- **4.1.** Utilitzar serveis compartits d'emmagatzematge en xarxa entre diferents sistemes operatius en grups de treball reduïts.
-- **4.2.** Utilitzar un servidor web local de manera segura, responsable i crítica.
-- **4.3.** Valorar la importància de les gestions administratives en xarxa i l'ús del certificat i la signatura digital.
-- **4.4.** Configurar i utilitzar en manera bàsica un gestor de continguts.
-- **4.5.** Configurar i utilitzar un servidor de bases de dades local i eines de gestió, de manera bàsica.
-
-</details>
-
-<details markdown="1">
-<summary>Criteris · CE5</summary>
-
-- **5.1.** Buscar i seleccionar informació tècnica a partir de diverses fonts amb sentit crític, contrastant la seua veracitat i fent ús de les eines de l'entorn personal d'aprenentatge.
-- **5.2.** Participar en grups de treball i utilitzar estratègies comunicatives respectuoses entre iguals en espais virtuals d'aprenentatge col·laboratiu.
-- **5.3.** Prendre mesures de prevenció per a realitzar un ús segur i saludable en dispositius digitals, xarxes informàtiques i serveis en xarxa.
-- **5.4.** Identificar les aportacions de la Informàtica al llarg de la història, valorar les seues implicacions ètiques i ecosocials per a exercir una ciutadania digital crítica que promoga el desenvolupament d'una societat igualitària.
+- **4.1** Analitzar i valorar críticament els beneficis i riscos de l'ús de sistemes informàtics i de la intel·ligència artificial, identificant els principals riscos i amenaces per a la salut i seguretat personal, així com les principals mesures i bones pràctiques per a fer-los front.
+- **4.2** Desenrotllar hàbits i actituds proactives que afavorisquen l'ús ètic dels sistemes informàtics, de les aplicacions i de la intel·ligència artificial, i que fomenten el benestar digital de la ciutadania.
+- **4.3** Configurar les condicions de privacitat de les aplicacions i xarxes socials per a protegir les dades personals i l'empremta digital pròpia.
 
 </details>
 
@@ -83,9 +67,9 @@ Cada ensenyament té una taula amb les competències específiques (CE) o els re
 
 | Element | ID | Exemple |
 |---|---|---|
-| Competència específica | `CE1` … `CE5` | Categoria «CE1 · Programació» |
-| Criteri d'avaluació | `CA1_1`, `CA1_2` … `CA5_4` | Criteri 1.3 → `CA1_3` |
-| Evidència (tasca) | `CE1_P1`, `CE1_P2`, `CE1_PFINAL` | Pràctica de programació |
+| Competència específica | `CE1` … `CE4` | Categoria «CE3 · Programació» |
+| Criteri d'avaluació | `CA1_1`, `CA1_2` … `CA4_3` | Criteri 3.3 → `CA3_3` |
+| Evidència (tasca) | `CE3_P1`, `CE3_P2`, `CE3_PFINAL` | Pràctica de programació |
 
 ## FP · AFI · Gestió de la documentació jurídica i empresarial
 

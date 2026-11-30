@@ -16,7 +16,7 @@ descripcio: Tot el taller en una pàgina imprimible: referents, models, IDs, fó
 
 | Ensenyament | Categories | Ítems |
 |---|---|---|
-| Batxillerat · PXSI I | `CE1`–`CE5` | `CA1_1`…`CA5_4` |
+| Batxillerat · Informàtica I | `CE1`–`CE4` | `CA1_1`…`CA4_3` |
 | FP · AFI · GDJE | `RA1`–`RA5` | `RA1_A`…`RA5_K` |
 | ESPA · ACT mòdul IV | `CE1`–`CE11` | `CA1_1`…`CA11_4` |
 
@@ -32,7 +32,7 @@ Les tasques són **evidències** de criteris, no unitats d'avaluació.
 
 ## 3 · Números ID
 
-- `CE1`, `RA4` per a categories; `CA1_3`, `RA4_E` per a criteris; `CE1_PFINAL`, `RA4_T2` per a evidències.
+- `CE1`, `RA4` per a categories; `CA1_3`, `RA4_E` per a criteris; `CE3_PFINAL`, `RA4_T2` per a evidències.
 - Majúscules i guió baix; sense espais, accents ni punts.
 - Claudàtors **dobles** només dins de la fórmula.
 - Dissenyeu-los **abans** de crear els ítems.
@@ -43,9 +43,9 @@ Les tasques són **evidències** de criteris, no unitats d'avaluació.
 
 | Decisió | Fórmula |
 |---|---|
-| CE a partir dels criteris | `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])` |
+| CE a partir dels criteris | `=average([[CA3_1]];[[CA3_2]];[[CA3_3]])` |
 | Última evidència | `=if([[RA4_FINAL]]>0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))` |
-| Millor de tres | `=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])` |
+| Millor de tres | `=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])` |
 | Compensació (llindar 4) | `=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))` |
 | Mínim per RA | `=if(min([[RA1]];…;[[RA5]])>=5;ponderada;min(4;ponderada))` |
 | Lliuraments (sobre 10) | `=(([[T1]]>0)+([[T2]]>0)+([[T3]]>0)+([[T4]]>0))/4*10` |

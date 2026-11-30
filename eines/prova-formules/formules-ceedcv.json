@@ -1,127 +1,125 @@
 [
  {
-  "nom": "PXSI · CE1 a partir dels criteris",
-  "f": "=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])",
+  "nom": "Informàtica I · CE3 a partir dels criteris",
+  "f": "=average([[CA3_1]];[[CA3_2]];[[CA3_3]])",
   "proves": [
    {
     "notes": {
-     "CA1_1": 6,
-     "CA1_2": 7,
-     "CA1_3": 8,
-     "CA1_4": 5
+     "CA3_1": 6,
+     "CA3_2": 7,
+     "CA3_3": 8
     },
-    "esperat": 6.5
+    "esperat": 7
    }
   ]
  },
  {
-  "nom": "PXSI · Nota de la matèria (CE ponderades)",
-  "f": "=[[CE1]]*0,35+[[CE2]]*0,2+[[CE3]]*0,15+[[CE4]]*0,2+[[CE5]]*0,1",
+  "nom": "Informàtica I · Nota de la matèria (CE ponderades)",
+  "f": "=[[CE1]]*0,25+[[CE2]]*0,3+[[CE3]]*0,3+[[CE4]]*0,15",
   "proves": [
    {
     "notes": {
      "CE1": 8,
      "CE2": 6,
      "CE3": 5,
-     "CE4": 7,
-     "CE5": 9
+     "CE4": 7
     },
-    "esperat": 7.05
+    "esperat": 6.35
    }
   ]
  },
  {
-  "nom": "PXSI · Evolutiu (Carles)",
-  "f": "=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])",
+  "nom": "Informàtica I · Evolutiu (Carles)",
+  "f": "=if([[CE3_PFINAL]]>0;[[CE3_PFINAL]];[[CE3_P2]])",
   "proves": [
    {
     "notes": {
-     "CE1_P1": 4,
-     "CE1_P2": 6,
-     "CE1_PFINAL": 8
+     "CE3_P1": 4,
+     "CE3_P2": 6,
+     "CE3_PFINAL": 8
     },
     "esperat": 8
    },
    {
     "notes": {
-     "CE1_P1": 4,
-     "CE1_P2": 6
+     "CE3_P1": 4,
+     "CE3_P2": 6
     },
     "esperat": 6
    }
   ]
  },
  {
-  "nom": "PXSI · Acumulatiu (Carles)",
-  "f": "=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])",
+  "nom": "Informàtica I · Acumulatiu (Carles)",
+  "f": "=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])",
   "proves": [
    {
     "notes": {
-     "CE1_P1": 4,
-     "CE1_P2": 6,
-     "CE1_PFINAL": 8
+     "CE3_P1": 4,
+     "CE3_P2": 6,
+     "CE3_PFINAL": 8
     },
     "esperat": 6
    }
   ]
  },
  {
-  "nom": "PXSI · Suficiència (Carles)",
-  "f": "=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])",
+  "nom": "Informàtica I · Suficiència (Carles)",
+  "f": "=if(average([[CE3_P1]];[[CE3_P2]])>=5;[[CE3_PFINAL]];[[CE3_P2]])",
   "proves": [
    {
     "notes": {
-     "CE1_P1": 4,
-     "CE1_P2": 6,
-     "CE1_PFINAL": 8
+     "CE3_P1": 4,
+     "CE3_P2": 6,
+     "CE3_PFINAL": 8
     },
     "esperat": 8
    },
    {
     "notes": {
-     "CE1_P1": 3,
-     "CE1_P2": 4,
-     "CE1_PFINAL": 8
+     "CE3_P1": 3,
+     "CE3_P2": 4,
+     "CE3_PFINAL": 8
     },
     "esperat": 4
    }
   ]
  },
  {
-  "nom": "PXSI · Progrés en CE1 (cas 2)",
-  "f": "=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)",
+  "nom": "Informàtica I · Progrés en CE3 (cas 2)",
+  "f": "=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)",
   "proves": [
    {
     "notes": {
-     "CE1_P1": 6,
-     "CE1_PFINAL": 6
+     "CE3_P1": 6,
+     "CE3_PFINAL": 6
     },
     "esperat": 0
    },
    {
     "notes": {
-     "CE1_P1": 4,
-     "CE1_PFINAL": 7
+     "CE3_P1": 4,
+     "CE3_PFINAL": 7
     },
     "esperat": 3
    }
   ]
  },
  {
-  "nom": "PXSI · Progrés normalitzat (cas 2)",
-  "f": "=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)",
+  "nom": "Informàtica I · Progrés normalitzat (cas 2)",
+  "f": "=if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)",
   "proves": [
    {
     "notes": {
-     "CE1_P1": 3,
-     "CE1_PFINAL": 7
+     "CE3_P1": 3,
+     "CE3_PFINAL": 7
     },
     "esperat": 5.7
    },
    {
     "notes": {
-     "CE1_P1": 7,
-     "CE1_PFINAL": 8
+     "CE3_P1": 7,
+     "CE3_PFINAL": 8
     },
     "esperat": 3.3
    }
@@ -378,14 +376,14 @@
   ]
  },
  {
-  "nom": "PXSI · Millor de tres pràctiques",
-  "f": "=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])",
+  "nom": "Informàtica I · Millor de tres pràctiques",
+  "f": "=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])",
   "proves": [
    {
     "notes": {
-     "CE1_P1": 4,
-     "CE1_P2": 8,
-     "CE1_PFINAL": 6
+     "CE3_P1": 4,
+     "CE3_P2": 8,
+     "CE3_PFINAL": 6
     },
     "esperat": 8
    }

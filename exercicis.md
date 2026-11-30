@@ -18,7 +18,7 @@
 
 ## Activitat 1.2 · Detectar problemes en un qualificador real (20 min)
 
-Observeu el qualificador per unitats de la Sessió 1 (`captures/s1-01-qualificador-mal-dissenyat.png` o l'equivalent de PXSI o AFI) i trobeu-hi 2 o 3 problemes:
+Observeu el qualificador per unitats de la Sessió 1 (`captures/s1-01-qualificador-mal-dissenyat.png` o l'equivalent d'Informàtica I o AFI) i trobeu-hi 2 o 3 problemes:
 - Com està organitzat?
 - Què s'avalua realment: tasques o criteris?
 - Es veu el grau d'assoliment de cada CE o RA?
@@ -55,7 +55,7 @@ Per RA: RA1, RA3 i RA4 bé; **RA2 (informació jurídica) no assolit**.
 | Activitat | Què heu d'escriure |
 |---|---|
 | 2.1 · El vostre qualificador en una frase | Una metàfora, una queixa o un orgull |
-| 2.2 · Quina nota té en Carles en CE1? | PXSI I: pràctiques 4 · 6 · 8. La nota i la lògica |
+| 2.2 · Quina nota té en Carles en CE3? | Informàtica I: pràctiques 4 · 6 · 8. La nota i la lògica |
 | 2.3 · Quin model triaríeu? | Acumulatiu, evolutiu o de suficiència, pensant en una matèria o mòdul vostre |
 | 2.4 · Un criteri real | Un criteri en llengua natural (p. ex. «cada RA ha d'arribar a 5») |
 | 2.5 · Quin patró veieu més? | «El patró que més he vist és el ___, sobretot en…» |
@@ -68,11 +68,11 @@ Vegeu [`casos-practics.md`](casos-practics.md).
 
 ## Exercicis de fórmules (per a casa, amb solucions)
 
-### Exercici 1 · Una CE a partir dels seus criteris (PXSI I)
-La nota de CE1 és la mitjana dels criteris `CA1_1`, `CA1_2`, `CA1_3` i `CA1_4`.
+### Exercici 1 · Una CE a partir dels seus criteris (Informàtica I)
+La nota de CE3 (programació) és la mitjana dels criteris `CA3_1`, `CA3_2` i `CA3_3`.
 
-### Exercici 2 · La millor de tres pràctiques (PXSI I)
-La nota del criteri 1.3 és la millor de les pràctiques `CE1_P1`, `CE1_P2` i `CE1_PFINAL`.
+### Exercici 2 · La millor de tres pràctiques (Informàtica I)
+La nota del criteri 3.3 és la millor de les pràctiques `CE3_P1`, `CE3_P2` i `CE3_PFINAL`.
 
 ### Exercici 3 · Mínim per RA (AFI)
 La nota del mòdul és la ponderada dels RA (15 / 15 / 25 / 25 / 20 %) si tots arriben a 5; si no, com a màxim un 4.
@@ -87,14 +87,14 @@ Un ítem ocult que diga quin percentatge (sobre 10) de les quatre tasques `CE2_T
 1. `=average([[CA1_1]],[[CA1_2]])`
 2. `=if([[RA5]]-[[RA4]]>2;1;0)`
 3. `if(min([[RA1]];[[RA2]])>=5;1;0)`
-4. `=max([CE1_P1];[CE1_P2])`
+4. `=max([CE3_P1];[CE3_P2])`
 
 ---
 
 ## Solucions
 
-1. `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])` — amb 6, 7, 8 i 5 dona 6,5.
-2. `=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])`
+1. `=average([[CA3_1]];[[CA3_2]];[[CA3_3]])` — amb 6, 7 i 8 dona 7.
+2. `=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])`
 3. `=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])>=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))` — amb tots els RA a 8 menys RA5 = 4, dona 4.
 4. `=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))` — 7 i 6 → 6,5 · 9 i 2 → 2.
 5. `=(([[CE2_T1]]>0)+([[CE2_T2]]>0)+([[CE2_T3]]>0)+([[CE2_T4]]>0))/4*10` — cada comparació val 1 si la tasca té nota.

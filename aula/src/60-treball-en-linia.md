@@ -99,7 +99,7 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 </div>
 
 <div data-q="1. Categories i IDs">
-<label class="q" for="t2-ids">1. Categories i Números ID dels ítems (p. ex. «CE1: CA1_1, CA1_2, CE1_P1, CE1_PFINAL» o «RA4: RA4_A… RA4_H, RA4_T1»)</label>
+<label class="q" for="t2-ids">1. Categories i Números ID dels ítems (p. ex. «CE3: CA3_1, CA3_2, CA3_3, CE3_P1, CE3_PFINAL» o «RA4: RA4_A… RA4_H, RA4_T1»)</label>
 <textarea id="t2-ids" rows="6"></textarea>
 </div>
 
