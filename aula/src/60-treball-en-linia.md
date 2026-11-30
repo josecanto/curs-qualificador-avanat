@@ -31,11 +31,16 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 <p class="q"><b>1. Com està organitzat el qualificador?</b></p>
 <div class="opts">
 <label><input type="checkbox" name="t1-org" value="Per tasques"> Per tasques</label>
-<label><input type="checkbox" name="t1-org" value="Per unitats"> Per unitats</label>
-<label><input type="checkbox" name="t1-org" value="Per competències"> Per competències</label>
+<label><input type="checkbox" name="t1-org" value="Per temes o UT"> Per temes o UT</label>
+<label><input type="checkbox" name="t1-org" value="Per CE o RA"> Per CE o RA</label>
 <label><input type="checkbox" name="t1-org" value="Mixt"> Mixt</label>
 </div>
 <textarea id="t1-org-txt" aria-label="Descripció de l'organització" placeholder="Descriviu les categories que té i què hi ha dins de cadascuna."></textarea>
+</div>
+
+<div data-q="Criteris de la programació">
+<label class="q" for="t1-crit">Els criteris d'avaluació de la vostra programació apareixen al qualificador? On?</label>
+<textarea id="t1-crit"></textarea>
 </div>
 
 <div data-q="2. Càlcul">
@@ -44,12 +49,12 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 </div>
 
 <div data-q="3. Progrés">
-<label class="q" for="t1-prog">3. Té en compte el progrés? Què passaria amb un alumne que fa 2 · 4 · 8 en producció escrita?</label>
+<label class="q" for="t1-prog">3. Té en compte el progrés? Què passaria amb un alumne que fa 4 · 6 · 8 en les evidències d'una mateixa CE o RA?</label>
 <textarea id="t1-prog"></textarea>
 </div>
 
 <div data-q="4. Compensació">
-<label class="q" for="t1-comp">4. Es poden compensar competències? Un alumne amb un 3 en comprensió escrita podria aprovar?</label>
+<label class="q" for="t1-comp">4. Es poden compensar competències o RA? Un alumne amb una CE o un RA a 3 podria aprovar? Ho permet la vostra programació?</label>
 <textarea id="t1-comp"></textarea>
 </div>
 
@@ -80,7 +85,7 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 ### Passos
 
 1. **Dissenyeu la nomenclatura d'IDs en paper**, abans de crear res.
-2. Creeu les **categories per competència** (CTO, CTE, PCTO, PCTE, MED i, si escau, EC).
+2. Creeu les **categories per competència específica o per resultat d'aprenentatge** (`CE1`… o `RA1`…), seguint la vostra programació.
 3. Assigneu el **Número ID** a cada ítem.
 4. Trieu el **model de càlcul** d'almenys una categoria (comenceu per la que més dubtes vos genera) i escriviu la fórmula.
 5. Decidiu **què amagueu** a l'alumnat.
@@ -94,7 +99,7 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 </div>
 
 <div data-q="1. Categories i IDs">
-<label class="q" for="t2-ids">1. Categories i Números ID dels ítems (p. ex. «PCTE: PCTE_T1, PCTE_T2, PCTE_FINAL»)</label>
+<label class="q" for="t2-ids">1. Categories i Números ID dels ítems (p. ex. «CE1: CA1_1, CA1_2, CE1_P1, CE1_PFINAL» o «RA4: RA4_A… RA4_H, RA4_T1»)</label>
 <textarea id="t2-ids" rows="6"></textarea>
 </div>
 
@@ -131,7 +136,7 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 
 <div data-q="7. Paràgraf per a la guia docent">
 <label class="q" for="t2-guia">7. Paràgraf per a la guia docent, sense fórmules</label>
-<textarea id="t2-guia" rows="5" placeholder="Exemple: La vostra nota de producció escrita serà la de la tasca final integradora, sempre que l'entregueu. Si no, farem la mitjana de les dues tasques del curs, perquè la tasca final mostra millor el vostre nivell."></textarea>
+<textarea id="t2-guia" rows="5" placeholder="Exemple: La nota del mòdul és la mitjana ponderada dels cinc resultats d'aprenentatge. Per a aprovar-lo cal superar-los tots, perquè cadascun és una capacitat professional del títol."></textarea>
 </div>
 
 <p class="noprint"><button type="button" class="btn primary" data-download>Descarrega les respostes</button> <button type="button" class="btn" data-clear>Esborra-ho tot</button> <span class="saved" aria-live="polite"></span></p>
@@ -141,6 +146,6 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 
 - la fórmula no dona error a l'**Informe de l'avaluador**;
 - sabeu explicar en un paràgraf, sense fórmules, què fa;
-- l'**Informe d'usuari** (amb *Canvia rol a… → Estudiant*) mostra les competències i no les columnes intermèdies.
+- l'**Informe d'usuari** (amb *Canvia rol a… → Estudiant*) mostra les CE o els RA i no les columnes intermèdies.
 
 > ✋ **Entrega i presentació:** pugeu les respostes a la tasca «Treball en línia 2» i prepareu una presentació de 3–4 minuts per a la sessió de tancament.

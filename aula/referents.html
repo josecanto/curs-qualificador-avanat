@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Referents d&#x27;avaluació</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Materials de l'alumnat · mateix sistema visual que text-formador.html */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --fg:#1B2438; --muted:#55607A; --line:#D8DEE5;
+  --accent:#17706B; --accent-soft:#E1F0EE; --warn:#A5461A; --warn-soft:#FBEBE2;
+  --info:#0F5A8A; --info-soft:#E3EEF7; --act:#7A4EA3; --act-soft:#F0E9F7;
+  --say-bg:#F0F6F5; --chip:#E7EBF1;
+  --head:'DM Sans',Arial,sans-serif; --body:'Nunito Sans',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--head);text-wrap:balance;line-height:1.15;margin:0}
+img{max-width:100%;height:auto}
+
+/* Capçalera i navegació entre materials */
+.topbar{max-width:1080px;margin:0 auto;padding:18px 0 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-right:auto}
+.brand b{color:var(--accent)}
+nav.mats{max-width:1080px;margin:0 auto 8px;display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+nav.mats a{flex:none;font-size:15px;font-weight:700;text-decoration:none;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav.mats a:hover{border-color:var(--accent)}
+nav.mats a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,.btn{font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{max-width:1080px;margin:0 auto;min-width:0}
+.hero{padding:22px 0 18px}
+.hero .kicker{font-family:var(--head);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.hero .lead{font-size:20px;max-width:64ch;color:var(--muted);margin:0}
+.banner{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;margin:0 0 22px}
+
+/* Seccions com a targetes */
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,3vw,32px);margin:0 0 22px;scroll-margin-top:12px}
+section.card>h2{font-size:clamp(23px,2.8vw,29px);margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+section.card>h2 .num{flex:none;font-size:15px;color:var(--accent);letter-spacing:.06em}
+section.card h3{font-size:20px;margin:22px 0 8px}
+section.card h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+section.card>:last-child{margin-bottom:0}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 5px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+/* Requadres */
+blockquote{margin:0 0 14px;border-radius:10px;padding:14px 18px;background:var(--chip);border-left:5px solid var(--muted)}
+blockquote p:last-child{margin-bottom:0}
+blockquote.idea{background:var(--say-bg);border-left-color:var(--accent)}
+blockquote.idea p{font-size:19px}
+blockquote.atencio{background:var(--warn-soft);border-left-color:var(--warn)}
+blockquote.activitat{background:var(--act-soft);border-left-color:var(--act)}
+blockquote.debat{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.debat strong:first-child{color:var(--info)}
+blockquote.dada{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.frase{background:transparent;border-left-color:var(--accent);font-family:var(--head);font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.3}
+
+/* Taules i codi */
+.tw{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td{font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--chip);border-radius:10px;padding:12px 78px 12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;font-size:15px;white-space:pre-wrap;word-break:break-word}
+pre .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+/* Plegables (solucions, lectura pedagògica) */
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:0 0 14px;background:var(--surface)}
+details>summary{cursor:pointer;font-family:var(--head);font-weight:700;padding:12px 0;color:var(--accent);list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>:last-child{margin-bottom:14px}
+
+/* Graella de materials a la portada */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0 0 6px}
+.grid a{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid a:hover{border-color:var(--accent)}
+.grid a b{display:block;font-family:var(--head);font-size:19px;color:var(--accent);margin-bottom:4px}
+.grid a span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+
+/* Formulari del treball en línia */
+p.q{margin:16px 0 6px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:16px}
+.opts input{accent-color:var(--accent);width:18px;height:18px}
+.saved{font-size:14px;color:var(--muted)}
+
+/* Peu i navegació anterior/següent */
+.pager{max-width:1080px;margin:28px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--fg)}
+.pager a small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.pager a b{font-family:var(--head);color:var(--accent)}
+.pager a.next{text-align:right}
+footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px}
+
+@media (max-width:640px){body{font-size:17px}.hero .lead{font-size:18px}}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt;padding:0}
+  .topbar,nav.mats,.tools,.pager,pre .copy,.noprint{display:none!important}
+  section.card{border:0;padding:0;margin:0 0 14pt;break-inside:auto}
+  section.card>h2{break-after:avoid}
+  blockquote,table,pre,details{break-inside:avoid}
+  details{border:0;padding:0}
+  details>summary{color:#000}
+  a{color:#000;text-decoration:none}
+  textarea{border:1px solid #999;min-height:120px;background:#fff}
+  /* Fitxa resum: dues columnes, compacta */
+  body.fitxa{font-size:8.6pt;line-height:1.35}
+  body.fitxa .hero{padding:0 0 4pt}
+  body.fitxa .hero h1{font-size:18pt;margin:0 0 2pt}
+  body.fitxa .hero .lead,body.fitxa .hero .kicker,body.fitxa footer.end{display:none}
+  body.fitxa main{columns:2;column-gap:8mm}
+  body.fitxa section.card{break-inside:avoid;margin:0 0 7pt}
+  body.fitxa section.card>h2{font-size:11.5pt;margin:0 0 3pt}
+  body.fitxa table{font-size:8pt;min-width:0}
+  body.fitxa th,body.fitxa td{padding:2pt 4pt}
+  body.fitxa th{font-size:7pt}
+  body.fitxa code{font-size:7.6pt;padding:0 2pt}
+  body.fitxa blockquote{padding:5pt 8pt;margin:0 0 4pt}
+  body.fitxa blockquote.idea p{font-size:9pt}
+  body.fitxa p,body.fitxa ul,body.fitxa ol{margin:0 0 4pt}
+  body.fitxa li{margin:0 0 1pt}
+}
+</style>
+</head>
+<body class="">
+<header class="topbar">
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · CEEDCV</a>
+  <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
+</header>
+<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html">Guia de fórmules</a><a href="referents.html" aria-current="page">Referents d&#x27;avaluació</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
+<main>
+<header class="hero">
+  <p class="kicker">Normativa</p>
+  <h1>Referents d&#x27;avaluació</h1>
+  <p class="lead">Les competències específiques, els resultats d&#x27;aprenentatge i els criteris d&#x27;avaluació dels tres ensenyaments que usem com a exemple, amb els Números ID proposats per al qualificador.</p>
+</header>
+<section class="card" id="com-usar-esta-pagina"><h2>Com usar esta pàgina</h2>
+<p>Cada ensenyament té una taula amb les competències específiques (CE) o els resultats d'aprenentatge (RA). Obriu cada bloc per a veure'n els criteris d'avaluació. Al final de cada ensenyament hi ha els <strong>Números ID</strong> proposats per a crear les categories i els ítems al qualificador.</p>
+<blockquote class="atencio">
+<p>⚠ Cotejeu sempre els textos amb la font oficial abans d'usar-los en una programació. La font de cada ensenyament s'indica al seu apartat.</p>
+</blockquote>
+</section>
+<section class="card" id="batxillerat-programacio-xarxes-i-sistemes-informatics-i"><h2>Batxillerat · Programació, Xarxes i Sistemes Informàtics I</h2>
+<p><strong>Font:</strong> Decret 108/2022, de 5 d'agost, del Consell, pel qual s'establix l'ordenació i el currículum de Batxillerat (DOGV núm. 9404, de 12.08.2022), annex de la matèria <em>Programació, Xarxes i Sistemes Informàtics I i II</em>. Text extret del PDF oficial del DOGV.</p>
+<blockquote class="atencio">
+<p>⚠ El Decret 108/2022 ha sigut modificat pel <strong>Decret 66/2024, de 21 de juny</strong>. Abans d'usar estos textos en una programació, comproveu-los amb la versió consolidada.</p>
+<p>ℹ️ Al currículum valencià de Batxillerat LOMLOE no hi ha cap matèria anomenada «Informàtica I»: la matèria d'informàtica de primer és <strong>PXSI I</strong>.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>CE</th>
+<th>Enunciat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CE1</strong></td>
+<td>Analitzar problemes de diferents contextos i tipus i afrontar la seua resolució mitjançant el desenvolupament de programari, aplicant el pensament computacional.</td>
+</tr>
+<tr>
+<td><strong>CE2</strong></td>
+<td>Dissenyar, instal·lar, configurar i administrar sistemes informàtics en l'entorn personal i de grups de treball reduïts utilitzant-los de manera segura i sostenible.</td>
+</tr>
+<tr>
+<td><strong>CE3</strong></td>
+<td>Dissenyar, configurar i administrar xarxes informàtiques segures per a grups de treball reduïts.</td>
+</tr>
+<tr>
+<td><strong>CE4</strong></td>
+<td>Aprofitar i utilitzar de manera eficient sistemes d'informació connectats en xarxa per a grups de treball reduïts.</td>
+</tr>
+<tr>
+<td><strong>CE5</strong></td>
+<td>Exercir una ciutadania digital crítica, responsable i solidària enfront dels principals reptes d'una societat digitalitzada.</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>Criteris · CE1</summary>
+<ul>
+<li><strong>1.1.</strong> Analitzar problemes de diferents contextos i tipus mitjançant l'abstracció i modelització de la realitat.</li>
+<li><strong>1.2.</strong> Resoldre problemes de complexitat mitjana, aplicant el pensament computacional de forma guiada.</li>
+<li><strong>1.3.</strong> Programar de forma guiada aplicacions de complexitat mitjana i validar-les.</li>
+<li><strong>1.4.</strong> Aplicar i respectar els drets d'autoria, llicències de drets i explotació durant la creació de programari.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE2</summary>
+<ul>
+<li><strong>2.1.</strong> Utilitzar amb precisió les unitats de mesura i sistemes de representació de la informació.</li>
+<li><strong>2.2.</strong> Raonar la selecció i interacció de components d'un sistema informàtic en l'entorn personal sobre la base dels requeriments.</li>
+<li><strong>2.3.</strong> Instal·lar, configurar i administrar sistemes operatius d'ús personal.</li>
+<li><strong>2.4.</strong> Instal·lar, configurar i administrar aplicacions d'ús personal.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE3</summary>
+<ul>
+<li><strong>3.1.</strong> Identificar els precursors i l'origen de les xarxes de comunicació i les fites més destacades de la seua evolució en el transcurs dels dos últims segles.</li>
+<li><strong>3.2.</strong> Analitzar el disseny de l'arquitectura d'una xarxa informàtica per a grups de treball reduïts.</li>
+<li><strong>3.3.</strong> Configurar i connectar de manera segura els elements d'una xarxa informàtica per a grups de treball reduïts.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE4</summary>
+<ul>
+<li><strong>4.1.</strong> Utilitzar serveis compartits d'emmagatzematge en xarxa entre diferents sistemes operatius en grups de treball reduïts.</li>
+<li><strong>4.2.</strong> Utilitzar un servidor web local de manera segura, responsable i crítica.</li>
+<li><strong>4.3.</strong> Valorar la importància de les gestions administratives en xarxa i l'ús del certificat i la signatura digital.</li>
+<li><strong>4.4.</strong> Configurar i utilitzar en manera bàsica un gestor de continguts.</li>
+<li><strong>4.5.</strong> Configurar i utilitzar un servidor de bases de dades local i eines de gestió, de manera bàsica.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE5</summary>
+<ul>
+<li><strong>5.1.</strong> Buscar i seleccionar informació tècnica a partir de diverses fonts amb sentit crític, contrastant la seua veracitat i fent ús de les eines de l'entorn personal d'aprenentatge.</li>
+<li><strong>5.2.</strong> Participar en grups de treball i utilitzar estratègies comunicatives respectuoses entre iguals en espais virtuals d'aprenentatge col·laboratiu.</li>
+<li><strong>5.3.</strong> Prendre mesures de prevenció per a realitzar un ús segur i saludable en dispositius digitals, xarxes informàtiques i serveis en xarxa.</li>
+<li><strong>5.4.</strong> Identificar les aportacions de la Informàtica al llarg de la història, valorar les seues implicacions ètiques i ecosocials per a exercir una ciutadania digital crítica que promoga el desenvolupament d'una societat igualitària.</li>
+</ul>
+</details>
+<p><strong>Números ID per al qualificador</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>ID</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Competència específica</td>
+<td><code>CE1</code> … <code>CE5</code></td>
+<td>Categoria «CE1 · Programació»</td>
+</tr>
+<tr>
+<td>Criteri d'avaluació</td>
+<td><code>CA1_1</code>, <code>CA1_2</code> … <code>CA5_4</code></td>
+<td>Criteri 1.3 → <code>CA1_3</code></td>
+</tr>
+<tr>
+<td>Evidència (tasca)</td>
+<td><code>CE1_P1</code>, <code>CE1_P2</code>, <code>CE1_PFINAL</code></td>
+<td>Pràctica de programació</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="card" id="fp-afi-gestio-de-la-documentacio-juridica-i-empresarial"><h2>FP · AFI · Gestió de la documentació jurídica i empresarial</h2>
+<p><strong>Font:</strong> Reial decret 1584/2011, de 4 de novembre, pel qual s'establix el títol de Tècnic Superior en Administració i Finances (BOE de 15.12.2011), annex I, i l'orde autonòmica de currículum del cicle.</p>
+<blockquote class="atencio">
+<p>⚠ <strong>Procedència del text.</strong> El text en valencià s'ha pres de la programació didàctica del mòdul publicada per un IES valencià (curs 2024-25), que reproduïx els resultats d'aprenentatge i els criteris del Reial decret. No s'ha pogut consultar el BOE des d'este entorn: <strong>cotejeu-lo amb l'annex I del RD 1584/2011</strong> abans d'usar-lo en una programació.</p>
+<p>ℹ️ En FP no hi ha «competències específiques» com en ESO i Batxillerat: el referent d'avaluació són els <strong>resultats d'aprenentatge (RA)</strong> i els seus <strong>criteris d'avaluació (CA)</strong>.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>RA</th>
+<th>Enunciat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RA1</strong></td>
+<td>Caracteritza l'estructura i organització de les administracions públiques establides en la Constitució espanyola i la UE, reconeixent els organismes, institucions i persones que les integren.</td>
+</tr>
+<tr>
+<td><strong>RA2</strong></td>
+<td>Actualitza periòdicament la informació jurídica requerida per l'activitat empresarial, seleccionant la legislació i jurisprudència relacionada amb l'organització.</td>
+</tr>
+<tr>
+<td><strong>RA3</strong></td>
+<td>Organitza els documents jurídics relatius a la constitució i funcionament de les entitats, complint la normativa civil i mercantil vigent segons les directrius definides.</td>
+</tr>
+<tr>
+<td><strong>RA4</strong></td>
+<td>Emplena els models de contractació privats més habituals en l'àmbit empresarial o documents de fe pública, aplicant la normativa vigent i els mitjans informàtics disponibles per a la seua presentació i signatura.</td>
+</tr>
+<tr>
+<td><strong>RA5</strong></td>
+<td>Elabora la documentació requerida pels organismes públics relatius als diferents procediments administratius, complint amb la legislació vigent i les directrius definides.</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>Criteris · RA1 · Administracions públiques</summary>
+<ul>
+<li><strong>a)</strong> S'han identificat els poders públics establits en la Constitució espanyola i les seues respectives funcions.</li>
+<li><strong>b)</strong> S'han determinat els òrgans de govern de cadascun dels poders públics així com les seues funcions, conforme a la seua legislació específica.</li>
+<li><strong>c)</strong> S'han identificat els principals òrgans de govern del poder executiu de les administracions autonòmiques i locals així com les seues funcions.</li>
+<li><strong>d)</strong> S'han definit l'estructura i funcions bàsiques de les principals institucions de la Unió Europea.</li>
+<li><strong>e)</strong> S'han descrit les funcions o competències dels òrgans i la normativa aplicable a aquests.</li>
+<li><strong>f)</strong> S'han descrit les relacions entre els diferents òrgans de la Unió Europea i la resta de les Administracions nacionals, així com la incidència de la normativa europea en la nacional.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · RA2 · Informació jurídica</summary>
+<ul>
+<li><strong>a)</strong> S'han reconegut les fonts del Dret d'acord amb l'ordenament jurídic.</li>
+<li><strong>b)</strong> S'han precisat les característiques de les normes jurídiques i dels òrgans que les elaboren, dicten, aproven i publiquen.</li>
+<li><strong>c)</strong> S'han relacionat les lleis amb la resta de normes que les desenvolupen, identificant els òrgans responsables de la seua aprovació i tramitació.</li>
+<li><strong>d)</strong> S'ha identificat l'estructura dels butlletins oficials, inclòs el diari oficial de la Unió Europea, com a mitjà de publicitat de les normes.</li>
+<li><strong>e)</strong> S'han seleccionat diferents fonts o bases de dades de documentació jurídica tradicionals i/o en Internet, establint accessos directes a les mateixes per a agilitzar els processos de cerca i localització d'informació.</li>
+<li><strong>f)</strong> S'ha detectat l'aparició de nova normativa, jurisprudència, notificacions, etc., consultant habitualment les bases de dades jurídiques que puguen afectar l'entitat.</li>
+<li><strong>g)</strong> S'ha arxivat la informació trobada en els suports o formats establits, per a posteriorment transmetre-la als departaments corresponents de l'organització.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · RA3 · Documents de constitució i funcionament</summary>
+<ul>
+<li><strong>a)</strong> S'han identificat les diferències i similituds entre les diferents formes jurídiques d'empresa.</li>
+<li><strong>b)</strong> S'ha determinat el procés de constitució d'una societat mercantil i s'ha indicat la normativa mercantil aplicable i els documents jurídics que es generen.</li>
+<li><strong>c)</strong> S'han precisat les funcions dels fedataris i els registres públics, i l'estructura i característiques dels documents públics habituals en l'àmbit dels negocis.</li>
+<li><strong>d)</strong> S'han descrit i analitzat les característiques i els aspectes més significatius dels models de documents més habituals en la vida societària: estatuts, escriptures i actes, entre altres.</li>
+<li><strong>e)</strong> S'han elaborat documents societaris a partir de les dades aportades, modificant i adaptant els models disponibles.</li>
+<li><strong>f)</strong> S'ha reconegut la importància de l'actuació dels fedataris en l'elevació a públic dels documents, estimant les conseqüències de no realitzar els tràmits oportuns.</li>
+<li><strong>g)</strong> S'han determinat les peculiaritats de la documentació mercantil concorde a l'objecte social de l'empresa.</li>
+<li><strong>h)</strong> S'ha verificat el compliment de les característiques i requisits formals dels llibres de la societat exigits per la normativa mercantil.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · RA4 · Contractació privada i fe pública</summary>
+<ul>
+<li><strong>a)</strong> S'ha descrit el concepte de contracte i la capacitat per a contractar segons la normativa espanyola.</li>
+<li><strong>b)</strong> S'han identificat les diferents modalitats de contractació i les seues característiques.</li>
+<li><strong>c)</strong> S'han identificat les normes relacionades amb els diferents tipus de contractes de l'àmbit empresarial.</li>
+<li><strong>d)</strong> S'ha recopilat i acarat la informació i documentació necessària per a l'emplenament de cada contracte, d'acord amb les instruccions rebudes.</li>
+<li><strong>e)</strong> S'han emplenat els models normalitzats, utilitzant aplicacions informàtiques, d'acord amb la informació recopilada i les instruccions rebudes.</li>
+<li><strong>f)</strong> S'han verificat les dades de cada document, comprovant el compliment i exactitud dels requisits contractuals i legals.</li>
+<li><strong>g)</strong> S'ha valorat la utilització de la signatura digital i certificats d'autenticitat en l'elaboració dels documents que ho permeten.</li>
+<li><strong>h)</strong> S'han aplicat les normes de seguretat i confidencialitat de la informació en l'ús i la custòdia dels documents.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · RA5 · Documentació per als organismes públics</summary>
+<ul>
+<li><strong>a)</strong> S'han definit el concepte i fases del procediment administratiu comú d'acord amb la normativa aplicable.</li>
+<li><strong>b)</strong> S'han determinat les característiques, requisits legals i de format dels documents oficials més habituals, generats en cadascuna de les fases del procediment administratiu i recursos davant el contenciós-administratiu.</li>
+<li><strong>c)</strong> S'ha recopilat la informació necessària per a l'elaboració de la documentació administrativa o judicial, d'acord amb els objectius del document.</li>
+<li><strong>d)</strong> S'han emplenat els impresos, models o documentació tipus, d'acord amb les dades i informació disponible i els requisits legals establits.</li>
+<li><strong>e)</strong> S'ha valorat la importància dels terminis de formulació de la documentació.</li>
+<li><strong>f)</strong> S'han preparat les renovacions o accions periòdiques derivades de les obligacions amb les administracions públiques, per a la seua presentació a l'organisme corresponent.</li>
+<li><strong>g)</strong> S'han descrit les característiques de la signatura electrònica, els seus efectes jurídics, el procés per a la seua obtenció i la normativa estatal i europea que la regula.</li>
+<li><strong>h)</strong> S'ha establit el procediment per a la sol·licitud de la certificació electrònica per a la presentació dels models oficials per via telemàtica.</li>
+<li><strong>i)</strong> S'han descrit els drets de les corporacions i els ciutadans en relació amb la presentació de documents davant l'Administració.</li>
+<li><strong>j)</strong> S'han determinat els tràmits i presentació de documents tipus en els processos i procediments de contractació pública i concessió de subvencions, segons les bases de les convocatòries i la normativa d'aplicació.</li>
+<li><strong>k)</strong> S'han determinat les condicions de custòdia dels documents i expedients relacionats amb les administracions públiques, garantint la seua […]</li>
+</ul>
+</details>
+<blockquote class="atencio">
+<p>⚠ El final del criteri 5.k) apareix tallat a la font consultada. Completeu-lo amb el text del BOE.</p>
+</blockquote>
+<p><strong>Números ID per al qualificador</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>ID</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Resultat d'aprenentatge</td>
+<td><code>RA1</code> … <code>RA5</code></td>
+<td>Categoria «RA4 · Contractació»</td>
+</tr>
+<tr>
+<td>Criteri d'avaluació</td>
+<td><code>RA1_A</code> … <code>RA5_K</code></td>
+<td>Criteri 4.e) → <code>RA4_E</code></td>
+</tr>
+<tr>
+<td>Evidència (tasca)</td>
+<td><code>RA4_T1</code>, <code>RA4_T2</code>, <code>RA4_FINAL</code></td>
+<td>Contracte emplenat</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="card" id="espa-ambit-cientificotecnologic-modul-iv-nivell-ii"><h2>ESPA · Àmbit cientificotecnològic, mòdul IV (nivell II)</h2>
+<p><strong>Font:</strong> Decret 77/2025, de 27 de maig, del Consell, pel qual s'establixen el currículum, l'ordenació i l'avaluació de l'educació bàsica de les persones adultes (DOGV núm. 10121, de 02.06.2025), annex de l'àmbit cientificotecnològic de l'Educació Secundària per a Persones Adultes. Text extret del PDF oficial.</p>
+<blockquote>
+<p>ℹ️ L'ESPA s'organitza en dos nivells de dos mòduls quadrimestrals. <strong>El mòdul IV pertany al nivell II</strong> (mòduls III i IV) i té com a referent 4t d'ESO. Els criteris d'avaluació es fixen <strong>per nivell</strong>: el mòdul IV usa els criteris del nivell II. L'àmbit integra Física i Química, Biologia i Geologia, Matemàtiques i Tecnologia i Digitalització.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>CE</th>
+<th>Enunciat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CE1</strong></td>
+<td>Resoldre problemes relacionats amb situacions diverses de l'àmbit personal, social i laboral aplicant estratègies formals, representacions i conceptes que permeten la generalització, l'abstracció de les solucions i el pensament computacional.</td>
+</tr>
+<tr>
+<td><strong>CE2</strong></td>
+<td>Desenrotllar una actitud científica apropiada davant d'un repte, qüestió o situació problemàtica de la vida quotidiana i sociolaboral que puga ser modelitzada utilitzant de manera dinàmica el mètode científic.</td>
+</tr>
+<tr>
+<td><strong>CE3</strong></td>
+<td>Analitzar temes quotidians d'àmbit cientificotecnològic utilitzant estratègies de busca i avaluació crítica de la informació per a desenrotllar el pensament crític i actuar prenent decisions personals, socials o ambientals.</td>
+</tr>
+<tr>
+<td><strong>CE4</strong></td>
+<td>Produir, interpretar i expressar idees, opinions i propostes, emprant adequadament el llenguatge matemàtic, científic i tecnològic, en les diferents formes i mitjans d'expressió del coneixement.</td>
+</tr>
+<tr>
+<td><strong>CE5</strong></td>
+<td>Seleccionar solucions tecnològiques i digitals, en funció de les necessitats, configurar-les i utilitzar-les responsablement, analitzant críticament les seues repercussions ambientals, socials, ètiques i sobre el benestar personal.</td>
+</tr>
+<tr>
+<td><strong>CE6</strong></td>
+<td>Desenrotllar destreses personals i socials que permeten abordar situacions d'incertesa gestionant les emocions, acceptant els errors com a part del procés d'aprenentatge, i treballant en equip valorant les opinions de les altres persones.</td>
+</tr>
+<tr>
+<td><strong>CE7</strong></td>
+<td>Identificar i impulsar conductes associades a objectius de desenrotllament que promoguen la sostenibilitat, afavorint la millora de la salut i benestar personal, propiciant una economia sostenible i fomentant una ciutadania activa i responsable a través de l'anàlisi i la utilització de fonaments cientificotecnològics en activitats quotidianes.</td>
+</tr>
+<tr>
+<td><strong>CE8</strong></td>
+<td>Identificar i utilitzar els raonaments cientificomatemàtics susceptibles de ser abordats en termes matemàtics, interrelacionant conceptes i procediments, per a aplicar-los en situacions reals en contextos diversos.</td>
+</tr>
+<tr>
+<td><strong>CE9</strong></td>
+<td>Manejar el simbolisme matemàtic fent transformacions i conversions entre representacions iconicomanipulatives, numèriques, simbolicoalgebraiques, tabulars, funcionals, geomètriques i gràfiques que permeten pensar matemàticament sobre situacions de la vida quotidiana.</td>
+</tr>
+<tr>
+<td><strong>CE10</strong></td>
+<td>Analitzar i identificar els elements, propietats i relacions que definixen el patrimoni natural, explicar la seua evolució al llarg del temps, reconéixer-lo en ambients pròxims i proposar accions encaminades a la seua protecció i sostenibilitat.</td>
+</tr>
+<tr>
+<td><strong>CE11</strong></td>
+<td>Interpretar i prendre consciència del cos humà, així com de les emocions i sentiments propis i aliens, també en relació amb altres sers vius, entendre el seu funcionament i desenrotllar hàbits saludables en contextos quotidians.</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary>Criteris · CE1</summary>
+<ul>
+<li><strong>1.1.</strong> Aplicar diferents estratègies per a resoldre problemes de l'àmbit social o d'iniciació a l'àmbit professional i científic, seleccionant la més adequada segons criteris d'eficiència i/o senzillesa.</li>
+<li><strong>1.2.</strong> Analitzar críticament els procediments de resolució seguits i aprendre dels errors comesos, incorporant alternatives plantejades pels companys i companyes i proposant millores.</li>
+<li><strong>1.3.</strong> Comparar la solució obtinguda amb la solució esperada d'un problema, o amb la trobada en fonts d'informació, valorant si fa falta una revisió o rectificació del procés de resolució seguit.</li>
+<li><strong>1.4.</strong> Generalitzar el procés de resolució d'un problema donat i transferir-lo a altres situacions i contextos matemàticament equivalents o de més complexitat.</li>
+<li><strong>1.5.</strong> Programar aplicacions senzilles de manera autònoma per a resoldre problemes bàsics.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE2</summary>
+<ul>
+<li><strong>2.1.</strong> Demostrar una comprensió profunda del mètode científic i aplicar els seus principis per a resoldre situacions problemàtiques en contextos quotidians i sociolaborals.</li>
+<li><strong>2.2.</strong> Formular hipòtesis, que puguen ser provades o refutades identificant variables i delimitant situacions problemàtiques reduint i descartant variables no essencials.</li>
+<li><strong>2.3.</strong> Dissenyar experiments per a verificar hipòtesis, estudiant les variables pertinents, analitzant dades utilitzant ferramentes estadístiques, interpretant resultats i reconeixent l'error com a part inherent del procés.</li>
+<li><strong>2.4.</strong> Identificar i explicar diverses concepcions errònies, proposant maneres de corregir-les i demostrant comprensió dels principis més importants de la investigació científica.</li>
+<li><strong>2.5.</strong> Participar i liderar equips de treball, assegurant una comunicació clara, distribuint tasques equitativament i contribuint a l'assoliment d'objectius comuns dins d'un projecte o investigació científica.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE3</summary>
+<ul>
+<li><strong>3.1.</strong> Avaluar la credibilitat de les fonts d'informació utilitzant diversos criteris que asseguren la fiabilitat i identificant entre fets comprovats i notícies falses.</li>
+<li><strong>3.2.</strong> Realitzar anàlisi crítica de les diferents perspectives sobre una temàtica científica controvertida, identificant possibles interessos darrere de la informació presentada.</li>
+<li><strong>3.3.</strong> Utilitzar ferramentes digitals i tecnològiques per a organitzar i gestionar la informació recopilada.</li>
+<li><strong>3.4.</strong> Analitzar i sintetitzar la informació obtinguda, creant informes o presentacions que demostren un enteniment profund i ben fonamentat.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE4</summary>
+<ul>
+<li><strong>4.1.</strong> Crear i editar continguts utilitzant diferents formats, tant físics com digitals, per a facilitar la comunicació d'idees, opinions i propostes cientificotecnològiques.</li>
+<li><strong>4.2.</strong> Utilitzar i respectar les llicències i drets d'autoria en la creació i comunicació d'idees.</li>
+<li><strong>4.3.</strong> Explicar i argumentar idees, opinions i punts de vista sobre qüestions cientificotecnològiques en diferents formats, utilitzant de manera correcta i coherent la terminologia i la simbologia adequades.</li>
+<li><strong>4.4.</strong> Participar responsablement en les comunicacions interpersonals en l'àmbit personal, acadèmic o social amb actitud cooperativa i respectuosa, tant per a intercanviar informació vinculada amb la ciència i la tecnologia, com per a construir vincles personals al voltant d'este camp de coneixement.</li>
+<li><strong>4.5.</strong> Usar eficaçment una o més llengües per a satisfer les necessitats comunicatives en l'àmbit cientificotecnològic, utilitzant un llenguatge tècnic adequat i expressions no discriminatòries i inclusives.</li>
+<li><strong>4.6.</strong> Organitzar la informació de manera estructurada, aplicant tècniques d'emmagatzematge segur.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE5</summary>
+<ul>
+<li><strong>5.1.</strong> Considerar les implicacions per al medi i l'entorn derivades d'utilitzar elements tecnològics, tant actuals com a mitjà i llarg termini.</li>
+<li><strong>5.2.</strong> Seleccionar la solució tecnològica o digital que millor s'adapte a les necessitats de l'entorn personal o en la introducció a l'entorn sociolaboral.</li>
+<li><strong>5.3.</strong> Configurar i mantindre les ferramentes tecnològiques de l'entorn personal o en la introducció a l'entorn sociolaboral.</li>
+<li><strong>5.4.</strong> Adoptar mesures preventives per a la protecció dels dispositius, les dades i la salut de les persones.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE6</summary>
+<ul>
+<li><strong>6.1.</strong> Gestionar situacions d'incertesa en una realitat cientificotecnològica canviant amb una actitud positiva, i afrontar-les utilitzant el coneixement adquirit i sentint-se competent.</li>
+<li><strong>6.2.</strong> Reforçar l'autoestima i millorar l'autoconcepte a través de la resolució de situacions problemàtiques i d'aprenentatge que involucren destreses i procediments cientificotecnològics.</li>
+<li><strong>6.3.</strong> Planificar tasques senzilles, crear estructures d'equips de treball, distribuir funcions i responsabilitats de les persones integrants i col·laborar proactivament en l'abordatge de reptes cientificotecnològics.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE7</summary>
+<ul>
+<li><strong>7.1.</strong> Determinar l'existència de relacions d'equilibri i desequilibri mediambiental (contaminació, desertificació, disminució de l'ozó, esgotament de recursos, extinció d'espècies, etc.) aplicant algunes alternatives de millora basades en fonaments cientificotecnològics.</li>
+<li><strong>7.2.</strong> Avaluar l'impacte dels avanços tecnològics quotidians en el medi ambient i el benestar de les persones i prendre decisions informades per a actuar en la millora d'estos.</li>
+<li><strong>7.3.</strong> Proposar solucions basades en conceptes científics per a millorar la salut i el benestar personal i determinar la relació d'esta amb el canvi climàtic.</li>
+<li><strong>7.4.</strong> Analitzar l'impacte econòmic de la implementació de diferents pràctiques sostenibles basades en fonaments tecnològics que repercutisquen en el foment d'una economia sostenible (ús d'energies renovables, eficiència en l'ús dels recursos, desenrotllament ètic de les empreses, foment de l'estalvi familiar, etc.) en el context econòmic actual.</li>
+<li><strong>7.5.</strong> Promoure la conscienciació i participació activa en activitats i projectes relacionats amb la sostenibilitat, promoció de la salut i el benestar personal i amb l'economia sostenible.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE8</summary>
+<ul>
+<li><strong>8.1.</strong> Establir connexions bidireccionals entre les matemàtiques i altres disciplines, usant procediments d'indagació com la identificació, el mesurament i la classificació.</li>
+<li><strong>8.2.</strong> Construir models matemàtics generals de nivell bàsic, utilitzant ferramentes algebraiques i funcionals, que representen diferents situacions i fenòmens reals, per a interpretar-los, analitzar-los i fer prediccions.</li>
+<li><strong>8.3.</strong> Comparar i valorar diferents models matemàtics que descriguen una situació o fenomen real.</li>
+<li><strong>8.4.</strong> Construir models matemàtics nous per a descriure fenòmens reals a partir de la transformació d'altres models coneguts, adaptant la seua estructura a la situació plantejada.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE9</summary>
+<ul>
+<li><strong>9.1.</strong> Saber usar amb precisió les representacions iconicomanipulatives, numèriques, simbolicoalgebraiques, tabulars, funcionals, geomètriques i gràfiques d'objectes matemàtics.</li>
+<li><strong>9.2.</strong> Fer conversions bidireccionals entre les representacions iconicomanipulatives, numèriques, simbolicoalgebraiques, tabulars, funcionals, geomètriques i gràfiques d'objectes matemàtics.</li>
+<li><strong>9.3.</strong> Seleccionar el simbolisme matemàtic adequat per a descriure matemàticament situacions de la vida quotidiana.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE10</summary>
+<ul>
+<li><strong>10.1.</strong> Confrontar les hipòtesis de l'origen de l'univers i associar esdeveniments planetaris a una escala temporal.</li>
+<li><strong>10.2.</strong> Comprendre els principals fenòmens geològics a partir de la tectònica de plaques i localitzar els seus riscos associats.</li>
+<li><strong>10.3.</strong> Conéixer com se suposa que va sorgir la vida i la biodiversitat com a resultat d'un procés d'acumulació de canvis i deduir el fonament de cada hipòtesi.</li>
+<li><strong>10.4.</strong> Contrastar evidències sobre el canvi climàtic i les seues conseqüències i validar els ODS com a resposta global a la degradació del planeta.</li>
+</ul>
+</details>
+<details>
+<summary>Criteris · CE11</summary>
+<ul>
+<li><strong>11.1.</strong> Formular el dogma central de la biologia i deduir les seues implicacions actuals en medicina, en l'ecosistema i en la societat.</li>
+<li><strong>11.2.</strong> Prendre consciència de l'anatomia i fisiologia dels aparells humans implicats en les funcions vitals.</li>
+<li><strong>11.3.</strong> Mostrar hàbits saludables basats en evidències per a promoure la salut, per exemple, amb higiene del son, gestió saludable de l'oci, contacte amb la naturalesa, ús adequat de les tecnologies, etc. De la mateixa manera, cal desenrotllar estils de vida per a evitar trastorns alimentaris, malalties infeccioses, de transmissió sexual, etc.</li>
+<li><strong>11.4.</strong> Interpretar, respectar i valorar la condició humana, la seua diversitat i les seues emocions, en solitari, col·lectives i gregàries i especialment les opcions sobre la seua sexualitat.</li>
+</ul>
+</details>
+<p><strong>Números ID per al qualificador</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>ID</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Competència específica</td>
+<td><code>CE1</code> … <code>CE11</code></td>
+<td>Categoria «CE2 · Mètode científic»</td>
+</tr>
+<tr>
+<td>Criteri d'avaluació</td>
+<td><code>CA1_1</code> … <code>CA11_4</code></td>
+<td>Criteri 2.3 → <code>CA2_3</code></td>
+</tr>
+<tr>
+<td>Evidència (tasca)</td>
+<td><code>CE2_T1</code>, <code>CE2_FINAL</code></td>
+<td>Informe d'experiment</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+</main>
+<nav class="pager" aria-label="Material anterior i següent"><a href="formules.html"><small>← Anterior</small><b>Guia de fórmules</b></a><a class="next" href="practiques.html"><small>Següent →</small><b>Quadern de pràctiques</b></a></nav>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
+<script>
+(function(){
+  // Botó «Copia» a les fórmules
+  document.querySelectorAll('pre').forEach(function(pre){
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copia';
+    b.addEventListener('click',function(){
+      var t=pre.querySelector('code').innerText;
+      var ok=function(){b.textContent='Copiat';setTimeout(function(){b.textContent='Copia'},1500)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+  // En imprimir, obri els plegables
+  var oberts=[];
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;oberts.push(d)})});
+  window.addEventListener('afterprint',function(){oberts.forEach(function(d){d.open=false});oberts=[]});
+  var pb=document.getElementById('print');if(pb)pb.addEventListener('click',function(){window.print()});
+  // Formularis: esborrany en este navegador + descàrrega de les respostes
+  document.querySelectorAll('form[data-save]').forEach(function(f){
+    var key='qa-aula-'+f.getAttribute('data-save');
+    var st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+    var els=f.querySelectorAll('textarea,input');
+    els.forEach(function(el){
+      var k=el.name||el.id;
+      if(el.type==='radio'||el.type==='checkbox'){if(st[k+'='+el.value])el.checked=true}
+      else if(st[k]!=null){el.value=st[k]}
+      el.addEventListener('input',save);el.addEventListener('change',save);
+    });
+    var msg=f.querySelector('.saved');
+    function save(){
+      var o={};
+      els.forEach(function(el){var k=el.name||el.id;
+        if(el.type==='radio'||el.type==='checkbox'){if(el.checked)o[k+'='+el.value]=true}else{o[k]=el.value}});
+      try{localStorage.setItem(key,JSON.stringify(o));if(msg)msg.textContent='Esborrany guardat en este navegador.'}catch(e){if(msg)msg.textContent='No es pot guardar l’esborrany en este navegador: descarregueu les respostes abans d’eixir.'}
+    }
+    var dl=f.querySelector('[data-download]');
+    if(dl)dl.addEventListener('click',function(){
+      var out=[document.title,''];
+      f.querySelectorAll('[data-q]').forEach(function(q){
+        out.push('## '+q.getAttribute('data-q'));
+        q.querySelectorAll('textarea').forEach(function(t){out.push(t.value||'(sense resposta)')});
+        var ch=[];q.querySelectorAll('input:checked').forEach(function(i){ch.push(i.value)});
+        if(ch.length)out.push(ch.join(', '));
+        out.push('');
+      });
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));
+      a.download=f.getAttribute('data-save')+'.txt';document.body.appendChild(a);a.click();a.remove();
+    });
+    var clr=f.querySelector('[data-clear]');
+    if(clr)clr.addEventListener('click',function(){
+      if(!confirm('Voleu esborrar totes les respostes d’este formulari?'))return;
+      try{localStorage.removeItem(key)}catch(e){}
+      els.forEach(function(el){if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value=''});
+    });
+  });
+})();
+</script>
+</body>
+</html>

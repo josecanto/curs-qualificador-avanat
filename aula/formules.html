@@ -83,7 +83,7 @@ th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);verti
 th{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 td{font-variant-numeric:tabular-nums}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
-pre{background:var(--chip);border-radius:10px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
+pre{background:var(--chip);border-radius:10px;padding:12px 78px 12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
 pre code{background:none;padding:0;font-size:15px;white-space:pre-wrap;word-break:break-word}
 pre .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
 
@@ -149,10 +149,10 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </head>
 <body class="">
 <header class="topbar">
-  <a class="brand" href="index.html">Qualificador <b>avançat</b> · EOI</a>
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · CEEDCV</a>
   <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
 </header>
-<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html" aria-current="page">Guia de fórmules</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
+<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html" aria-current="page">Guia de fórmules</a><a href="referents.html">Referents d&#x27;avaluació</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
 <main>
 <header class="hero">
   <p class="kicker">Referència</p>
@@ -160,7 +160,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
   <p class="lead">Com s&#x27;escriuen les fórmules al qualificador d&#x27;Aules, les tres regles que eviten quasi tots els errors i les fórmules del taller llestes per a copiar.</p>
 </header>
 <section class="card" id="1-com-es-una-formula-d-aules"><h2><span class="num">1</span>Com és una fórmula d&#x27;Aules</h2>
-<pre><code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
 </code></pre>
 <div class="tw"><table>
 <thead>
@@ -175,7 +175,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <td>Tota fórmula comença amb el signe igual</td>
 </tr>
 <tr>
-<td><code>[[PCTE_FINAL]]</code></td>
+<td><code>[[RA4_FINAL]]</code></td>
 <td>El <strong>Número ID</strong> d'un ítem, entre claudàtors dobles</td>
 </tr>
 <tr>
@@ -206,58 +206,53 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <tr>
 <td><code>average(a;b;…)</code></td>
 <td>Mitjana</td>
-<td><code>average([[T1]];[[T2]])</code></td>
+<td><code>average([[CA1_1]];[[CA1_2]])</code></td>
 </tr>
 <tr>
 <td><code>sum(a;b;…)</code></td>
 <td>Suma</td>
-<td><code>sum([[T1]];[[T2]])</code></td>
+<td><code>sum([[CE2_T1]];[[CE2_T2]])</code></td>
 </tr>
 <tr>
 <td><code>max(a;b;…)</code></td>
 <td>El valor més alt</td>
-<td><code>max([[T1]];[[T2]];[[T3]])</code></td>
+<td><code>max([[CE1_P1]];[[CE1_P2]])</code></td>
 </tr>
 <tr>
 <td><code>min(a;b;…)</code></td>
 <td>El valor més baix</td>
-<td><code>min([[CTO]];[[CTE]])</code></td>
+<td><code>min([[RA1]];[[RA2]];[[RA3]])</code></td>
 </tr>
 <tr>
 <td><code>round(x;d)</code></td>
 <td>Arredoneix a <em>d</em> decimals</td>
-<td><code>round([[PCTE]];1)</code></td>
+<td><code>round([[RA4]];1)</code></td>
 </tr>
 <tr>
 <td><code>if(cond;a;b)</code></td>
 <td>Si la condició es compleix, <em>a</em>; si no, <em>b</em></td>
-<td><code>if([[PCTE]]&gt;=5;[[PCTE]];0)</code></td>
+<td><code>if([[RA5]]&gt;=5;[[RA5]];0)</code></td>
 </tr>
 <tr>
 <td><code>and(c1;c2;…)</code></td>
-<td>Cert si es compleixen totes les condicions</td>
-<td><code>and([[CTO]]&gt;=4;[[CTE]]&gt;=4)</code></td>
+<td>Cert si es compleixen totes</td>
+<td><code>and([[CE8]]&gt;=4;[[CE9]]&gt;=4)</code></td>
 </tr>
 <tr>
 <td><code>or(c1;c2;…)</code></td>
 <td>Cert si se'n compleix alguna</td>
-<td><code>or([[T1]]&gt;0;[[T2]]&gt;0)</code></td>
-</tr>
-<tr>
-<td><code>floor(x)</code>, <code>ceil(x)</code>, <code>abs(x)</code></td>
-<td>Arredonir cap avall, cap amunt, valor absolut</td>
-<td><code>floor([[PCTE]])</code></td>
+<td><code>or([[CE1_P1]]&gt;0;[[CE1_P2]]&gt;0)</code></td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Comparadors:</strong> <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (igual). Una comparació val 1 si és certa i 0 si és falsa.</p>
+<p><strong>Comparadors:</strong> <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (igual). Una comparació val 1 si és certa i 0 si és falsa; això permet comptar coses, com les tasques lliurades.</p>
 <blockquote class="atencio">
 <p>⚠ <strong>No existeixen:</strong> <code>ISBLANK</code>, <code>NOT</code>, l'operador «diferent de» (<code>&lt;&gt;</code> o <code>!=</code>) ni els textos entre cometes (<code>"Apte"</code>). Una fórmula només pot retornar números.</p>
 </blockquote>
 </section>
 <section class="card" id="3-les-tres-regles-d-or"><h2><span class="num">3</span>Les tres regles d&#x27;or</h2>
 <h3>1. Separeu sempre amb punt i coma</h3>
-<p>Amb la interfície en valencià, la coma és el separador decimal. Si escriviu <code>if([[T3]]&gt;0,[[T3]],[[T2]])</code>, Aules llig les comes com a decimals i la fórmula dona error.</p>
+<p>Amb la interfície en valencià, la coma és el separador decimal. Si separeu amb comes, Aules les llig com a decimals i la fórmula dona error.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -267,19 +262,19 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </thead>
 <tbody>
 <tr>
-<td><code>=average([[T1]],[[T2]])</code></td>
-<td><code>=average([[T1]];[[T2]])</code></td>
+<td><code>=average([[CA1_1]],[[CA1_2]])</code></td>
+<td><code>=average([[CA1_1]];[[CA1_2]])</code></td>
 </tr>
 <tr>
-<td><code>=if([[T3]]&gt;0,[[T3]],[[T2]])</code></td>
-<td><code>=if([[T3]]&gt;0;[[T3]];[[T2]])</code></td>
+<td><code>=if([[RA5]]&gt;=5,[[RA5]],0)</code></td>
+<td><code>=if([[RA5]]&gt;=5;[[RA5]];0)</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Els decimals podeu escriure'ls amb coma (<code>0,7</code>), que és com Aules els mostrarà després; el punt (<code>0.7</code>) també s'accepta.</p>
+<p>Els decimals podeu escriure'ls amb coma (<code>0,7</code>); el punt (<code>0.7</code>) també s'accepta.</p>
 <h3>2. Una nota buida val 0</h3>
 <p>Una tasca sense qualificar compta com a 0 dins de la fórmula. Per a preguntar «té nota?», useu <code>[[X]]&gt;0</code>:</p>
-<pre><code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]];[[PCTE_T2]])
+<pre><code>=if([[CE1_PFINAL]]&gt;0;[[CE1_PFINAL]];[[CE1_P2]])
 </code></pre>
 <p>Si totes les notes que usa la fórmula estan buides, el resultat també queda buit.</p>
 <h3>3. Poseu parèntesis a les comparacions</h3>
@@ -293,64 +288,75 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </thead>
 <tbody>
 <tr>
-<td><code>=if([[A]]-[[B]]&gt;2;1;0)</code></td>
-<td><code>=if(([[A]]-[[B]])&gt;2;1;0)</code></td>
+<td><code>=if([[RA5]]-[[RA4]]&gt;2;1;0)</code></td>
+<td><code>=if(([[RA5]]-[[RA4]])&gt;2;1;0)</code></td>
 </tr>
 </tbody>
 </table></div>
 </section>
 <section class="card" id="4-les-formules-del-taller"><h2><span class="num">4</span>Les fórmules del taller</h2>
-<p>Totes s'han comprovat amb el motor de càlcul de Moodle i valors de prova. Substituïu els IDs pels vostres.</p>
-<h3>Models de càlcul</h3>
-<p><strong>Acumulatiu</strong>: mitjana de totes les tasques.</p>
-<pre><code>=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])
+<p>Totes s'han comprovat amb el motor de càlcul de Moodle i valors de prova. Els <strong>pesos</strong> són exemples: substituïu-los pels de la vostra programació.</p>
+<h3>Batxillerat · PXSI I</h3>
+<p><strong>Una CE com a mitjana dels seus criteris</strong></p>
+<pre><code>=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
 </code></pre>
-<p><strong>Evolutiu</strong>: l'última evidència, si n'hi ha.</p>
-<pre><code>=if([[PCTE_T3]]&gt;0;[[PCTE_T3]];[[PCTE_T2]])
+<p><strong>Nota de la matèria</strong> (CE1 35 %, CE2 20 %, CE3 15 %, CE4 20 %, CE5 10 %)</p>
+<pre><code>=[[CE1]]*0,35+[[CE2]]*0,2+[[CE3]]*0,15+[[CE4]]*0,2+[[CE5]]*0,1
 </code></pre>
-<p><strong>Suficiència</strong>: la final, si la mitjana prèvia arriba a 5.</p>
-<pre><code>=if(average([[PCTE_T1]];[[PCTE_T2]])&gt;=5;[[PCTE_T3]];[[PCTE_T2]])
+<p><strong>Acumulatiu</strong></p>
+<pre><code>=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
 </code></pre>
-<p><strong>Última evidència</strong>: la final; si no n'hi ha, la mitjana de les anteriors.</p>
-<pre><code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))
+<p><strong>Evolutiu</strong></p>
+<pre><code>=if([[CE1_PFINAL]]&gt;0;[[CE1_PFINAL]];[[CE1_P2]])
 </code></pre>
-<p><strong>Millor de tres</strong></p>
-<pre><code>=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])
+<p><strong>Suficiència</strong></p>
+<pre><code>=if(average([[CE1_P1]];[[CE1_P2]])&gt;=5;[[CE1_PFINAL]];[[CE1_P2]])
 </code></pre>
-<p><strong>70 % nivell final + 30 % procés</strong></p>
-<pre><code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))
+<p><strong>Millor de tres pràctiques</strong></p>
+<pre><code>=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
 </code></pre>
-<h3>Combinar competències</h3>
-<p><strong>Ponderada</strong> (CTO 70 %, CTE 30 %)</p>
-<pre><code>=[[CTO]]*0,7+[[CTE]]*0,3
+<p><strong>Progrés</strong> i <strong>progrés normalitzat</strong></p>
+<pre><code>=if(and([[CE1_P1]]&gt;0;[[CE1_PFINAL]]&gt;0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
 </code></pre>
-<p><strong>Compensació amb llindar 4</strong></p>
-<pre><code>=if(and([[CTO]]&gt;=4;[[CTE]]&gt;=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))
+<pre><code>=if(and([[CE1_P1]]&gt;0;[[CE1_PFINAL]]&gt;0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)
 </code></pre>
-<p><strong>Requisit mínim</strong></p>
-<pre><code>=if([[PCTE]]&gt;=5;[[PCTE]];0)
+<h3>FP · AFI · Gestió de la documentació jurídica i empresarial</h3>
+<p><strong>Un RA a partir dels seus criteris amb pesos</strong></p>
+<pre><code>=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
 </code></pre>
-<p><strong>Requisit mínim suau</strong></p>
-<pre><code>=if([[PCTE]]&gt;=5;[[PCTE]];[[PCTE]]/2)
+<p><strong>Última evidència en un RA</strong></p>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
 </code></pre>
-<h3>Ítems manuals</h3>
-<p><strong>Rúbrica amb pesos</strong> (coherència i correcció prioritzades)</p>
-<pre><code>=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)
+<p><strong>70 % evidència final + 30 % procés</strong></p>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))
 </code></pre>
-<p><strong>Progrés</strong> (final menys inicial)</p>
-<pre><code>=if(and([[PCTE_T1]]&gt;0;[[PCTE_FINAL]]&gt;0);round([[PCTE_FINAL]]-[[PCTE_T1]];1);0)
+<p><strong>Nota del mòdul amb mínim de 5 en cada RA</strong> (RA1 15 %, RA2 15 %, RA3 25 %, RA4 25 %, RA5 20 %)</p>
+<pre><code>=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])&gt;=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))
 </code></pre>
-<p><strong>Progrés normalitzat</strong> (sobre el recorregut possible fins al 10)</p>
-<pre><code>=if(and([[PCTE_T1]]&gt;0;[[PCTE_FINAL]]&gt;0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)
+<p><strong>Ajust professional limitat</strong> (com a màxim +1, només si el RA arriba a 4)</p>
+<pre><code>=if([[RA5_NOTA]]&gt;=4;[[RA5_NOTA]]+min([[RA5_AJUST]];1);[[RA5_NOTA]])
 </code></pre>
-<p><strong>Ajust professional limitat</strong> (com a màxim +1, només si la nota arriba a 4)</p>
-<pre><code>=if([[PCTE_NOTA]]&gt;=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])
+<h3>ESPA · Àmbit cientificotecnològic, mòdul IV</h3>
+<p><strong>Compensació amb llindar entre CE8 i CE9</strong></p>
+<pre><code>=if(and([[CE8]]&gt;=4;[[CE9]]&gt;=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))
 </code></pre>
-<p><strong>Ítem de control</strong> (1 = revisar, si la diferència entre grups supera 2 punts)</p>
-<pre><code>=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))&gt;2;1;0)
+<p><strong>Informe científic per criteris amb pesos</strong></p>
+<pre><code>=round([[CA2_2]]*0,3+[[CA2_3]]*0,35+[[CA3_4]]*0,15+[[CA4_3]]*0,2;1)
+</code></pre>
+<p><strong>Nota de l'àmbit</strong> (totes les CE pesen igual)</p>
+<pre><code>=average([[CE1]];[[CE2]];[[CE3]];[[CE4]];[[CE5]];[[CE6]];[[CE7]];[[CE8]];[[CE9]];[[CE10]];[[CE11]])
+</code></pre>
+<p><strong>Percentatge de lliuraments</strong> (ítem ocult)</p>
+<pre><code>=(([[CE2_T1]]&gt;0)+([[CE2_T2]]&gt;0)+([[CE2_T3]]&gt;0)+([[CE2_T4]]&gt;0))/4*10
+</code></pre>
+<p><strong>Alerta d'abandó</strong> (1 si ha lliurat menys de 3 de 4 tasques)</p>
+<pre><code>=if((([[CE2_T1]]&gt;0)+([[CE2_T2]]&gt;0)+([[CE2_T3]]&gt;0)+([[CE2_T4]]&gt;0))&lt;3;1;0)
+</code></pre>
+<p><strong>Alerta de dispersió entre grups</strong> (1 si la diferència supera 2 punts)</p>
+<pre><code>=if((max([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]])-min([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]]))&gt;2;1;0)
 </code></pre>
 <blockquote class="atencio">
-<p>⚠ <strong>Límits.</strong> El resultat d'un element calculat queda sempre entre la seua qualificació mínima i màxima: un progrés negatiu es mostra com a 0 si el mínim és 0. Al progrés normalitzat, una primera nota de 10 provoca una divisió entre zero.</p>
+<p>⚠ <strong>Límits.</strong> El resultat d'un element calculat queda sempre entre la seua qualificació mínima i màxima: un progrés negatiu es mostra com a 0 si el mínim és 0.</p>
 </blockquote>
 </section>
 <section class="card" id="5-si-la-formula-no-funciona"><h2><span class="num">5</span>Si la fórmula no funciona</h2>
@@ -365,7 +371,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <tbody>
 <tr>
 <td>Error en desar la fórmula</td>
-<td>Un ID mal escrit (majúscula, espai, guió)</td>
+<td>Un ID mal escrit (majúscula, espai, punt)</td>
 <td>Copieu l'ID del camp <em>Número ID</em> i enganxeu-lo</td>
 </tr>
 <tr>
@@ -396,12 +402,12 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </tbody>
 </table></div>
 <blockquote class="idea">
-<p>💡 <strong>Abans d'usar-la amb alumnat real</strong>, proveu la fórmula al curs de proves amb un estudiant i casos extrems: totes les notes, alguna buida, una nota per davall del llindar.</p>
+<p>💡 <strong>Abans d'usar-la amb alumnat real</strong>, proveu la fórmula al curs de proves amb casos extrems: totes les notes, alguna buida, un RA per davall de 5.</p>
 </blockquote>
 </section>
 </main>
-<nav class="pager" aria-label="Material anterior i següent"><a href="sessio-2.html"><small>← Anterior</small><b>Sessió 2</b></a><a class="next" href="practiques.html"><small>Següent →</small><b>Quadern de pràctiques</b></a></nav>
-<footer class="end">Taller «Qualificador avançat en les EOI» · CEFIRE de Llengües i Internacionalització · curs 2025-2026.</footer>
+<nav class="pager" aria-label="Material anterior i següent"><a href="sessio-2.html"><small>← Anterior</small><b>Sessió 2</b></a><a class="next" href="referents.html"><small>Següent →</small><b>Referents d&#x27;avaluació</b></a></nav>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
 <script>
 (function(){
   // Botó «Copia» a les fórmules

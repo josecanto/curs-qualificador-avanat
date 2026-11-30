@@ -83,7 +83,7 @@ th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);verti
 th{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 td{font-variant-numeric:tabular-nums}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
-pre{background:var(--chip);border-radius:10px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
+pre{background:var(--chip);border-radius:10px;padding:12px 78px 12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
 pre code{background:none;padding:0;font-size:15px;white-space:pre-wrap;word-break:break-word}
 pre .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
 
@@ -149,10 +149,10 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </head>
 <body class="">
 <header class="topbar">
-  <a class="brand" href="index.html">Qualificador <b>avançat</b> · EOI</a>
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · CEEDCV</a>
   <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
 </header>
-<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html">Guia de fórmules</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html" aria-current="page">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
+<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html">Guia de fórmules</a><a href="referents.html">Referents d&#x27;avaluació</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html" aria-current="page">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
 <main>
 <header class="hero">
   <p class="kicker">Treball autònom · setmanes 1 i 2</p>
@@ -182,11 +182,16 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p class="q"><b>1. Com està organitzat el qualificador?</b></p>
 <div class="opts">
 <label><input type="checkbox" name="t1-org" value="Per tasques"> Per tasques</label>
-<label><input type="checkbox" name="t1-org" value="Per unitats"> Per unitats</label>
-<label><input type="checkbox" name="t1-org" value="Per competències"> Per competències</label>
+<label><input type="checkbox" name="t1-org" value="Per temes o UT"> Per temes o UT</label>
+<label><input type="checkbox" name="t1-org" value="Per CE o RA"> Per CE o RA</label>
 <label><input type="checkbox" name="t1-org" value="Mixt"> Mixt</label>
 </div>
 <textarea id="t1-org-txt" aria-label="Descripció de l'organització" placeholder="Descriviu les categories que té i què hi ha dins de cadascuna."></textarea>
+</div>
+
+<div data-q="Criteris de la programació">
+<label class="q" for="t1-crit">Els criteris d'avaluació de la vostra programació apareixen al qualificador? On?</label>
+<textarea id="t1-crit"></textarea>
 </div>
 
 <div data-q="2. Càlcul">
@@ -195,12 +200,12 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </div>
 
 <div data-q="3. Progrés">
-<label class="q" for="t1-prog">3. Té en compte el progrés? Què passaria amb un alumne que fa 2 · 4 · 8 en producció escrita?</label>
+<label class="q" for="t1-prog">3. Té en compte el progrés? Què passaria amb un alumne que fa 4 · 6 · 8 en les evidències d'una mateixa CE o RA?</label>
 <textarea id="t1-prog"></textarea>
 </div>
 
 <div data-q="4. Compensació">
-<label class="q" for="t1-comp">4. Es poden compensar competències? Un alumne amb un 3 en comprensió escrita podria aprovar?</label>
+<label class="q" for="t1-comp">4. Es poden compensar competències o RA? Un alumne amb una CE o un RA a 3 podria aprovar? Ho permet la vostra programació?</label>
 <textarea id="t1-comp"></textarea>
 </div>
 
@@ -231,7 +236,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <h3>Passos</h3>
 <ol>
 <li><strong>Dissenyeu la nomenclatura d'IDs en paper</strong>, abans de crear res.</li>
-<li>Creeu les <strong>categories per competència</strong> (CTO, CTE, PCTO, PCTE, MED i, si escau, EC).</li>
+<li>Creeu les <strong>categories per competència específica o per resultat d'aprenentatge</strong> (<code>CE1</code>… o <code>RA1</code>…), seguint la vostra programació.</li>
 <li>Assigneu el <strong>Número ID</strong> a cada ítem.</li>
 <li>Trieu el <strong>model de càlcul</strong> d'almenys una categoria (comenceu per la que més dubtes vos genera) i escriviu la fórmula.</li>
 <li>Decidiu <strong>què amagueu</strong> a l'alumnat.</li>
@@ -245,7 +250,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </div>
 
 <div data-q="1. Categories i IDs">
-<label class="q" for="t2-ids">1. Categories i Números ID dels ítems (p. ex. «PCTE: PCTE_T1, PCTE_T2, PCTE_FINAL»)</label>
+<label class="q" for="t2-ids">1. Categories i Números ID dels ítems (p. ex. «CE1: CA1_1, CA1_2, CE1_P1, CE1_PFINAL» o «RA4: RA4_A… RA4_H, RA4_T1»)</label>
 <textarea id="t2-ids" rows="6"></textarea>
 </div>
 
@@ -282,7 +287,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 
 <div data-q="7. Paràgraf per a la guia docent">
 <label class="q" for="t2-guia">7. Paràgraf per a la guia docent, sense fórmules</label>
-<textarea id="t2-guia" rows="5" placeholder="Exemple: La vostra nota de producció escrita serà la de la tasca final integradora, sempre que l'entregueu. Si no, farem la mitjana de les dues tasques del curs, perquè la tasca final mostra millor el vostre nivell."></textarea>
+<textarea id="t2-guia" rows="5" placeholder="Exemple: La nota del mòdul és la mitjana ponderada dels cinc resultats d'aprenentatge. Per a aprovar-lo cal superar-los tots, perquè cadascun és una capacitat professional del títol."></textarea>
 </div>
 
 <p class="noprint"><button type="button" class="btn primary" data-download>Descarrega les respostes</button> <button type="button" class="btn" data-clear>Esborra-ho tot</button> <span class="saved" aria-live="polite"></span></p>
@@ -292,7 +297,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <ul>
 <li>la fórmula no dona error a l'<strong>Informe de l'avaluador</strong>;</li>
 <li>sabeu explicar en un paràgraf, sense fórmules, què fa;</li>
-<li>l'<strong>Informe d'usuari</strong> (amb <em>Canvia rol a… → Estudiant</em>) mostra les competències i no les columnes intermèdies.</li>
+<li>l'<strong>Informe d'usuari</strong> (amb <em>Canvia rol a… → Estudiant</em>) mostra les CE o els RA i no les columnes intermèdies.</li>
 </ul>
 <blockquote class="activitat">
 <p>✋ <strong>Entrega i presentació:</strong> pugeu les respostes a la tasca «Treball en línia 2» i prepareu una presentació de 3–4 minuts per a la sessió de tancament.</p>
@@ -300,7 +305,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </section>
 </main>
 <nav class="pager" aria-label="Material anterior i següent"><a href="casos.html"><small>← Anterior</small><b>Casos pràctics</b></a><a class="next" href="fitxa-resum.html"><small>Següent →</small><b>Fitxa resum</b></a></nav>
-<footer class="end">Taller «Qualificador avançat en les EOI» · CEFIRE de Llengües i Internacionalització · curs 2025-2026.</footer>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
 <script>
 (function(){
   // Botó «Copia» a les fórmules

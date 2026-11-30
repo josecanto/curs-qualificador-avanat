@@ -3,21 +3,21 @@ fitxer: sessio-2.html
 nav: Sessió 2
 kicker: Setmana 2 · Sessió síncrona
 titol: Automatització, anàlisi i fórmules
-lead: Partim de decisions pedagògiques explícites i construïm el sistema que les aplica. Després aprenem a llegir el que el qualificador ens diu de l'alumnat.
-descripcio: Models de càlcul, Números ID, ítems manuals, condicions, patrons d'alarma i què mostrar a l'alumnat.
+lead: Partim de decisions pedagògiques explícites, qualifiquem per criteris i construïm el sistema que ho aplica. Després aprenem a llegir el que el qualificador ens diu de l'alumnat.
+descripcio: Models de càlcul, Números ID, qualificació per criteris, mínims per RA, patrons d'alarma i què mostrar a l'alumnat.
 ---
 
 ## 1 · Automatitzar és fer explícites les decisions
 
-En Carles, alumne de B1 d'anglés, ha fet tres tasques de producció escrita:
+En Carles cursa PXSI I a distància. Per a la **CE1** ha fet tres pràctiques de programació:
 
-| Tasca | Contingut | Nota |
+| ID a Aules | Pràctica | Nota |
 |---|---|---|
-| `PCTE_T1` | Carta de presentació (setmana 2) | 4 |
-| `PCTE_T2` | Ressenya d'un film (setmana 6) | 6 |
-| `PCTE_T3` | Tasca integradora final (setmana 11) | 8 |
+| `CE1_P1` | Calculadora de despeses (setmana 3) | 4 |
+| `CE1_P2` | Gestor de notes amb llistes (setmana 7) | 6 |
+| `CE1_PFINAL` | Joc de preguntes amb fitxers (setmana 12) | 8 |
 
-> ✋ **Quina nota li donaríeu en producció escrita, i per què?** No cal una xifra exacta: doneu una lògica.
+> ✋ **Quina nota reflecteix millor el grau d'assoliment de la CE1, i per què?** Doneu una lògica, no només una xifra.
 
 Hi ha tres respostes defensables:
 
@@ -25,15 +25,15 @@ Hi ha tres respostes defensables:
 - **«Un 6, la mitjana»**: totes les evidències compten igual i es premia la constància.
 - **«Depén de com ho hages dissenyat»**: sense un model triat, no es pot respondre.
 
-> 💡 **Si no decidim, el sistema decideix per nosaltres.** Aules, per defecte, fa la mitjana. Fer la mitjana també és una decisió: no és neutre. En Carles tindria un 6, encara que el seu nivell actual siga un 8.
+> 💡 **Si no decidim, el sistema decideix per nosaltres.** Aules, per defecte, fa la mitjana. Fer la mitjana també és una decisió: no és neutre.
 
-**Automatitzar** vol dir prendre la decisió una sola vegada, en dissenyar el qualificador, i escriure-la com una regla que s'aplica a tot l'alumnat. Té tres virtuts:
+**Automatitzar** vol dir prendre la decisió una vegada, en dissenyar el qualificador, i escriure-la com una regla que s'aplica a tot l'alumnat:
 
 | Virtut | Què vol dir |
 |---|---|
 | **Coherència** | La mateixa regla per a tothom |
 | **Equitat** | La regla és visible i justificable davant una reclamació |
-| **Transparència** | Es documenta a la guia docent i l'alumnat la coneix des del principi |
+| **Transparència** | Està a la programació i l'alumnat la coneix des del principi |
 
 > «Automatitzar no elimina el judici docent: el fa explícit.»
 
@@ -42,182 +42,184 @@ Hi ha tres respostes defensables:
 | Model | Lògica | En Carles (4 · 6 · 8) | Risc |
 |---|---|---|---|
 | **Acumulatiu** | Totes les evidències valen igual | 6 | Amaga el progrés |
-| **Evolutiu** | L'última evidència és el nivell actual | 8 | Premia qui només treballa al final |
-| **Suficiència** | La tasca final, si abans hi ha un mínim | 8 | Cal fixar bé el mínim |
+| **Evolutiu** | L'última evidència és el grau d'assoliment actual | 8 | Premia qui només treballa al final |
+| **Suficiència** | La final, si abans hi ha un mínim | 8 | Cal fixar bé el mínim |
 
 **Acumulatiu**
 
 ```
-=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])
+=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
 ```
 
-**Evolutiu**: si la tasca final té nota, val la final; si no, la anterior.
+**Evolutiu**: si la pràctica final té nota, val la final; si no, la segona.
 
 ```
-=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])
+=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])
 ```
 
-**Suficiència**: la final, però només si la mitjana de les anteriors arriba a 5.
+**Suficiència**: la final, si la mitjana de les anteriors arriba a 5.
 
 ```
-=if(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])
+=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])
 ```
 
-> 💡 La pregunta no és quina fórmula és millor, sinó **quin model reflecteix la vostra concepció de l'avaluació**. Un cop decidit, comuniqueu-lo a l'alumnat abans de començar el curs.
+### Un exemple complet en FP
 
-### Un exemple complet: «prioritza l'última evidència»
+AFI, Gestió de la documentació jurídica i empresarial, **RA4** (emplenar els models de contractació privats):
 
-| ID a Aules | Tasca | Quan |
+| ID a Aules | Evidència | Quan |
 |---|---|---|
-| `PCTE_T1` | Carta de presentació personal | Setmana 3 |
-| `PCTE_T2` | Ressenya d'un esdeveniment cultural | Setmana 7 |
-| `PCTE_FINAL` | Dossier integrador (3 textos) | Setmana 12 |
+| `RA4_T1` | Contracte de compravenda | Setmana 4 |
+| `RA4_T2` | Contracte d'arrendament | Setmana 8 |
+| `RA4_FINAL` | Dossier de contractes signats digitalment | Setmana 12 |
 
-**En llengua natural:** si ha presentat la tasca final, és la que representa el seu nivell; si no, fem la mitjana de les dues primeres.
+**En llengua natural:** si ha presentat el dossier final, és el que representa el grau d'assoliment del RA4; si no, la mitjana dels dos contractes.
 
 ```
-=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))
+=if([[RA4_FINAL]]>0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
 ```
+
+> 💡 La pregunta no és quina fórmula és millor, sinó **quin model reflecteix la vostra concepció de l'avaluació**. I ha d'estar a la programació abans de començar.
 
 ## 3 · Els Números ID
 
-Cada ítem que apareix en una fórmula necessita un **Número ID**, que s'escriu entre claudàtors dobles: `[[PCTE_T1]]`. Sense ID, la fórmula no funciona.
+Cada ítem que apareix en una fórmula necessita un **Número ID**, entre claudàtors dobles. Patró proposat per al centre:
 
-| ❌ Eviteu | ✓ Recomanat |
-|---|---|
-| `Tarea 1` (espais, minúscules, accents) | `PCTE_T1` |
-| `PCTE Tarea 1` (espai al mig) | `PCTE_T1` |
-| `T1` i `TAREA2` (abreviatures mixtes) | `T1` i `T2` |
-| `[PCTE_T1]` (claudàtors a l'ID) | `PCTE_T1` (claudàtors només a la fórmula) |
-| `PCTE-T1` (guió normal) | `PCTE_T1` (guió baix) |
+| Element | ID | Exemple |
+|---|---|---|
+| Competència específica | `CE1` | PXSI I, ESPA |
+| Resultat d'aprenentatge | `RA4` | AFI |
+| Criteri d'una CE | `CA1_3` | Criteri 1.3 |
+| Criteri d'un RA | `RA4_E` | Criteri 4.e) |
+| Evidència | `CE1_P2` · `RA4_FINAL` | Pràctica 2 · dossier final |
 
-> ⚠ **Dissenyeu la nomenclatura en paper abans de crear els ítems.** Patró recomanat: `COMPETENCIA_TASCA` (`CTO_T1`, `PCTE_FINAL`, `MED_T2`). Quan una fórmula té cinc o sis referències, llegir-la depén d'això.
+> ⚠ **Majúscules i guió baix; sense espais, accents ni punts** (`CA1.3` no és un bon ID). Dissenyeu la nomenclatura en paper abans de crear els ítems.
 
-## 4 · Ítems manuals
+## 4 · Qualificar per criteris
 
-Un **ítem manual** és una columna del qualificador que no està vinculada a cap activitat. La creeu directament, amb nom, Número ID i qualificació màxima, i la ompliu a mà o amb una fórmula. Resolen un problema real: **una activitat pot avaluar diverses competències**, però Aules només li dona una nota.
+Una tasca sol evidenciar diversos criteris. La pràctica final d'en Carles evidencia el 1.2 (resoldre el problema), el 1.3 (programar i validar l'aplicació) i el 1.4 (respectar les llicències). Si només li posem un 8 global, no sabem si ha fallat en les llicències.
 
-### Ús 1 · Descompondre una rúbrica
+La solució són els **ítems manuals**: columnes del qualificador no vinculades a cap activitat. Podeu crear-ne una per criteri i calcular la competència a partir d'elles.
 
-En lloc d'una nota global per a una redacció, tres ítems: `PCTE_COHERENCIA`, `PCTE_CORRECCIO` i `PCTE_ADEQUACIO`. El feedback és més precís i podeu seguir l'evolució de cada criteri al llarg del curs.
-
-### Ús 2 · Registrar el progrés
+**Una CE com a mitjana dels seus criteris**
 
 ```
-=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round([[PCTE_FINAL]]-[[PCTE_T1]];1);0)
+=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
 ```
 
-De 4 a 7 dona 3; de 6 a 6 dona 0. Tingueu en compte que no és just amb qui ja partia d'una nota alta, i que un progrés negatiu queda en 0 si la qualificació mínima de l'ítem és 0.
-
-### Ús 3 · Ajust professional justificat
-
-Un ítem `AJUST_DOCENT` que permet sumar fins a un punt en casos excepcionals.
-
-| Risc | Com gestionar-lo |
-|---|---|
-| Subjectivitat | Criteris d'ús escrits |
-| Inconsistència dins del grup | Els mateixos criteris per a tothom |
-| Difícil de justificar | Només en casos excepcionals |
-| Tracte desigual | Visible al qualificador, no amagat |
-
-## 5 · Condicions: compensació i mínims
-
-### Compensació amb llindar
-
-> **Criteri:** si té almenys un 4 en CTO i en CTE, la nota de comprensió és la mitjana. Si alguna és inferior a 4, la nota és la més baixa.
+**Un RA amb criteris que no pesen igual** (es dona més pes a emplenar el model, 4.e)
 
 ```
-=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))
+=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
 ```
 
-| Alumne | CTO | CTE | Resultat | Per què |
-|---|---|---|---|---|
-| Anna | 7 | 6 | 6,5 | Totes dues ≥ 4 → mitjana |
-| Berta | 8 | 3 | 3 | CTE < 4 → la més baixa |
-| Carla | 4 | 4 | 4 | Totes dues ≥ 4 → mitjana |
-| David | 9 | 2 | 2 | Amb la mitjana tindria un 5,5 i aprovaria |
+> 💡 Una mitjana ponderada simple també es pot fer sense fórmula, amb l'agregació **Mitjana ponderada de qualificacions** de la categoria. La fórmula és necessària quan hi ha condicions.
 
-### Requisit mínim
+### Altres usos dels ítems manuals
 
-> **Criteri:** si no arriba al 5 en producció escrita, la nota de PCTE és 0.
+- **Progrés:** `=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)`
+- **Ajust professional** limitat a un punt, documentat i visible.
+- **Control** (ocults a l'alumnat): percentatge de lliuraments, dispersió entre grups.
 
-```
-=if([[PCTE]]>=5;[[PCTE]];0)
-```
+## 5 · Condicions: mínims i compensació
 
-Versió més suau, que divideix la nota entre dos:
+### Mínim per RA (FP)
+
+> **Criteri:** la nota del mòdul és la ponderada dels RA (15 / 15 / 25 / 25 / 20 %), però només si tots arriben a 5. Si algun no hi arriba, la nota és com a màxim un 4.
 
 ```
-=if([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)
+=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])>=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))
 ```
+
+| RA1 | RA2 | RA3 | RA4 | RA5 | Ponderada | Nota del mòdul |
+|---|---|---|---|---|---|---|
+| 6 | 6 | 6 | 6 | 6 | 6 | 6 |
+| 7 | 6 | 8 | 5 | 9 | 7 | 7 |
+| 8 | 8 | 8 | 8 | 4 | 7,2 | **4** |
+
+> ⚠ Els pesos i la regla són **exemples**: apliqueu els de la vostra programació i la normativa d'avaluació vigent.
+
+### Compensació amb llindar (ESPA)
+
+> **Criteri:** les CE8 i CE9 de l'àmbit cientificotecnològic (raonament i simbolisme matemàtic) es fan mitjana si totes dues arriben a 4; si no, compta la més baixa.
+
+```
+=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))
+```
+
+Amb 7 i 6 dona 6,5. Amb 9 i 2 dona 2.
 
 > 💡 **Primer en llengua natural, després en fórmula.** Si no sabeu explicar en un paràgraf què fa la vostra fórmula, probablement no reflecteix cap decisió real.
 
 ## 6 · Llegir el qualificador com a docent
 
-La qualitat pedagògica no la donen les fórmules sofisticades, sinó **la vostra capacitat d'interpretar les dades**.
+### El cas de la Rosa (ESPA, mòdul IV)
 
-### El cas de la Sara (febrer)
+La Rosa té 46 anys i cursa el mòdul IV per a obtindre el graduat. A meitat del quadrimestre:
 
-| CTO | CTE | PCTE | MED | Mitjana |
+| CE1 · Problemes | CE3 · Informació | CE8 · Raonament matemàtic | CE10 · Patrimoni natural | Mitjana |
 |---|---|---|---|---|
-| 8 | 3 | 7 | 6 | 6 |
+| 8 | 7 | 3 | 6 | 6 |
 
 | Lectura superficial | Lectura pedagògica |
 |---|---|
-| Mitjana de 6: va bé | Dèficit molt marcat en CTE |
-| No cal intervenir | La diferència CTO 8 / CTE 3 és anòmala |
-| Següent alumne | Problema específic: tipus de text, velocitat lectora, vocabulari, estratègies |
-
-Intervenir al febrer és molt més eficaç que al maig.
+| Mitjana de 6: va bé | Dificultat molt marcada en CE8 |
+| No cal intervenir | Resol problemes quotidians, però no els modelitza |
+| Següent alumna | Intervenció específica en modelització, ara |
 
 ### Dos informes
 
 | Informe | Qui el veu | Per a què serveix |
 |---|---|---|
-| **Informe d'usuari** | L'alumne | Veure en quina competència està fort o fluix: autoregulació |
-| **Informe de l'avaluador** | Vosaltres | Veure tot el grup i detectar tendències: si tot el grup falla en mediació, cal revisar el disseny del curs |
+| **Informe d'usuari** | L'alumne | Veure quina CE o quin RA ha de reforçar: autoregulació |
+| **Informe de l'avaluador** | Vosaltres | Veure tot el grup: si tots fallen en el mateix, cal revisar el disseny |
 
-### Tres patrons d'alarma
+### Patrons d'alarma
 
 | Patró | Exemple | Què indica | Què fer |
 |---|---|---|---|
-| **Estable sense millora** | 6 · 6 · 6 (tot lliurat) | Les tasques no li suposen un repte | Proposar un repte addicional |
-| **Descens i abandó** | 7 · 4 · — | S'està desconnectant del curs | Missatge personal i immediat |
-| **Descompensat amb bona mitjana** | CTO 6 → 8, CTE 5 → 4 | Tendències oposades que es cancel·len | Investigar la divergència i intervenir |
+| **Estable sense millora** | 6 · 6 · 6 (tot lliurat) | Les tasques no li suposen un repte | Proposar una ampliació |
+| **Descompensat amb bona mitjana** | CE1 8 · CE8 3 | Una competència feble amagada | Intervenció específica |
+| **Descens i abandó silenciós** | 7 · 4 · — · — | S'està desconnectant | Missatge personal **ja** |
 
-> ⚠ A distància, l'alumnat desapareix sense avís. Revisar l'informe una vegada a la setmana buscant el patró «descens i abandó» és el que més alumnat recupera.
+> ⚠ **L'abandó és l'alarma principal al CEEDCV.** Alumnat adult, treball i família: desapareix sense avisar. Un ítem ocult amb el percentatge de lliuraments ho fa visible d'un colp d'ull:
+
+```
+=(([[CE2_T1]]>0)+([[CE2_T2]]>0)+([[CE2_T3]]>0)+([[CE2_T4]]>0))/4*10
+```
+
+Cada comparació val 1 si la tasca té nota: dues de quatre dona un 5.
 
 ## 7 · Què mostrar i què amagar
 
-Un qualificador competencial pot tindre 20 o 30 columnes. Mostrar-les totes no és transparència: és sobrecàrrega.
+Si qualifiqueu per criteris, PXSI I té 20 criteris i l'àmbit d'ESPA més de 40. Mostrar-ho tot no és transparència: és sobrecàrrega.
 
 | ✓ Mostrar a l'alumnat | ⊘ Amagar (només docent) |
 |---|---|
-| Notes finals per competència | Ítems intermedis de càlcul |
-| Nota de cada activitat | Fórmules i variables tècniques |
-| Criteris i ponderacions, en text | Desglossament de rúbrica (fins al feedback) |
-| Feedback i comentaris | Notes fins acabar de corregir el grup |
-| Nota global final | Ítems d'ajust professional |
+| Nota de cada CE o RA | Ítems intermedis de càlcul |
+| Nota de cada activitat | Criteris desglossats (fins al feedback) |
+| Criteris i pesos, en text a la guia | Ítems d'ajust i de control |
+| Feedback | Notes fins acabar de corregir el grup |
+| Nota final | Variables tècniques |
 
 > 💡 **Amagar un ítem no trenca la fórmula** que el fa servir. I amagar la nota fins haver pujat el feedback fa que l'alumnat llija primer el feedback.
 
-> ⚠ Amagar no és opacitat: la **lògica del càlcul** ha d'estar escrita a la guia docent des del principi.
+> ⚠ Amagar no és opacitat: la **lògica del càlcul** ha d'estar a la programació i a la guia de la matèria o mòdul.
 
 ## 8 · La ruta a Aules, pas a pas
 
 1. Al curs, obriu **Qualificacions → Configuració del butlletí d'avaluació**.
 2. Comproveu que tots els ítems que usarà la fórmula tenen **Número ID**. En una activitat: *Paràmetres → Paràmetres comuns del mòdul → Número ID*. En un element manual: menú ⋯ → *Edita*.
-3. Creeu l'element que calcularà la nota: **Afig → Afig un element de qualificació**, amb un nom descriptiu («Nota final PCTE»), la qualificació màxima i el seu Número ID.
-4. Al menú ⋯ de l'element, trieu **Edita el càlcul** i escriviu la fórmula començant per `=`.
+3. **Afig → Afig un element de qualificació**: nom descriptiu («Nota del mòdul»), qualificació màxima i Número ID.
+4. Al menú ⋯ de l'element, **Edita el càlcul** i escriviu la fórmula començant per `=`.
 5. Deseu i comproveu el resultat a l'**Informe de l'avaluador** amb un estudiant de prova.
 
-> ⚠ **Si dona error:** copieu l'ID del camp *Número ID* en lloc d'escriure'l a mà, comproveu que la fórmula comença per `=`, que els claudàtors són dobles i que separeu els arguments amb `;`. Teniu tots els detalls a la [guia de fórmules](formules.html).
+> ⚠ **Si dona error:** copieu l'ID del camp *Número ID*, comproveu el `=` inicial, els claudàtors dobles i el `;` entre arguments. Detalls a la [guia de fórmules](formules.html).
 
 ## 9 · Tres idees per a emportar-vos
 
 1. **Automatitzar és fer explícites les decisions pedagògiques**, en nom del judici docent i no en lloc d'ell.
-2. **El qualificador és una eina d'anàlisi**: vos diu on cal suport, quan intervenir i on ajustar la vostra pràctica.
-3. **La visibilitat és una decisió pedagògica**: mostreu el que ajuda a aprendre i documenteu sempre la lògica.
+2. **El qualificador és una eina d'anàlisi**: al CEEDCV, la primera alarma que ha de detectar és l'abandó.
+3. **La visibilitat és una decisió pedagògica**: mostreu les CE o els RA i documenteu sempre la lògica.
 
-> ✋ **Per a la sessió de tancament** presentareu el qualificador que heu dissenyat. No cal que siga perfecte: ha de ser coherent, reflectir una decisió pedagògica clara i que sapigueu explicar per què heu triat cada opció. Vegeu el [treball en línia 2](treball-en-linia.html#treball-en-linia-2-dissenyar-el-vostre-qualificador).
+> ✋ **Per a la sessió de tancament** presentareu el qualificador que heu dissenyat per a una matèria o mòdul vostre: coherent, amb una decisió pedagògica clara i explicable. Vegeu el [treball en línia 2](treball-en-linia.html#treball-en-linia-2-dissenyar-el-vostre-qualificador).

@@ -31,7 +31,7 @@ ARREL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ARREL, "aula", "src")
 OUT = os.path.join(ARREL, "aula")
 CSS = open(os.path.join(ARREL, "eines", "aula.css"), encoding="utf-8").read()
-IMATGES = ["00-portada-taller.png", "00-itinerari-formatiu.png", "s1-01-qualificador-mal-dissenyat.png"]
+IMATGES = ["s1-01-qualificador-mal-dissenyat.png"]
 
 JS = r"""
 (function(){
@@ -168,7 +168,7 @@ def main():
 </head>
 <body class="{html.escape(meta.get("classe", ""))}">
 <header class="topbar">
-  <a class="brand" href="index.html">Qualificador <b>avançat</b> · EOI</a>
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · CEEDCV</a>
   <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
 </header>
 <nav class="mats" aria-label="Materials del taller">{nav}</nav>
@@ -181,7 +181,7 @@ def main():
 {targetes(cos)}
 </main>
 {pager}
-<footer class="end">Taller «Qualificador avançat en les EOI» · CEFIRE de Llengües i Internacionalització · curs 2025-2026.</footer>
+<footer class="end">Taller «Qualificador avançat al CEEDCV» · Formació del professorat · Exemples de Batxillerat (PXSI I), FP (AFI) i ESPA (àmbit cientificotecnològic).</footer>
 <script>{JS}</script>
 </body>
 </html>

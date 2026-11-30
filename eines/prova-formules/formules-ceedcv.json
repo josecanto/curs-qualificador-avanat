@@ -376,5 +376,40 @@
     "esperat": 6
    }
   ]
+ },
+ {
+  "nom": "PXSI · Millor de tres pràctiques",
+  "f": "=max([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])",
+  "proves": [
+   {
+    "notes": {
+     "CE1_P1": 4,
+     "CE1_P2": 8,
+     "CE1_PFINAL": 6
+    },
+    "esperat": 8
+   }
+  ]
+ },
+ {
+  "nom": "AFI · Última evidència en RA4",
+  "f": "=if([[RA4_FINAL]]>0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))",
+  "proves": [
+   {
+    "notes": {
+     "RA4_T1": 4,
+     "RA4_T2": 6,
+     "RA4_FINAL": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "RA4_T1": 4,
+     "RA4_T2": 6
+    },
+    "esperat": 5
+   }
+  ]
  }
 ]
