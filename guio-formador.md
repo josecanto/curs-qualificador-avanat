@@ -265,7 +265,7 @@ El guió de la Sessió 2 anuncia una sessió final on cada participant presenta 
 
 Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes). El qualificador d'Aules és el de Moodle, que té un motor propi i més limitat. Aquest annex s'ha revisat amb el **codi font de Moodle** (`lib/evalmath/evalmath.class.php`, `lib/mathslib.php`, `lib/grade/grade_item.php`) i **totes les fórmules s'han executat amb el motor real de Moodle** (versions 3.9, 4.1 i 4.5) amb valors de prova. Vegeu `eines/prova-formules/`.
 
-> ⚠ **Allò que no s'ha pogut comprovar:** la instància concreta d'Aules EaD (versió i possibles personalitzacions) i els separadors del paquet d'idioma valencià. Proveu almenys una fórmula de cada tipus al curs de proves abans de la Sessió 2.
+> ✅ **Comprovat a Aules EaD:** el condicional `if(…;…;…)` funciona. ⚠ **Pendent:** provar a Aules la resta de fórmules de l'A.3 (al motor de Moodle funcionen totes) i confirmar el separador `;` del paquet d'idioma valencià.
 
 ### A.1 Què accepta el motor de Moodle
 
@@ -275,8 +275,8 @@ Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLA
 | `floor`, `ceil`, `abs`, `sqrt` | ✅ | Funcions bàsiques |
 | `+ - * /` i parèntesis | ✅ | |
 | Comparadors `>`, `<`, `>=`, `<=`, `==` | ✅ | Retornen 1 (cert) o 0 (fals). **No hi ha `<>` ni `!=`** |
-| Condicional `if(cond; a; b)` (sinònim `ifthenelse`) | ✅ al nucli de Moodle 3.9–5.0 (MDL-14274) | **Si la vostra Aules el rebutja, useu la columna «Sense condicionals» de l'A.3**, que només usa funcions bàsiques |
-| `and(…)` / `or(…)` (sinònims `cond_and`, `cond_or`) | ✅ igual que `if` | |
+| Condicional `if(cond; a; b)` | ✅ Confirmat a Aules | És la forma que cal usar. Separeu els arguments amb `;` |
+| `and(…)` / `or(…)` | ✅ | Per a combinar condicions dins d'un `if` |
 | `ISBLANK`, `NOT`, textos entre cometes (`"OK"`) | ❌ | Error de fórmula. Només es poden retornar números |
 | Majúscules (`IF`, `MAX`) | ✅ | La fórmula es passa a minúscules abans de calcular |
 
@@ -288,31 +288,28 @@ Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLA
 
 ### A.3 Fórmules del taller per a Aules (totes comprovades)
 
-La columna **Sense condicionals** dona el mateix resultat només amb `min`, `max`, `floor`, `ceil`, `average` i `round`. És la versió recomanada per a enganxar a Aules si no teniu confirmat que `if` funciona. El truc és un «interruptor» que val 1 o 0: `min(1;floor(x/5))` val 1 si x ≥ 5, i `min(1;ceil(x))` val 1 si x té nota (> 0).
-
-| Fórmula | Amb condicional | Sense condicionals (recomanada) | Proves superades |
-|---|---|---|---|
-| Acumulatiu | — | `=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | |
-| Evolutiu | `=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])` | `=[[PCTE_T3]]+[[PCTE_T2]]*(1-min(1;ceil([[PCTE_T3]])))` | 4/6/8 → 8 · 4/6/buida → 6 |
-| Suficiència | `=if(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])` | `=[[PCTE_T2]]+([[PCTE_T3]]-[[PCTE_T2]])*min(1;floor(average([[PCTE_T1]];[[PCTE_T2]])/5))` | 4/6/8 → 8 · 3/4/8 → 4 · 5/5/9 → 9 |
-| Última evidència | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` | `=[[PCTE_FINAL]]+average([[PCTE_T1]];[[PCTE_T2]])*(1-min(1;ceil([[PCTE_FINAL]])))` | 4/6/8 → 8 · 4/6/buida → 5 |
-| Compensació (llindar 4) | `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` | `=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))` | Anna 6,5 · Berta 3 · Carla 4 · David 2 |
-| Requisit mínim | `=if([[PCTE]]>=5;[[PCTE]];0)` | `=[[PCTE]]*min(1;floor([[PCTE]]/5))` | 7 → 7 · 5 → 5 · 4,9 → 0 |
-| Mínim suau | `=if([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)` | `=[[PCTE]]/2*(1+min(1;floor([[PCTE]]/5)))` | 7 → 7 · 4 → 2 |
-| Millor de tres | — | `=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | 4/8/6 → 8 |
-| Ponderada 70/30 | — | `=[[CTO]]*0,7+[[CTE]]*0,3` | 8/5 → 7,1 |
-| 70 % final + 30 % procés (cas 1) | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))` | `=average([[PCTE_T1]];[[PCTE_T2]])+0,7*([[PCTE_FINAL]]-min(1;ceil([[PCTE_FINAL]]))*average([[PCTE_T1]];[[PCTE_T2]]))` | 4/6/8 → 7,1 · 4/6/buida → 5 |
-| Progrés normalitzat (cas 2) | `=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)` | `=round(min(1;ceil([[PCTE_T1]]))*min(1;ceil([[PCTE_FINAL]]))*([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1)` | 3→7: 5,7 · 7→8: 3,3 |
-| Rúbrica ponderada (cas 3) | — | `=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)` | |
-| Alerta de dispersió (cas 4) | `=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))>2;1;0)` | `=min(1;floor((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))/2))` *(avisa a partir de 2, no de «més de 2»)* | grups del cas 4 → 1 · grups de CTO → 0 |
-| Ajust limitat (cas 5) | `=if([[PCTE_NOTA]]>=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])` | `=[[PCTE_NOTA]]+min([[PCTE_AJUST]];1)*min(1;floor([[PCTE_NOTA]]/4))` | 4+1 → 5 · 4+3 → 5 · 3+1 → 3 |
+| Fórmula | Fórmula per a Aules | Proves superades |
+|---|---|---|
+| Acumulatiu | `=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | 4/6/8 → 6 |
+| Evolutiu | `=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])` | 4/6/8 → 8 · 4/6/buida → 6 |
+| Suficiència | `=if(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])` | 4/6/8 → 8 · 3/4/8 → 4 · 5/5/9 → 9 |
+| Última evidència | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` | 4/6/8 → 8 · 4/6/buida → 5 |
+| Compensació (llindar 4) | `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` | Anna 6,5 · Berta 3 · Carla 4 · David 2 |
+| Requisit mínim | `=if([[PCTE]]>=5;[[PCTE]];0)` | 7 → 7 · 5 → 5 · 4,9 → 0 |
+| Mínim suau | `=if([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)` | 7 → 7 · 4 → 2 |
+| Millor de tres | `=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | 4/8/6 → 8 |
+| Ponderada 70/30 | `=[[CTO]]*0,7+[[CTE]]*0,3` | 8/5 → 7,1 |
+| 70 % final + 30 % procés (cas 1) | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))` | 4/6/8 → 7,1 · 4/6/buida → 5 |
+| Progrés normalitzat (cas 2) | `=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)` | 3→7: 5,7 · 7→8: 3,3 |
+| Rúbrica ponderada (cas 3) | `=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)` | dades del cas 3 → 5,1 |
+| Alerta de dispersió (cas 4) | `=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))>2;1;0)` | grups del cas 4 → 1 · grups de CTO → 0 |
+| Ajust limitat (cas 5) | `=if([[PCTE_NOTA]]>=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])` | 4+1 → 5 · 4+3 → 5 · 3+1 → 3 |
 
 **Límits que cal conéixer:**
 - El resultat d'un element calculat es retalla entre la seua qualificació mínima i màxima. Un **progrés negatiu** (o la diferència simple `=[[PCTE_FINAL]]-[[PCTE_T1]]`) queda en 0 si el mínim de l'element és 0.
 - Al **progrés normalitzat**, si la primera nota és un 10 hi ha una divisió entre zero i la fórmula dona error per a eixe alumne.
-- Les versions «sense condicionals» suposen notes sobre 10 i llindars positius. Si canvieu l'escala (p. ex. sobre 100), cal adaptar els divisors (`/5` → `/50`).
 
-### A.3 Altres afirmacions dels guions per verificar
+### A.4 Altres afirmacions dels guions per verificar
 - **Canviar el Número ID d'un ítem.** El guió diu que no es pot sense esborrar l'ítem. A Moodle el Número ID normalment **sí** es pot editar i les fórmules es guarden internament amb l'identificador de l'ítem. Comproveu-ho abans de dir-ho en veu alta; el consell de dissenyar la nomenclatura abans continua sent bo.
 - **Ruta de creació de l'ítem calculat** (Bloc E): «Tipus d'agregació: Càlcul» → probablement *Afig un element de qualificació* + *Edita el càlcul*.
 - **Bloc «Progrés»** per a avisar de no-lliuraments: comproveu si està disponible a Aules EaD.

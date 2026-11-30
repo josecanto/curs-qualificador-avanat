@@ -32,13 +32,13 @@ Les tasques són **evidències** d'una competència. La mitjana **mesura el pass
 | Decisió | Fórmula per a Aules |
 |---|---|
 | Mitjana | `=average([[A]];[[B]])` |
-| Última evidència | `=[[FINAL]]+average([[T1]];[[T2]])*(1-min(1;ceil([[FINAL]])))` |
+| Última evidència | `=if([[FINAL]]>0;[[FINAL]];average([[T1]];[[T2]]))` |
 | Millor de tres | `=max([[T1]];[[T2]];[[T3]])` |
-| Compensació amb llindar 4 | `=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))` |
-| Requisit mínim | `=[[PCTE]]*min(1;floor([[PCTE]]/5))` |
+| Compensació amb llindar 4 | `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` |
+| Requisit mínim | `=if([[PCTE]]>=5;[[PCTE]];0)` |
 | Ponderada 70/30 | `=[[CTO]]*0,7+[[CTE]]*0,3` |
 
-*Interruptors:* `min(1;floor(x/5))` = 1 si x ≥ 5 · `min(1;ceil(x))` = 1 si x té nota. Si la vostra Aules accepta `if(cond;a;b)`, també podeu usar-lo. Més fórmules: Annex A de `guio-formador.md`.
+*Condicions:* `if(condició;si és cert;si és fals)` i `and(c1;c2)`. Per a saber si una tasca té nota: `[[X]]>0`. Més fórmules: Annex A de `guio-formador.md`.
 
 *Ruta:* Qualificacions → Configuració del butlletí d'avaluació → **Afig un element de qualificació** → ⋯ → **Edita el càlcul**.
 

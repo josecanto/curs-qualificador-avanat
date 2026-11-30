@@ -53,7 +53,7 @@ En acabar el taller, les persones participants sabran:
 ## Abans de començar: coses que cal fer i verificar
 
 1. **Prepara un curs de proves** a Aules EaD amb el qualificador «mal dissenyat» de la Sessió 1 i una còpia de seguretat per a restaurar-lo (vegeu `guio-formador.md`, secció 2).
-2. **Fórmules per a Aules.** Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes), i això no funciona tal qual al qualificador de Moodle. L'**Annex A de `guio-formador.md`** dona cada fórmula en sintaxi d'Aules (separador `;`, coma decimal), també en una versió **sense condicionals** que només usa funcions bàsiques. Totes s'han executat amb el motor real de Moodle 3.9, 4.1 i 4.5 (`eines/prova-formules/`). Proveu-ne almenys una a la vostra instància d'Aules.
+2. **Fórmules per a Aules.** Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes), i això no funciona tal qual al qualificador de Moodle. L'**Annex A de `guio-formador.md`** dona cada fórmula en sintaxi d'Aules (separador `;`, coma decimal), amb `if(…;…;…)` i `and(…)` per a les condicions. Totes s'han executat amb el motor real de Moodle 3.9, 4.1 i 4.5 (`eines/prova-formules/`). Proveu-ne almenys una a la vostra instància d'Aules.
 3. **Fes les captures pendents** seguint `captures.md` i marca-les amb ✅.
 4. Contrasta els noms de menús amb la terminologia d'Aules EaD fixada al curs bàsic: *Configuració del butlletí d'avaluació*, *Informe de l'avaluador*, *Informe d'usuari*, *Afig*, *Mode d'edició*.
 
