@@ -238,7 +238,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <li><strong>Dissenyeu la nomenclatura d'IDs en paper</strong>, abans de crear res.</li>
 <li>Creeu les <strong>categories per competència específica o per resultat d'aprenentatge</strong> (<code>CE1</code>… o <code>RA1</code>…), seguint la vostra programació.</li>
 <li>Assigneu el <strong>Número ID</strong> a cada ítem.</li>
-<li>Trieu el <strong>model de càlcul</strong> d'almenys una categoria (comenceu per la que més dubtes vos genera) i escriviu la fórmula.</li>
+<li>Decidiu <strong>com avaluareu diversos criteris amb una mateixa activitat</strong> (rúbrica, resultats, ítems manuals o activitats separades), trieu el <strong>model de càlcul</strong> d'almenys una categoria (comenceu per la que més dubtes vos genera) i escriviu la fórmula.</li>
 <li>Decidiu <strong>què amagueu</strong> a l'alumnat.</li>
 <li>Redacteu el <strong>paràgraf per a la guia docent</strong> que explica la lògica en llengua natural.</li>
 </ol>
@@ -270,23 +270,34 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <textarea id="t2-natural"></textarea>
 </div>
 
-<div data-q="4. La fórmula">
-<label class="q" for="t2-formula">4. La fórmula tal com l'heu escrita a Aules</label>
+<div data-q="4. Eina de Moodle per a avaluar diversos criteris">
+<p class="q"><b>4. Com avaluareu diversos criteris amb una mateixa activitat?</b></p>
+<div class="opts">
+<label><input type="checkbox" name="t2-eina" value="Rúbrica"> Rúbrica</label>
+<label><input type="checkbox" name="t2-eina" value="Resultats"> Resultats</label>
+<label><input type="checkbox" name="t2-eina" value="Ítems manuals"> Ítems manuals</label>
+<label><input type="checkbox" name="t2-eina" value="Activitats separades"> Activitats separades</label>
+</div>
+<textarea id="t2-eina-txt" aria-label="Justificació de l'eina" placeholder="Quina activitat? Quins criteris? Com arriba cada criteri al qualificador?"></textarea>
+</div>
+
+<div data-q="5. La fórmula">
+<label class="q" for="t2-formula">5. La fórmula tal com l'heu escrita a Aules</label>
 <textarea id="t2-formula" rows="3" placeholder="=if(...;...;...)"></textarea>
 </div>
 
-<div data-q="5. Comprovació">
-<label class="q" for="t2-prova">5. Comprovació amb un estudiant de prova: quines notes heu posat i quin resultat ha donat?</label>
+<div data-q="6. Comprovació">
+<label class="q" for="t2-prova">6. Comprovació amb un estudiant de prova: quines notes heu posat i quin resultat ha donat?</label>
 <textarea id="t2-prova"></textarea>
 </div>
 
-<div data-q="6. Visibilitat">
-<label class="q" for="t2-visib">6. Què mostreu i què amagueu a l'alumnat?</label>
+<div data-q="7. Visibilitat">
+<label class="q" for="t2-visib">7. Què mostreu i què amagueu a l'alumnat?</label>
 <textarea id="t2-visib"></textarea>
 </div>
 
-<div data-q="7. Paràgraf per a la guia docent">
-<label class="q" for="t2-guia">7. Paràgraf per a la guia docent, sense fórmules</label>
+<div data-q="8. Paràgraf per a la guia docent">
+<label class="q" for="t2-guia">8. Paràgraf per a la guia docent, sense fórmules</label>
 <textarea id="t2-guia" rows="5" placeholder="Exemple: La nota del mòdul és la mitjana ponderada dels cinc resultats d'aprenentatge. Per a aprovar-lo cal superar-los tots, perquè cadascun és una capacitat professional del títol."></textarea>
 </div>
 

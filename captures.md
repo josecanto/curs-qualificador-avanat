@@ -34,6 +34,11 @@
 | ⬜ | `s2-12-qualificador-informatica-ce.png` | Curs de proves Informàtica I | Categories `CE1`–`CE4` i, dins de `CE3`, els criteris `CA3_1`–`CA3_3` | S2 · A / B |
 | ⬜ | `s2-13-qualificador-afi-ra.png` | Curs de proves AFI | Categories `RA1`–`RA5` i l'element calculat «Nota del mòdul» | S2 · B |
 | ⬜ | `s2-14-calcul-minim-ra.png` | ⋯ → *Edita el càlcul* de «Nota del mòdul» | La fórmula amb el mínim per RA | S2 · B / E |
+| ⬜ | `s2-16-escala-resultats.png` | Qualificacions → **Més** → *Escales* | Escala de 4 nivells: No assolit, En procés, Assolit, Excel·lent | S2 · B |
+| ⬜ | `s2-17-resultats-curs.png` | Qualificacions → **Més** → *Resultats* | Els resultats `CA3_1`–`CA3_3` amb l'escala | S2 · B |
+| ⬜ | `s2-18-tasca-resultats.png` | Tasca → *Paràmetres* → secció **Resultats** | Els tres resultats marcats | S2 · B |
+| ⬜ | `s2-19-rubrica-criteris.png` | Tasca → Qualificació avançada → *Rúbrica* | Rúbrica de tres criteris i quatre nivells | S2 · B |
+| ⬜ | `s2-20-qualificar-resultats.png` | Tasca → **Qualifica** | Rúbrica i els tres desplegables de resultats | S2 · B |
 | ⬜ | `s2-15-espa-lliuraments.png` | Curs de proves ESPA · *Informe de l'avaluador* | Ítem ocult de percentatge de lliuraments amb un alumne en alerta | S2 · C |
 
 ## Notes de qualitat

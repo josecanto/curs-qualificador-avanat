@@ -90,7 +90,7 @@ En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques d'Inf
 
 ## 3 · El grup que millora per la raó equivocada (ESPA IV)
 
-Vint persones adultes del mòdul IV de l'àmbit cientificotecnològic fan tres informes d'experiment (CE2). La docent els avalua amb una rúbrica de quatre criteris, cadascun com a ítem manual.
+Vint persones adultes del mòdul IV de l'àmbit cientificotecnològic fan tres informes d'experiment (CE2). La docent els avalua amb una rúbrica de quatre criteris i, perquè cada criteri arribe al qualificador, els quatre com a resultats (o com a ítems manuals): la rúbrica sola dona una única nota.
 
 | Criteri | T1 | T2 | T3 | Tendència |
 |---|---|---|---|---|

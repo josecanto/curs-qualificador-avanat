@@ -206,6 +206,10 @@ Per RA: RA1, RA3 i RA4 bé; <strong>RA2 (informació jurídica) no assolit</stro
 <td>Un criteri en llengua natural (p. ex. «per a aprovar el mòdul cal superar tots els RA»)</td>
 </tr>
 <tr>
+<td>2.5 · Quina eina triaríeu?</td>
+<td>Rúbrica, resultats o activitats separades per a una activitat vostra que avalue diversos criteris, i per què</td>
+</tr>
+<tr>
 <td>2.5 · Quin patró veieu més?</td>
 <td>«El patró que més he vist és el ___, sobretot en…»</td>
 </tr>
@@ -268,13 +272,23 @@ Per RA: RA1, RA3 i RA4 bé; <strong>RA2 (informació jurídica) no assolit</stro
 </code></pre>
 <p>Dues tasques de quatre → 5. Totes → 10.</p>
 </details>
-<h3>Exercici 7 · Troba l'error</h3>
+<h3>Exercici 7 · Resultats: de l'escala a la nota (Informàtica I)</h3>
+<p>Els criteris <code>CA3_1</code>, <code>CA3_2</code> i <code>CA3_3</code> es qualifiquen com a <strong>resultats</strong> amb una escala de 4 nivells (1 = No assolit … 4 = Excel·lent). Calculeu la CE3 sobre 10 com a mitjana dels tres criteris: el nivell 1 ha de valdre 0 i el 4, 10, i un criteri sense qualificar no ha de donar un valor negatiu.</p>
+<p><em>Pista:</em> <code>([[CA3_1]]-1)/3*10</code> passa de l'escala 1–4 a 0–10.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+</code></pre>
+<p>Nivells 3, 4 i 2 → 6,7. Tots al nivell 1 → 0. Tots al 4 → 10.</p>
+</details>
+<h3>Exercici 8 · Troba l'error</h3>
 <ol>
 <li><code>=average([[CA1_1]],[[CA1_2]])</code></li>
 <li><code>=if([[RA5]]-[[RA4]]&gt;2;1;0)</code></li>
 <li><code>if(min([[RA1]];[[RA2]])&gt;=5;1;0)</code></li>
 <li><code>=max([CE3_P1];[CE3_P2])</code></li>
 <li><code>=average([[CA1.1]];[[CA1.2]])</code></li>
+<li><code>=([[CA3_1]]-1)/3*10</code> (el criteri és un resultat amb escala 1–4)</li>
 </ol>
 <details>
 <summary>Solució</summary>
@@ -284,6 +298,7 @@ Per RA: RA1, RA3 i RA4 bé; <strong>RA2 (informació jurídica) no assolit</stro
 <li>Falta el <code>=</code> del principi.</li>
 <li>Els claudàtors han de ser dobles.</li>
 <li>Un ID amb punts no és recomanable: useu <code>CA1_1</code>.</li>
+<li>Sense <code>max(0;…)</code>, un criteri sense qualificar val 0 i dona −3,3: <code>=max(0;([[CA3_1]]-1)/3*10)</code>.</li>
 </ol>
 </details>
 </section>
@@ -307,6 +322,10 @@ Per RA: RA1, RA3 i RA4 bé; <strong>RA2 (informació jurídica) no assolit</stro
 <details>
 <summary>5. Quin patró és especialment important en l'alumnat adult a distància?</summary>
 <p>L'abandó silenciós: descens de les notes seguit de no-lliuraments. Cal un contacte personal i immediat.</p>
+</details>
+<details>
+<summary>6. Una rúbrica envia cada fila al qualificador? Quina eina sí que ho fa?</summary>
+<p>No: dona una sola nota a l'activitat. Els <strong>resultats</strong> creen un ítem del qualificador per criteri; si no estan habilitats, es fan servir ítems manuals.</p>
 </details>
 </section>
 </main>

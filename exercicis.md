@@ -83,11 +83,15 @@ CE8 i CE9 es fan mitjana si totes dues arriben a 4; si no, compta la més baixa.
 ### Exercici 5 · Percentatge de lliuraments (ESPA IV)
 Un ítem ocult que diga quin percentatge (sobre 10) de les quatre tasques `CE2_T1`…`CE2_T4` s'han lliurat.
 
-### Exercici 6 · Troba l'error
+### Exercici 6 · Resultats: de l'escala a la nota (Informàtica I)
+Els criteris `CA3_1`, `CA3_2` i `CA3_3` es qualifiquen com a **resultats** amb una escala de 4 nivells (1 = No assolit … 4 = Excel·lent). Calculeu la CE3 sobre 10 com a mitjana dels tres criteris, de manera que el nivell 1 valga 0 i el 4 valga 10, i que un criteri sense qualificar no done un valor negatiu.
+
+### Exercici 7 · Troba l'error
 1. `=average([[CA1_1]],[[CA1_2]])`
 2. `=if([[RA5]]-[[RA4]]>2;1;0)`
 3. `if(min([[RA1]];[[RA2]])>=5;1;0)`
 4. `=max([CE3_P1];[CE3_P2])`
+5. `=([[CA3_1]]-1)/3*10` (el criteri és un resultat amb escala 1–4)
 
 ---
 
@@ -98,7 +102,8 @@ Un ítem ocult que diga quin percentatge (sobre 10) de les quatre tasques `CE2_T
 3. `=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])>=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))` — amb tots els RA a 8 menys RA5 = 4, dona 4.
 4. `=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))` — 7 i 6 → 6,5 · 9 i 2 → 2.
 5. `=(([[CE2_T1]]>0)+([[CE2_T2]]>0)+([[CE2_T3]]>0)+([[CE2_T4]]>0))/4*10` — cada comparació val 1 si la tasca té nota.
-6. 1) comes en lloc de `;` · 2) falten parèntesis: `([[RA5]]-[[RA4]])>2` · 3) falta el `=` · 4) claudàtors simples.
+6. `=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)` — nivells 3, 4 i 2 → 6,7. `([[CA3_1]]-1)/3*10` passa de l'escala 1–4 a 0–10 i el `max(0;…)` evita un valor negatiu quan el criteri no està qualificat (val 0).
+7. 1) comes en lloc de `;` · 2) falten parèntesis: `([[RA5]]-[[RA4]])>2` · 3) falta el `=` · 4) claudàtors simples · 5) sense `max(0;…)`, un criteri sense qualificar dona −3,3.
 
 ## Autoavaluació final (opcional)
 
@@ -107,5 +112,6 @@ Un ítem ocult que diga quin percentatge (sobre 10) de les quatre tasques `CE2_T
 3. Com es pot qualificar per criteris si una tasca n'evidencia tres?
 4. Què heu de fer abans d'escriure qualsevol fórmula?
 5. Quin patró és especialment important en l'alumnat adult a distància?
+6. Una rúbrica envia cada fila al qualificador? Quina eina sí que ho fa?
 
-**Respostes:** 1) Competències específiques a través dels criteris; en FP, resultats d'aprenentatge a través dels criteris. 2) Dona el mateix pes als errors inicials que a l'evidència final. 3) Amb un ítem manual per criteri i la CE o el RA calculat a partir d'ells. 4) Dissenyar la nomenclatura i assignar el Número ID a tots els ítems. 5) L'abandó silenciós: descens i no-lliuraments.
+**Respostes:** 1) Competències específiques a través dels criteris; en FP, resultats d'aprenentatge a través dels criteris. 2) Dona el mateix pes als errors inicials que a l'evidència final. 3) Amb un ítem manual per criteri i la CE o el RA calculat a partir d'ells. 4) Dissenyar la nomenclatura i assignar el Número ID a tots els ítems. 5) L'abandó silenciós: descens i no-lliuraments. 6) No: dona una sola nota. Els resultats creen un ítem per criteri; si no estan habilitats, ítems manuals.

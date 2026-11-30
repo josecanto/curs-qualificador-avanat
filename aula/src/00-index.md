@@ -18,7 +18,7 @@ En acabar el taller sabreu:
 1. **Analitzar críticament** un qualificador i detectar-hi problemes pedagògics: organització per temes o unitats, mitjanes que penalitzen el progrés, competències o resultats d'aprenentatge que queden compensats, notes que l'alumnat no sap interpretar.
 2. **Organitzar el qualificador pels referents d'avaluació**: competències específiques i criteris (ESO, ESPA i Batxillerat) o resultats d'aprenentatge i criteris (FP).
 3. **Triar un model de càlcul** i escriure'l com a **fórmula** d'Aules, amb una **nomenclatura d'IDs** comuna (`CE1`, `CA1_3`, `RA4_E`…).
-4. **Qualificar per criteris** amb ítems manuals i **condicions**: mínims per RA, compensació amb llindar, progrés.
+4. **Avaluar diversos criteris amb una mateixa activitat** amb les eines de Moodle (rúbrica, resultats, ítems manuals) i usar **condicions**: mínims per RA, compensació amb llindar, progrés.
 5. **Llegir el qualificador com a docent** i detectar a temps l'**abandó**, tan present en l'alumnat adult a distància.
 6. **Decidir què mostreu i què amagueu** a l'alumnat i documentar la lògica a la programació.
 

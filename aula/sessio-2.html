@@ -343,12 +343,142 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p>⚠ <strong>Majúscules i guió baix; sense espais, accents ni punts</strong> (<code>CA1.3</code> no és un bon ID). Dissenyeu la nomenclatura en paper abans de crear els ítems.</p>
 </blockquote>
 </section>
-<section class="card" id="4-qualificar-per-criteris"><h2><span class="num">4</span>Qualificar per criteris</h2>
-<p>Una tasca sol evidenciar diversos criteris. La pràctica final d'en Carles evidencia el 3.1 (identificar l'estructura del programa), el 3.2 (usar la sintaxi del llenguatge) i el 3.3 (elaborar el programa, provar-lo i depurar-lo). Si només li posem un 8 global, no sabem si ha fallat en la depuració.</p>
-<p>La solució són els <strong>ítems manuals</strong>: columnes del qualificador no vinculades a cap activitat. Podeu crear-ne una per criteri i calcular la competència a partir d'elles.</p>
+<section class="card" id="4-una-activitat-diversos-criteris-les-eines-de-moodle"><h2><span class="num">4</span>Una activitat, diversos criteris: les eines de Moodle</h2>
+<p>La pràctica final d'en Carles evidencia el criteri 3.1 (estructura del programa), el 3.2 (sintaxi) i el 3.3 (programar, provar i depurar). Aules, per defecte, dona <strong>una nota per activitat</strong>. Si només li posem un 8 global, no sabem si ha fallat en la depuració.</p>
+<p>Moodle té quatre eines i cada una fa una cosa diferent. La clau és saber <strong>què arriba al qualificador</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Eina</th>
+<th>Què arriba al qualificador</th>
+<th>Retroacció per criteri</th>
+<th>S'usa en fórmules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rúbrica o guia d'avaluació</strong></td>
+<td><strong>Una sola nota</strong>: la suma dels criteris</td>
+<td>Sí, nivell i comentari per criteri</td>
+<td>Només la nota total</td>
+</tr>
+<tr>
+<td><strong>Resultats</strong></td>
+<td><strong>Un ítem per criteri</strong>, amb escala</td>
+<td>Sí, com a nivell</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Una activitat per criteri</strong></td>
+<td>Una nota per activitat</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Competències</strong></td>
+<td>Res: el seguiment és a part</td>
+<td>Pla d'aprenentatge de l'alumne</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<h3>La rúbrica: el detall per a l'alumne</h3>
+<p>Una rúbrica és una taula amb una fila per criteri i uns nivells que expliquen què vol dir assolir-lo. L'alumne la veu abans de lliurar i rep un comentari per criteri. Exemple per a la pràctica final (redacció pròpia, no normativa):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criteri</th>
+<th>No assolit (1)</th>
+<th>En procés (2)</th>
+<th>Assolit (3)</th>
+<th>Excel·lent (4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 Estructura del programa</td>
+<td>No identifica les parts</td>
+<td>Identifica algunes parts</td>
+<td>Identifica les parts i com es relacionen</td>
+<td>A més, ho justifica i ho documenta</td>
+</tr>
+<tr>
+<td>3.2 Sintaxi</td>
+<td>Errors que impedixen executar-lo</td>
+<td>Correcta, amb errors puntuals</td>
+<td>Correcta</td>
+<td>Correcta, amb les estructures més adequades</td>
+</tr>
+<tr>
+<td>3.3 Programar, provar i depurar</td>
+<td>No funciona</td>
+<td>Funciona parcialment</td>
+<td>Funciona i s'ha provat</td>
+<td>Funciona, provat i depurat amb casos límit</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="atencio">
+<p>⚠ <strong>La rúbrica no envia cada fila al qualificador.</strong> Dona una sola nota a l'activitat. Per a tindre cada criteri per separat cal una de les altres eines.</p>
+</blockquote>
+<h3>Els resultats: un ítem al qualificador per criteri</h3>
+<p>Els <strong>resultats</strong> (<em>outcomes</em>) són l'eina de Moodle que crea un ítem del qualificador per a cada criteri, ligat a una activitat. A la <strong>Tasca</strong>, el formulari de qualificar mostra un desplegable per criteri amb una escala. Cada resultat és una columna pròpia del qualificador i es pot usar en una fórmula com qualsevol altre ítem.</p>
+<ol>
+<li>Creeu una <strong>escala</strong> del curs amb quatre nivells: <em>No assolit, En procés, Assolit, Excel·lent</em>.</li>
+<li>Creeu un <strong>resultat</strong> del curs per criteri (<code>CA3_1</code>, <code>CA3_2</code>, <code>CA3_3</code>), tots amb eixa escala.</li>
+<li>A la <strong>configuració de la Tasca</strong>, secció <em>Resultats</em>, marqueu els tres.</li>
+<li>En corregir, trieu el nivell de cada criteri als desplegables, a més de la rúbrica.</li>
+<li>Al qualificador apareixen tres columnes noves. Amagueu-les i calculeu la CE amb una fórmula (apartat següent).</li>
+</ol>
+<p>Admeten resultats la Tasca, el Qüestionari, el Fòrum, la Lliçó, la Base de dades, el Glossari, H5P i SCORM. La Consulta no.</p>
+<blockquote class="atencio">
+<p>⚠ <strong>Rúbrica i desplegables són doble entrada</strong>: no hi ha cap connexió automàtica entre les files de la rúbrica i els resultats. És el preu de tindre el detall per a l'alumne i els criteris al qualificador.</p>
+</blockquote>
+<h3>Una activitat per criteri</h3>
+<p>El camí que no demana cap configuració especial: dividir l'evidència en activitats més xicotetes, cada una amb la seua nota. Funciona sempre, però fragmenta l'experiència de l'alumnat i multiplica la correcció. Té sentit quan les parts ja són productes diferenciats.</p>
+<h3>Competències</h3>
+<p>El marc de <strong>competències</strong> de Moodle permet vincular competències a les activitats i que l'alumne vega el seu pla. Serveix per al <strong>seguiment</strong>, no per a la nota: es marquen per finalització de l'activitat o a mà, i no entren al qualificador ni a les fórmules.</p>
+<h3>Quina triar?</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Si voleu…</th>
+<th>Useu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Que l'alumne entenga el criteri i reba comentaris</td>
+<td><strong>Rúbrica</strong></td>
+</tr>
+<tr>
+<td>Que cada criteri entre al qualificador i a les fórmules</td>
+<td><strong>Resultats</strong></td>
+</tr>
+<tr>
+<td>El mateix, però els resultats no estan habilitats</td>
+<td>Rúbrica + <strong>ítems manuals</strong> (nota passada a mà o amb <em>Qualificacions → Importa</em>)</td>
+</tr>
+<tr>
+<td>Seguir les competències sense que pesen en la nota</td>
+<td><strong>Competències</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="idea">
+<p>💡 <strong>Combinació recomanada:</strong> rúbrica per a la retroacció i resultats per a la nota.</p>
+<p>⚠ <strong>Comproveu al vostre Aules</strong> abans de dissenyar res: si veieu <strong>Resultats</strong> i <strong>Escales</strong> al menú <em>Més</em> del qualificador (els habilita l'administració del centre, no el docent), si podeu crear-los al curs, si la Tasca mostra la secció <em>Resultats</em> i si els ítems de resultat accepten <strong>Número ID</strong>. Sense Número ID no es poden usar a les fórmules.</p>
+</blockquote>
+</section>
+<section class="card" id="5-calcular-la-ce-o-el-ra-a-partir-dels-criteris"><h2><span class="num">5</span>Calcular la CE o el RA a partir dels criteris</h2>
+<p>Arriben els criteris com a resultats o com a <strong>ítems manuals</strong> (columnes del qualificador no vinculades a cap activitat), la competència es calcula a partir d'ells. Amb ítems manuals, amb notes de 0 a 10:</p>
 <p><strong>Una CE com a mitjana dels seus criteris</strong></p>
 <pre><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 </code></pre>
+<p><strong>Amb resultats</strong> (escala de 1 a 4): cal convertir-la a nota sobre 10, de manera que el nivell 1 valga 0 i el 4 valga 10.</p>
+<pre><code>=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+</code></pre>
+<p><code>([[CA3_1]]-1)/3*10</code> passa de l'escala 1–4 a 0–10. El <code>max(0;…)</code> hi és perquè un criteri sense qualificar val 0, per davall del nivell 1. Amb nivells 3, 4 i 2 dona 6,7.</p>
 <p><strong>Un RA amb criteris que no pesen igual</strong> (es dona més pes a emplenar el model, 4.e)</p>
 <pre><code>=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
 </code></pre>
@@ -362,7 +492,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <li><strong>Control</strong> (ocults a l'alumnat): percentatge de lliuraments, dispersió entre grups.</li>
 </ul>
 </section>
-<section class="card" id="5-condicions-minims-i-compensacio"><h2><span class="num">5</span>Condicions: mínims i compensació</h2>
+<section class="card" id="6-condicions-minims-i-compensacio"><h2><span class="num">6</span>Condicions: mínims i compensació</h2>
 <h3>Mínim per RA (FP)</h3>
 <blockquote>
 <p><strong>Criteri:</strong> la nota del mòdul és la ponderada dels RA (15 / 15 / 25 / 25 / 20 %), però només si tots arriben a 5. Si algun no hi arriba, la nota és com a màxim un 4.</p>
@@ -425,7 +555,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p>💡 <strong>Primer en llengua natural, després en fórmula.</strong> Si no sabeu explicar en un paràgraf què fa la vostra fórmula, probablement no reflecteix cap decisió real.</p>
 </blockquote>
 </section>
-<section class="card" id="6-llegir-el-qualificador-com-a-docent"><h2><span class="num">6</span>Llegir el qualificador com a docent</h2>
+<section class="card" id="7-llegir-el-qualificador-com-a-docent"><h2><span class="num">7</span>Llegir el qualificador com a docent</h2>
 <h3>El cas de la Rosa (ESPA, mòdul IV)</h3>
 <p>La Rosa té 46 anys i cursa el mòdul IV per a obtindre el graduat. A meitat del quadrimestre:</p>
 <div class="tw"><table>
@@ -530,7 +660,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 </code></pre>
 <p>Cada comparació val 1 si la tasca té nota: dues de quatre dona un 5.</p>
 </section>
-<section class="card" id="7-que-mostrar-i-que-amagar"><h2><span class="num">7</span>Què mostrar i què amagar</h2>
+<section class="card" id="8-que-mostrar-i-que-amagar"><h2><span class="num">8</span>Què mostrar i què amagar</h2>
 <p>Si qualifiqueu per criteris, Informàtica I té 13 criteris i l'àmbit d'ESPA més de 40. Mostrar-ho tot no és transparència: és sobrecàrrega.</p>
 <div class="tw"><table>
 <thead>
@@ -567,7 +697,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p>⚠ Amagar no és opacitat: la <strong>lògica del càlcul</strong> ha d'estar a la programació i a la guia de la matèria o mòdul.</p>
 </blockquote>
 </section>
-<section class="card" id="8-la-ruta-a-aules-pas-a-pas"><h2><span class="num">8</span>La ruta a Aules, pas a pas</h2>
+<section class="card" id="9-la-ruta-a-aules-pas-a-pas"><h2><span class="num">9</span>La ruta a Aules, pas a pas</h2>
 <ol>
 <li>Al curs, obriu <strong>Qualificacions → Configuració del butlletí d'avaluació</strong>.</li>
 <li>Comproveu que tots els ítems que usarà la fórmula tenen <strong>Número ID</strong>. En una activitat: <em>Paràmetres → Paràmetres comuns del mòdul → Número ID</em>. En un element manual: menú ⋯ → <em>Edita</em>.</li>
@@ -579,7 +709,7 @@ footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px
 <p>⚠ <strong>Si dona error:</strong> copieu l'ID del camp <em>Número ID</em>, comproveu el <code>=</code> inicial, els claudàtors dobles i el <code>;</code> entre arguments. Detalls a la <a href="formules.html">guia de fórmules</a>.</p>
 </blockquote>
 </section>
-<section class="card" id="9-tres-idees-per-a-emportar-vos"><h2><span class="num">9</span>Tres idees per a emportar-vos</h2>
+<section class="card" id="10-tres-idees-per-a-emportar-vos"><h2><span class="num">10</span>Tres idees per a emportar-vos</h2>
 <ol>
 <li><strong>Automatitzar és fer explícites les decisions pedagògiques</strong>, en nom del judici docent i no en lloc d'ell.</li>
 <li><strong>El qualificador és una eina d'anàlisi</strong>: al CEEDCV, la primera alarma que ha de detectar és l'abandó.</li>

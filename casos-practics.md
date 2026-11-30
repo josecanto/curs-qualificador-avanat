@@ -100,7 +100,7 @@ De 3 a 7 → 5,7. De 7 a 8 → 3,3.
 
 ## Cas 3 · El grup que millora per la raó equivocada (ESPA IV)
 
-**Context.** Un grup de vint persones adultes del mòdul IV de l'àmbit cientificotecnològic. Al llarg del quadrimestre han fet tres informes d'experiment (CE2). La docent els avalua amb una rúbrica de quatre criteris, cadascun com a ítem manual.
+**Context.** Un grup de vint persones adultes del mòdul IV de l'àmbit cientificotecnològic. Al llarg del quadrimestre han fet tres informes d'experiment (CE2). La docent els avalua amb una rúbrica de quatre criteris i, perquè cada criteri arribe al qualificador, els quatre com a resultats (o com a ítems manuals): la rúbrica sola dona una única nota.
 
 | Criteri | T1 | T2 | T3 | Tendència |
 |---|---|---|---|---|

@@ -52,9 +52,20 @@ Les tasques són **evidències** de criteris, no unitats d'avaluació.
 
 **Ruta:** Qualificacions → Configuració del butlletí d'avaluació → Afig un element de qualificació → ⋯ → **Edita el càlcul**.
 
-## 5 · Ítems manuals
+## 5 · Una activitat, diversos criteris
 
-1. **Un ítem per criteri** quan una tasca n'evidencia diversos.
+| Eina | Al qualificador |
+|---|---|
+| Rúbrica o guia | **Una sola nota** (el detall és per a l'alumne) |
+| **Resultats** | **Un ítem per criteri** (escala 1–4) |
+| Una activitat per criteri | Una nota per activitat |
+| Competències | Res: només seguiment |
+
+Resultat → nota sobre 10: `=round(max(0;([[CA3_1]]-1)/3*10);1)`
+
+**Ítems manuals:**
+
+1. **Un ítem per criteri** si no hi ha resultats.
 2. **Progrés** (final − inicial, o normalitzat).
 3. **Ajust professional** limitat (màxim +1), documentat i visible.
 4. **Control** ocult: lliuraments, dispersió entre grups.

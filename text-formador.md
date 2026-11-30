@@ -17,11 +17,11 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 | 1 | 1:45 | 15 | Bloc 5 · Tancament i transició | 1.22–1.25 |
 | 2 | 0:00 | 10 | Obertura | 2.1–2.3 |
 | 2 | 0:10 | 30 | Bloc A · Automatitzar | 2.4–2.11 |
-| 2 | 0:40 | 25 | Bloc B · Criteris, ítems manuals i condicions | 2.12–2.17 |
-| 2 | 1:05 | 15 | Bloc C · Llegir el qualificador | 2.18–2.22 |
-| 2 | 1:20 | 10 | Pausa | 2.23 |
-| 2 | 1:30 | 20 | Bloc D · Ocultació i casos | 2.24–2.30 |
-| 2 | 1:50 | 10 | Bloc E · Ruta, exercicis i tancament | 2.31–2.33 |
+| 2 | 0:40 | 25 | Bloc B · Eines de Moodle, criteris i condicions | 2.12–2.18 |
+| 2 | 1:05 | 15 | Bloc C · Llegir el qualificador | 2.19–2.23 |
+| 2 | 1:20 | 10 | Pausa | 2.24 |
+| 2 | 1:30 | 20 | Bloc D · Ocultació i casos | 2.25–2.31 |
+| 2 | 1:50 | 10 | Bloc E · Ruta, exercicis i tancament | 2.32–2.34 |
 
 **Regla de ritme:** a la Sessió 1, *no expliques: fes pensar*. A la Sessió 2, dona sempre temps real al xat abans de donar la teua lectura. Si vas tard, retalla exposició, mai les activitats.
 
@@ -33,7 +33,8 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 2. Pestanyes: presentació, Aules (curs de proves) i, a la Sessió 1, el formulari del qüestionari inicial amb els resultats.
 3. Sessió 1: el qualificador per unitats obert però minimitzat (`captures/s1-01-qualificador-mal-dissenyat.png` com a pla B).
 4. Sessió 2: els cursos de proves organitzats per CE (Informàtica I, ESPA) i per RA (AFI), amb els estudiants de prova (en Carles, la Rosa) i la còpia de seguretat per a restaurar.
-5. Activa la gravació.
+5. Sessió 2: a Informàtica I, una Tasca «Pràctica final» amb una escala de 4 nivells (No assolit, En procés, Assolit, Excel·lent), els tres resultats `CA3_1`–`CA3_3` i una rúbrica de tres criteris. Comprova que els resultats apareixen al qualificador i que els pots usar en una fórmula.
+6. Activa la gravació.
 
 **Pla B si cau Aules:** continua amb les diapositives i les captures; penja la demostració gravada al curs.
 
@@ -502,25 +503,62 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 ---
 
-# SESSIÓ 2 · BLOC B · Qualificar per criteris, ítems manuals i condicions (0:40 – 1:05)
+# SESSIÓ 2 · BLOC B · Una activitat, diversos criteris: eines de Moodle, ítems i condicions (0:40 – 1:05)
 
-## Diapositiva 2.12 · Una tasca, diversos criteris (0:40 – 0:45 · 5 min)
+## Diapositiva 2.12 · Una tasca, diversos criteris (0:40 – 0:43 · 3 min)
 
-**Objectiu:** plantejar el problema que resolen els ítems manuals.
+**Objectiu:** plantejar el problema: una activitat, diversos criteris, una sola nota.
 
 > Penseu en la pràctica final d'en Carles. Què evidencia? El criteri 3.1, identificar l'estructura del programa i les seues parts; el 3.2, usar correctament la sintaxi del llenguatge; i el 3.3, elaborar el programa, provar-lo i depurar-lo. Si li posem un 8 global, no sabem si ha fallat en la depuració.
 
-> I en AFI, un contracte emplenat evidencia el 4.d, el 4.e i el 4.f. Aules, per defecte, dona una nota per tasca. La solució: **ítems manuals**.
+> I en AFI, un contracte emplenat evidencia el 4.d, el 4.e i el 4.f. Aules, per defecte, dona una nota per activitat. Moodle té eines per a resoldre-ho, però cada una fa una cosa diferent. Les vegem ara.
 
-## Diapositiva 2.13 · Un ítem per criteri (0:45 – 0:49 · 4 min)
+## Diapositiva 2.13 · Les eines de Moodle per a avaluar diversos criteris (0:43 – 0:49 · 6 min)
 
-**Objectiu:** presentar la qualificació per criteris.
+**Objectiu:** que sàpiguen quina eina fa arribar cada criteri al qualificador i quina no.
 
-> Un ítem manual és una columna del qualificador no vinculada a cap activitat. Podeu crear-ne una per criteri —`CA3_1`, `CA3_2`, `CA3_3`— i calcular la competència a partir d'elles:
+> Una mateixa activitat pot avaluar diversos criteris, però Moodle no té un únic botó per a fer-ho. Té quatre eines i cadascuna fa una cosa diferent. Heu de triar segons què necessiteu que arribe al qualificador.
+
+> **Rúbrica o guia d'avaluació.** És el mètode de qualificació avançat de la Tasca i d'altres activitats. Cada fila de la rúbrica pot ser un criteri d'avaluació, amb nivells que descriuen què vol dir assolir-lo. L'alumne la veu abans de lliurar i rep un comentari per criteri. Però la rúbrica dona **una sola nota** a l'activitat: la suma de tots els criteris. Al qualificador no arriba cada criteri per separat.
+
+> **Resultats.** És l'eina que sí crea un ítem al qualificador per a cada criteri. Els resultats es vinculen a una activitat i, quan la corregiu, el formulari de qualificar mostra un desplegable per criteri amb una escala: No assolit, En procés, Assolit, Excel·lent. Cada resultat és una columna pròpia del qualificador i es pot usar en una fórmula com qualsevol altre ítem. L'administració del centre ha de tindre'ls habilitats.
+
+> **Una activitat per criteri o per grup de criteris.** És el camí que no demana cap configuració especial: dividir l'evidència en activitats més xicotetes, cadascuna amb la seua nota. Funciona sempre, però fragmenta l'experiència de l'alumnat i multiplica la correcció.
+
+> **Competències.** El marc de competències de Moodle permet vincular competències a les activitats i que l'alumne vega el seu pla d'aprenentatge. Serveix per a fer seguiment, no per a la nota: es marquen per finalització de l'activitat o a mà, i no entren al qualificador ni a les fórmules.
+
+> La combinació que vos recomane: **rúbrica per a la retroacció i resultats per a la nota.** La rúbrica explica a l'alumne què ha fet bé i què no; els resultats porten cada criteri al qualificador. Si el centre no té els resultats habilitats, rúbrica i ítems manuals: la rúbrica dona el detall i vosaltres passeu la nota de cada criteri a l'ítem corresponent.
+
+| Eina | Què arriba al qualificador | Retroacció per criteri | S'usa en fórmules |
+|---|---|---|---|
+| Rúbrica o guia d'avaluació | Una sola nota (la suma dels criteris) | Sí, amb comentari per criteri | Només la nota total |
+| Resultats | Un ítem per criteri, amb escala | Sí, com a nivell | Sí |
+| Una activitat per criteri | Una nota per activitat | Sí | Sí |
+| Competències | Res: el seguiment és a part | Pla d'aprenentatge de l'alumne | No |
+
+*[Al curs de proves, Informàtica I: obri la Tasca «Pràctica final» i mostra la secció **Resultats** de la configuració, els tres criteris `CA3_1`, `CA3_2`, `CA3_3` i la rúbrica. Després obri **Qualifica** i mostra els tres desplegables.]*
+
+⚠ **Comprova a Aules abans de la sessió:** que els *Resultats* estan habilitats al centre (és un paràmetre d'administració, no el pot activar el docent); que el professorat pot crear escales i resultats al curs; que els ítems de resultat accepten **Número ID**; i si el marc de *Competències* està habilitat. Al codi de Moodle 4.5 admeten resultats la Tasca, el Qüestionari, el Fòrum, la Lliçó, la Base de dades, el Glossari, H5P i SCORM; la Consulta no.
+
+⚠ La rúbrica **no** envia cada fila al qualificador. Si algú ho pregunta, la resposta és «una sola nota»; per a tindre els criteris per separat, resultats o ítems manuals.
+
+## Diapositiva 2.14 · Un ítem per criteri (0:49 – 0:52 · 3 min)
+
+**Objectiu:** calcular la competència o el RA a partir dels seus criteris, vinguen com vinguen.
+
+> Arriben els criteris com a resultats o com a ítems manuals, la competència es calcula igual. Si són ítems manuals, amb notes de 0 a 10 —`CA3_1`, `CA3_2`, `CA3_3`—:
 
 ```
 =average([[CA3_1]];[[CA3_2]];[[CA3_3]])
 ```
+
+> Si són resultats, els valors són els de l'escala: 1, 2, 3 o 4. Cal convertir-los a una nota sobre 10. El nivell 1, «No assolit», ha de valdre 0 i el 4, «Excel·lent», 10:
+
+```
+=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+```
+
+> Llegim-la per dins: `([[CA3_1]]-1)/3*10` passa de l'escala 1–4 a 0–10. El `max(0;…)` hi és perquè un criteri sense qualificar val zero dins de la fórmula, per davall del nivell 1. Amb nivells 3, 4 i 2 dona 6,7.
 
 > Si els criteris no pesen igual, ho escriviu. Per exemple, el RA4 d'AFI donant més pes a emplenar el model (4.e):
 
@@ -530,7 +568,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Si teniu molts ítems per criteri, els amagueu i mostreu la CE o el RA. Ho veurem al Bloc D.
 
-## Diapositiva 2.14 · Progrés i ajust professional (0:49 – 0:52 · 3 min)
+## Diapositiva 2.15 · Progrés i ajust professional (0:52 – 0:54 · 2 min)
 
 **Objectiu:** presentar els altres dos usos.
 
@@ -548,7 +586,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 | Inconsistència | Els mateixos criteris per a tothom |
 | Difícil de justificar | Només en casos excepcionals |
 
-## Diapositiva 2.15 · Un criteri vostre (0:52 – 0:55 · 3 min)
+## Diapositiva 2.16 · Un criteri vostre (0:54 – 0:57 · 3 min)
 
 **Objectiu:** partir d'un criteri real del grup.
 
@@ -556,7 +594,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 *[2,5 minuts. Llig 3–4 respostes i tria'n un de mínim i un de compensació.]*
 
-## Diapositiva 2.16 · Mínim per RA (0:55 – 1:01 · 6 min)
+## Diapositiva 2.17 · Mínim per RA (0:57 – 1:02 · 5 min)
 
 **Objectiu:** escriure el criteri més habitual en FP.
 
@@ -576,7 +614,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 ⚠ Els pesos i la regla són exemples. La regla que val és la de la programació del departament i la normativa d'avaluació de l'FP.
 
-## Diapositiva 2.17 · Compensació amb llindar (1:01 – 1:05 · 4 min)
+## Diapositiva 2.18 · Compensació amb llindar (1:02 – 1:05 · 3 min)
 
 **Objectiu:** presentar el segon tipus de condició.
 
@@ -596,13 +634,13 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 # SESSIÓ 2 · BLOC C · Llegir el qualificador com a docent (1:05 – 1:20)
 
-## Diapositiva 2.18 · Del registre a l'anàlisi (1:05 – 1:09 · 4 min)
+## Diapositiva 2.19 · Del registre a l'anàlisi (1:05 – 1:09 · 4 min)
 
 **Objectiu:** canviar d'actitud davant del qualificador.
 
 > La qualitat pedagògica del qualificador no la donen les fórmules sofisticades, sinó la vostra capacitat d'interpretar les dades. L'ús pedagògic comença quan el mireu com una font de dades sobre l'aprenentatge.
 
-## Diapositiva 2.19 · El cas de la Rosa (1:09 – 1:13 · 4 min)
+## Diapositiva 2.20 · El cas de la Rosa (1:09 – 1:13 · 4 min)
 
 **Objectiu:** mostrar el que la mitjana amaga.
 
@@ -620,7 +658,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Una sola competència molt per davall de les altres rarament és un problema de nivell general. Intervenir ara és molt més eficaç que al final del quadrimestre.
 
-## Diapositiva 2.20 · Dos informes clau (1:13 – 1:16 · 3 min)
+## Diapositiva 2.21 · Dos informes clau (1:13 – 1:16 · 3 min)
 
 **Objectiu:** saber què aporta cada informe.
 
@@ -628,7 +666,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > L'**Informe de l'avaluador** és el que veieu vosaltres: tot el grup. Si tot el grup falla en una mateixa CE o RA, el problema no és l'alumnat: cal revisar el disseny del curs.
 
-## Diapositiva 2.21 · Patrons d'alarma i abandó (1:16 – 1:19 · 3 min)
+## Diapositiva 2.22 · Patrons d'alarma i abandó (1:16 – 1:19 · 3 min)
 
 **Objectiu:** reconéixer els patrons, especialment l'abandó.
 
@@ -646,7 +684,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Cada comparació val 1 si la tasca té nota. Dues de quatre dona un 5. Una ullada setmanal a esta columna val més que qualsevol fórmula sofisticada.
 
-## Diapositiva 2.22 · Quin patró veieu més? (1:19 – 1:20 · 1 min)
+## Diapositiva 2.23 · Quin patró veieu més? (1:19 – 1:20 · 1 min)
 
 > Escriviu al xat: «el patró que més he vist és el ___, sobretot en…».
 
@@ -658,7 +696,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 # SESSIÓ 2 · PAUSA (1:20 – 1:30)
 
-## Diapositiva 2.23 · Pausa activa (1:20 – 1:30 · 10 min)
+## Diapositiva 2.24 · Pausa activa (1:20 – 1:30 · 10 min)
 
 > Estireu les cames, beveu aigua i descanseu la mirada. Ens veiem en deu minuts.
 
@@ -668,7 +706,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 # SESSIÓ 2 · BLOC D · Ocultació estratègica i casos pràctics (1:30 – 1:50)
 
-## Diapositiva 2.24 · L'ocultació com a decisió pedagògica (1:30 – 1:36 · 6 min)
+## Diapositiva 2.25 · L'ocultació com a decisió pedagògica (1:30 – 1:36 · 6 min)
 
 **Objectiu:** decidir la visibilitat des del que l'alumnat necessita.
 
@@ -684,13 +722,13 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Amagar un ítem no trenca la fórmula. I amagar la nota fins haver pujat el feedback fa que l'alumnat llija primer el feedback. Però amagar no és opacitat: la lògica del càlcul ha d'estar a la programació i a la guia de la matèria o mòdul.
 
-## Diapositiva 2.25 · Com treballarem els casos (1:36 – 1:37 · 1 min)
+## Diapositiva 2.26 · Com treballarem els casos (1:36 – 1:37 · 1 min)
 
 > Treballarem cinc casos del CEEDCV: dos d'FP, un de Batxillerat i dos d'ESPA. Dades, un minut de xat, lectura pedagògica junts.
 
 ⚠ Material complet a `casos-practics.md`. Construeix la lectura a partir de les respostes del xat.
 
-## Diapositiva 2.26 · Cas 1 · Millora real o esforç al final? AFI (1:37 – 1:40 · 3 min)
+## Diapositiva 2.27 · Cas 1 · Millora real o esforç al final? AFI (1:37 – 1:40 · 3 min)
 
 **Objectiu:** distingir progrés real d'esforç concentrat al final.
 
@@ -702,7 +740,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Amb un 70 % per a la final i un 30 % per al procés: 7,1. Per a una alumna que treballa, quin model és més just?
 
-## Diapositiva 2.27 · Cas 2 · L'alumne constant · Informàtica I (1:40 – 1:43 · 3 min)
+## Diapositiva 2.28 · Cas 2 · L'alumne constant · Informàtica I (1:40 – 1:43 · 3 min)
 
 **Objectiu:** llegir l'absència de progrés com a pregunta.
 
@@ -710,7 +748,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 ⚠ Si vas tard, salta els casos 2 i 4.
 
-## Diapositiva 2.28 · Cas 3 · El grup que millora per la raó equivocada · ESPA (1:43 – 1:46 · 3 min)
+## Diapositiva 2.29 · Cas 3 · El grup que millora per la raó equivocada · ESPA (1:43 – 1:46 · 3 min)
 
 **Objectiu:** descobrir amb els criteris el que la nota amaga.
 
@@ -722,13 +760,13 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Amb més pes per a hipòtesis i anàlisi de dades, la nota de l'informe és 4,9. Si l'alumnat ho sap, canviarà d'estratègia? Seria bo?
 
-## Diapositiva 2.29 · Cas 4 · Cada tutor avalua diferent · ESPA (1:46 – 1:47 · 1 min)
+## Diapositiva 2.30 · Cas 4 · Cada tutor avalua diferent · ESPA (1:46 – 1:47 · 1 min)
 
 **Objectiu:** usar el qualificador per a detectar un problema de coordinació.
 
 > Quatre grups del mòdul IV amb tutors diferents. Totes les CE tenen poca dispersió entre grups, menys la CE7 —sostenibilitat, salut i economia—, amb grups entre 3,9 i 7,2. No és l'alumnat: és coordinació. Quin seria el primer punt d'un acord de departament?
 
-## Diapositiva 2.30 · Cas 5 · El qualificador i la docent no coincideixen · AFI (1:47 – 1:50 · 3 min)
+## Diapositiva 2.31 · Cas 5 · El qualificador i la docent no coincideixen · AFI (1:47 – 1:50 · 3 min)
 
 **Objectiu:** debatre el lloc del judici professional.
 
@@ -750,7 +788,7 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 # SESSIÓ 2 · BLOC E · Ruta pràctica, exercicis i tancament (1:50 – 2:00)
 
-## Diapositiva 2.31 · La ruta per a introduir una fórmula (1:50 – 1:55 · 5 min)
+## Diapositiva 2.32 · La ruta per a introduir una fórmula (1:50 – 1:55 · 5 min)
 
 **Objectiu:** que sàpiguen fer-ho demà.
 
@@ -762,13 +800,13 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 > Si dona error: copieu l'ID del camp Número ID en lloc d'escriure'l, comproveu el signe igual, els claudàtors dobles i el punt i coma.
 
-## Diapositiva 2.32 · Exercicis per a casa (1:55 – 1:58 · 3 min)
+## Diapositiva 2.33 · Exercicis per a casa (1:55 – 1:58 · 3 min)
 
-> Teniu cinc exercicis al material, amb solucions: una CE a partir dels criteris, la millor de tres pràctiques, el mínim per RA, la compensació amb llindar i el percentatge de lliuraments. I un sisé: trobar l'error.
+> Teniu set exercicis al material, amb solucions: una CE a partir dels criteris, la millor de tres pràctiques, el mínim per RA, la compensació amb llindar, el percentatge de lliuraments i la conversió d'una escala de resultats a nota. I un setè: trobar l'error.
 
 *[Mostra `exercicis.md`.]*
 
-## Diapositiva 2.33 · Tres idees i encàrrec final (1:58 – 2:00 · 2 min)
+## Diapositiva 2.34 · Tres idees i encàrrec final (1:58 – 2:00 · 2 min)
 
 **Objectiu:** tancar amb les idees clau.
 
@@ -782,6 +820,9 @@ Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Informàtica
 
 | Pregunta | Resposta |
 |---|---|
+| La rúbrica envia cada criteri al qualificador? | No: dona una sola nota. Per a tindre cada criteri al qualificador, useu resultats o ítems manuals |
+| No veig l'opció Resultats | Els habilita l'administració del centre; el docent no pot activar-los. Mentrestant, rúbrica i ítems manuals |
+| Per què el criteri sense qualificar em fa baixar la mitjana? | Dins d'una fórmula, un ítem sense nota val 0. Useu `max(0;…)` en la conversió o una condició `[[X]]>0` |
 | La fórmula em dona error | ID diferent, falta el `=` o claudàtors simples; o separació amb comes en lloc de `;` |
 | He de crear un ítem per a cada criteri? | No sempre. Comenceu per la CE o el RA que més dubtes vos genera |
 | En FP es pot aprovar un mòdul amb un RA no superat? | Depén de la normativa d'avaluació i de la programació; el qualificador només aplica la regla que hi hàgeu fixat |

@@ -409,5 +409,127 @@
     "esperat": 5
    }
   ]
+ },
+ {
+  "nom": "Resultats · Escala de 4 nivells a nota sobre 10",
+  "f": "=round(max(0;([[CA3_1]]-1)/3*10);1)",
+  "proves": [
+   {
+    "notes": {
+     "CA3_1": 1
+    },
+    "esperat": 0
+   },
+   {
+    "notes": {
+     "CA3_1": 2
+    },
+    "esperat": 3.3
+   },
+   {
+    "notes": {
+     "CA3_1": 3
+    },
+    "esperat": 6.7
+   },
+   {
+    "notes": {
+     "CA3_1": 4
+    },
+    "esperat": 10
+   },
+   {
+    "notes": {},
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Resultats · CE3 com a mitjana dels tres criteris (escala 1-4)",
+  "f": "=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)",
+  "proves": [
+   {
+    "notes": {
+     "CA3_1": 3,
+     "CA3_2": 4,
+     "CA3_3": 2
+    },
+    "esperat": 6.7
+   },
+   {
+    "notes": {
+     "CA3_1": 1,
+     "CA3_2": 1,
+     "CA3_3": 1
+    },
+    "esperat": 0
+   },
+   {
+    "notes": {
+     "CA3_1": 4,
+     "CA3_2": 4,
+     "CA3_3": 4
+    },
+    "esperat": 10
+   }
+  ]
+ },
+ {
+  "nom": "Resultats · CE3 amb pesos (30/30/40) (escala 1-4)",
+  "f": "=round(max(0;([[CA3_1]]-1)/3*10)*0,3+max(0;([[CA3_2]]-1)/3*10)*0,3+max(0;([[CA3_3]]-1)/3*10)*0,4;1)",
+  "proves": [
+   {
+    "notes": {
+     "CA3_1": 3,
+     "CA3_2": 4,
+     "CA3_3": 2
+    },
+    "esperat": 6.3
+   }
+  ]
+ },
+ {
+  "nom": "Resultats · Criteris assolits (nivell 3 o més)",
+  "f": "=([[CA3_1]]>=3)+([[CA3_2]]>=3)+([[CA3_3]]>=3)",
+  "proves": [
+   {
+    "notes": {
+     "CA3_1": 3,
+     "CA3_2": 4,
+     "CA3_3": 2
+    },
+    "esperat": 2
+   },
+   {
+    "notes": {
+     "CA3_1": 1,
+     "CA3_2": 2,
+     "CA3_3": 2
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Resultats · CE3 només si tots els criteris estan assolits",
+  "f": "=if(min([[CA3_1]];[[CA3_2]];[[CA3_3]])>=3;round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1);min(4;round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)))",
+  "proves": [
+   {
+    "notes": {
+     "CA3_1": 3,
+     "CA3_2": 4,
+     "CA3_3": 3
+    },
+    "esperat": 7.8
+   },
+   {
+    "notes": {
+     "CA3_1": 3,
+     "CA3_2": 4,
+     "CA3_3": 2
+    },
+    "esperat": 4
+   }
+  ]
  }
 ]

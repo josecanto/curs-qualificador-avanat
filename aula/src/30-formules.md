@@ -121,6 +121,44 @@ Totes s'han comprovat amb el motor de càlcul de Moodle i valors de prova. Els *
 =if(and([[CE3_P1]]>0;[[CE3_PFINAL]]>0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)
 ```
 
+### Criteris avaluats com a resultats (escala de 1 a 4)
+
+Un resultat és un ítem d'escala: els seus valors són 1 (*No assolit*), 2, 3 i 4 (*Excel·lent*). Per a usar-lo com a nota cal convertir-lo. Un criteri sense qualificar val 0, per davall del nivell 1: per això el `max(0;…)`.
+
+**Un criteri: de l'escala 1–4 a nota sobre 10**
+
+```
+=round(max(0;([[CA3_1]]-1)/3*10);1)
+```
+
+Nivell 1 → 0 · 2 → 3,3 · 3 → 6,7 · 4 → 10 · sense qualificar → 0.
+
+**La CE3 com a mitjana dels tres criteris**
+
+```
+=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+```
+
+**La CE3 amb pesos** (30 / 30 / 40 %)
+
+```
+=round(max(0;([[CA3_1]]-1)/3*10)*0,3+max(0;([[CA3_2]]-1)/3*10)*0,3+max(0;([[CA3_3]]-1)/3*10)*0,4;1)
+```
+
+**Nombre de criteris assolits** (nivell 3 o més)
+
+```
+=([[CA3_1]]>=3)+([[CA3_2]]>=3)+([[CA3_3]]>=3)
+```
+
+**La CE3 amb mínim**: si algun criteri no arriba a *Assolit*, com a màxim un 4
+
+```
+=if(min([[CA3_1]];[[CA3_2]];[[CA3_3]])>=3;round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1);min(4;round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)))
+```
+
+> ⚠ Un resultat només es pot usar en una fórmula si té **Número ID**. Comproveu que el vostre Aules ho permet.
+
 ### FP · AFI · Gestió de la documentació jurídica i empresarial
 
 **Un RA a partir dels seus criteris amb pesos**

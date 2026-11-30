@@ -87,7 +87,7 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 1. **Dissenyeu la nomenclatura d'IDs en paper**, abans de crear res.
 2. Creeu les **categories per competència específica o per resultat d'aprenentatge** (`CE1`… o `RA1`…), seguint la vostra programació.
 3. Assigneu el **Número ID** a cada ítem.
-4. Trieu el **model de càlcul** d'almenys una categoria (comenceu per la que més dubtes vos genera) i escriviu la fórmula.
+4. Decidiu **com avaluareu diversos criteris amb una mateixa activitat** (rúbrica, resultats, ítems manuals o activitats separades), trieu el **model de càlcul** d'almenys una categoria (comenceu per la que més dubtes vos genera) i escriviu la fórmula.
 5. Decidiu **què amagueu** a l'alumnat.
 6. Redacteu el **paràgraf per a la guia docent** que explica la lògica en llengua natural.
 
@@ -119,23 +119,34 @@ descripcio: Plantilles per a analitzar el vostre qualificador i dissenyar-ne un 
 <textarea id="t2-natural"></textarea>
 </div>
 
-<div data-q="4. La fórmula">
-<label class="q" for="t2-formula">4. La fórmula tal com l'heu escrita a Aules</label>
+<div data-q="4. Eina de Moodle per a avaluar diversos criteris">
+<p class="q"><b>4. Com avaluareu diversos criteris amb una mateixa activitat?</b></p>
+<div class="opts">
+<label><input type="checkbox" name="t2-eina" value="Rúbrica"> Rúbrica</label>
+<label><input type="checkbox" name="t2-eina" value="Resultats"> Resultats</label>
+<label><input type="checkbox" name="t2-eina" value="Ítems manuals"> Ítems manuals</label>
+<label><input type="checkbox" name="t2-eina" value="Activitats separades"> Activitats separades</label>
+</div>
+<textarea id="t2-eina-txt" aria-label="Justificació de l'eina" placeholder="Quina activitat? Quins criteris? Com arriba cada criteri al qualificador?"></textarea>
+</div>
+
+<div data-q="5. La fórmula">
+<label class="q" for="t2-formula">5. La fórmula tal com l'heu escrita a Aules</label>
 <textarea id="t2-formula" rows="3" placeholder="=if(...;...;...)"></textarea>
 </div>
 
-<div data-q="5. Comprovació">
-<label class="q" for="t2-prova">5. Comprovació amb un estudiant de prova: quines notes heu posat i quin resultat ha donat?</label>
+<div data-q="6. Comprovació">
+<label class="q" for="t2-prova">6. Comprovació amb un estudiant de prova: quines notes heu posat i quin resultat ha donat?</label>
 <textarea id="t2-prova"></textarea>
 </div>
 
-<div data-q="6. Visibilitat">
-<label class="q" for="t2-visib">6. Què mostreu i què amagueu a l'alumnat?</label>
+<div data-q="7. Visibilitat">
+<label class="q" for="t2-visib">7. Què mostreu i què amagueu a l'alumnat?</label>
 <textarea id="t2-visib"></textarea>
 </div>
 
-<div data-q="7. Paràgraf per a la guia docent">
-<label class="q" for="t2-guia">7. Paràgraf per a la guia docent, sense fórmules</label>
+<div data-q="8. Paràgraf per a la guia docent">
+<label class="q" for="t2-guia">8. Paràgraf per a la guia docent, sense fórmules</label>
 <textarea id="t2-guia" rows="5" placeholder="Exemple: La nota del mòdul és la mitjana ponderada dels cinc resultats d'aprenentatge. Per a aprovar-lo cal superar-los tots, perquè cadascun és una capacitat professional del títol."></textarea>
 </div>
 

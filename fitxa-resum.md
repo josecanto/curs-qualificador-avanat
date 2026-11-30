@@ -39,8 +39,19 @@ Les tasques són **evidències** de criteris, no unitats d'avaluació.
 
 *Ruta:* Qualificacions → Configuració del butlletí d'avaluació → **Afig un element de qualificació** → ⋯ → **Edita el càlcul**. Fórmula completa del mòdul FP: Annex A de `guio-formador.md`.
 
-## 5. Ítems manuals
-1. **Un ítem per criteri** quan una tasca n'evidencia diversos.
+## 5. Una activitat, diversos criteris
+
+| Eina | Al qualificador |
+|---|---|
+| Rúbrica o guia | **Una sola nota** (detall per a l'alumne) |
+| **Resultats** | **Un ítem per criteri** (escala 1–4) |
+| Una activitat per criteri | Una nota per activitat |
+| Competències | Res: només seguiment |
+
+Resultats: `=round(max(0;([[CA3_1]]-1)/3*10);1)` passa de l'escala 1–4 a nota sobre 10.
+
+### Ítems manuals
+1. **Un ítem per criteri** quan els resultats no estan habilitats.
 2. **Progrés** (final − inicial, o normalitzat).
 3. **Ajust professional** limitat (màxim +1), documentat i visible.
 4. **Control**: lliuraments, dispersió entre grups (ocults).

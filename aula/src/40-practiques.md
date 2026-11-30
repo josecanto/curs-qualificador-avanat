@@ -43,6 +43,7 @@ Expliqueu en dues frases per què el qualificador diu una cosa i la realitat una
 | 2.2 · Quina nota té en Carles en CE3? | Informàtica I, pràctiques 4 · 6 · 8: la nota i la lògica |
 | 2.3 · Quin model triaríeu? | Acumulatiu, evolutiu o de suficiència, i per què, pensant en una matèria o mòdul vostre |
 | 2.4 · Un criteri real | Un criteri en llengua natural (p. ex. «per a aprovar el mòdul cal superar tots els RA») |
+| 2.5 · Quina eina triaríeu? | Rúbrica, resultats o activitats separades per a una activitat vostra que avalue diversos criteris, i per què |
 | 2.5 · Quin patró veieu més? | «El patró que més he vist és el ___, sobretot en…» |
 
 > ✋ **Activitat 2.4: classifiqueu el vostre criteri.** És de **mínim** (un llindar que no es pot compensar) o de **compensació** (com es combinen dues competències o RA)?
@@ -147,13 +148,31 @@ Dues tasques de quatre → 5. Totes → 10.
 
 </details>
 
-### Exercici 7 · Troba l'error
+### Exercici 7 · Resultats: de l'escala a la nota (Informàtica I)
+
+Els criteris `CA3_1`, `CA3_2` i `CA3_3` es qualifiquen com a **resultats** amb una escala de 4 nivells (1 = No assolit … 4 = Excel·lent). Calculeu la CE3 sobre 10 com a mitjana dels tres criteris: el nivell 1 ha de valdre 0 i el 4, 10, i un criteri sense qualificar no ha de donar un valor negatiu.
+
+*Pista:* `([[CA3_1]]-1)/3*10` passa de l'escala 1–4 a 0–10.
+
+<details markdown="1">
+<summary>Solució</summary>
+
+```
+=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+```
+
+Nivells 3, 4 i 2 → 6,7. Tots al nivell 1 → 0. Tots al 4 → 10.
+
+</details>
+
+### Exercici 8 · Troba l'error
 
 1. `=average([[CA1_1]],[[CA1_2]])`
 2. `=if([[RA5]]-[[RA4]]>2;1;0)`
 3. `if(min([[RA1]];[[RA2]])>=5;1;0)`
 4. `=max([CE3_P1];[CE3_P2])`
 5. `=average([[CA1.1]];[[CA1.2]])`
+6. `=([[CA3_1]]-1)/3*10` (el criteri és un resultat amb escala 1–4)
 
 <details markdown="1">
 <summary>Solució</summary>
@@ -163,6 +182,7 @@ Dues tasques de quatre → 5. Totes → 10.
 3. Falta el `=` del principi.
 4. Els claudàtors han de ser dobles.
 5. Un ID amb punts no és recomanable: useu `CA1_1`.
+6. Sense `max(0;…)`, un criteri sense qualificar val 0 i dona −3,3: `=max(0;([[CA3_1]]-1)/3*10)`.
 
 </details>
 
@@ -200,5 +220,12 @@ Dissenyar la nomenclatura d'IDs i assignar el Número ID a tots els ítems que u
 <summary>5. Quin patró és especialment important en l'alumnat adult a distància?</summary>
 
 L'abandó silenciós: descens de les notes seguit de no-lliuraments. Cal un contacte personal i immediat.
+
+</details>
+
+<details markdown="1">
+<summary>6. Una rúbrica envia cada fila al qualificador? Quina eina sí que ho fa?</summary>
+
+No: dona una sola nota a l'activitat. Els **resultats** creen un ítem del qualificador per criteri; si no estan habilitats, es fan servir ítems manuals.
 
 </details>
