@@ -1,250 +1,220 @@
-# Casos pràctics · Sessió 2, Bloc D
+# Casos pràctics · Sessió 2, Bloc D · Versió CEEDCV
 
-**Cinc escenaris reals** · anàlisi longitudinal · decisions pedagògiques · fórmules aplicades
+**Cinc escenaris del CEEDCV** · anàlisi longitudinal · decisions pedagògiques · fórmules aplicades
 
-Cada cas inclou: taula de dades · dos nivells d'anàlisi · fórmula recomanada · dilema pedagògic · pregunta de debat.
+| Cas | Ensenyament | Tema |
+|---|---|---|
+| 1 | FP · AFI · Gestió de la documentació jurídica i empresarial | Millora real o esforç concentrat al final |
+| 2 | Batxillerat · PXSI I | Alumne constant que no progressa |
+| 3 | ESPA · Àmbit cientificotecnològic, mòdul IV | El grup millora per la raó equivocada |
+| 4 | ESPA · Àmbit cientificotecnològic, mòdul IV | Una competència que cada tutor avalua diferent |
+| 5 | FP · AFI · Gestió de la documentació jurídica i empresarial | El qualificador i la docent no coincideixen |
 
 > **Metodologia per a la persona formadora (6–8 min per cas):**
 > 1. Mostra les dades.
 > 2. 90 segons de xat: «Quina és la vostra lectura inicial?».
 > 3. Presenta els dos nivells d'anàlisi (superficial → pedagògica).
-> 4. Mostra la fórmula recomanada i llig-la en veu alta.
+> 4. Mostra la fórmula i llig-la en veu alta.
 > 5. Llança la pregunta de debat (30 s més de xat).
 > 6. Passa al cas següent.
 >
-> **Si vas just de temps:** els casos 1, 3 i 5 són els més representatius; el 2 i el 4 poden quedar com a treball autònom.
+> **Si vas just de temps:** casos 1, 3 i 5.
 
-Les fórmules estan escrites amb la sintaxi del guió. Per a Aules, vegeu l'Annex A de `guio-formador.md` ⚠.
+Les fórmules estan en sintaxi d'Aules i s'han comprovat amb el motor de Moodle (`eines/prova-formules/formules-ceedcv.json`). Els pesos dels RA i de les CE són exemples didàctics.
 
 ---
 
-## Cas 1 · Millora real o efecte esprint?
+## Cas 1 · Millora real o esforç concentrat al final? (AFI)
 
-**Context.** L'Aigerim és una alumna adulta d'anglés B2 que treballa a temps complet. Ha lliurat amb irregularitat, però les notes mostren una tendència aparentment positiva. A final de curs, el docent es pregunta si la nota de la darrera tasca reflecteix el seu nivell real.
+**Context.** La Laia cursa el CFGS d'Administració i Finances a distància i treballa a temps complet. Lliura de manera irregular, però les notes del mòdul de *Gestió de la documentació jurídica i empresarial* mostren una tendència aparentment positiva.
 
-| Competència / tasca | S3 | S6 | S9 | S12 (final) | Fórmula actual |
+| RA · evidència | S3 | S6 | S9 | S12 (final) | Càlcul actual |
 |---|---|---|---|---|---|
-| PCTE — Carta formal | 4 | — | 6 | 8 | evolutiu: usa `[[PCTE_FINAL]]` |
-| CTO — Podcast | 5 | 6 | — | 7 | acumulatiu: `AVERAGE(T1,T2,T3)` |
-| CTE — Informe | 6 | 5 | 4 | 5 | acumulatiu: `AVERAGE` |
-| Mediació | — | 4 | — | 6 | evolutiu: usa l'última |
-| EC — Participació al fòrum | 3 | 4 | 5 | 6 | manual |
+| RA4 · Contracte de compravenda | 4 | — | 6 | 8 | Evolutiu: la final |
+| RA2 · Recerca de normativa al BOE i al DOGV | 5 | 6 | — | 7 | Mitjana |
+| RA1 · Qüestionari sobre administracions públiques | 6 | 5 | 4 | 5 | Mitjana |
+| RA5 · Instància i recurs administratiu | — | 4 | — | 6 | Evolutiu: l'última |
+| RA3 · Estatuts i acta de constitució | 3 | 4 | 5 | 6 | Evolutiu: l'última |
 
-**Nivell 1 · Lectura superficial.** Nota global (model mixt) ≈ 6,4. Aprova. La PCTE passa de 4 a 8: progressió clara.
+**Nivell 1 · Lectura superficial.** Amb els pesos d'exemple (RA1 15 %, RA2 15 %, RA3 25 %, RA4 25 %, RA5 20 %) la nota és ≈ 6,4 i tots els RA arriben a 5. Aprova. El RA4 passa de 4 a 8.
 
 **Nivell 2 · Lectura pedagògica.**
-- **Efecte esprint en PCTE:** de S9 a S12 puja 2 punts en una sola tasca; de S3 a S9 havia pujat 2 punts en sis setmanes. Possibles causes: sap que la tasca final compta més, més temps lliure al desembre, recursos externs (plantilles, correctors automàtics).
-- **CTE en descens:** 6 → 5 → 4 i rebot a 5. Patró típic de qui dedica el temps a la tasca que «compta» i descuida les receptives.
-- **No-lliuraments selectius:** CTO S9, Mediació S3 i S9 buides, EC S3 molt baixa. No lliura quan la nota no compta «directament». El qualificador no ho detecta.
+- **Esforç concentrat en RA4.** De S9 a S12 puja 2 punts en una sola tasca; de S3 a S9 havia pujat 2 punts en sis setmanes. Sap que la tasca final compta més? Ha usat models ja emplenats?
+- **RA1 en descens:** 6 → 5 → 4 i rebot a 5. Dedica el temps a les tasques que «compten» i descuida la part més teòrica.
+- **No-lliuraments selectius:** RA2 de S9 i RA5 de S3 i S9 buides.
 
-> 🔍 **Pregunta clau:** la nota final de PCTE és fruit de l'aprenentatge del curs o de concentrar l'esforç en l'última setmana? I, si és el segon, el nostre disseny ho permet o ho incentiva sense voler?
+> 🔍 **Pregunta clau:** el 8 del contracte final és fruit de l'aprenentatge del mòdul o d'un esforç concentrat al final? I el nostre disseny ho incentiva?
 
-**Fórmula actual — 100 % evolutiva, incentiva l'esprint**
+**Alternativa — 70 % evidència final + 30 % procés en RA4**
 ```
-=IF([[PCTE_FINAL]]<>"", [[PCTE_FINAL]], AVERAGE([[PCTE_T1]],[[PCTE_T2]]))
+=if([[RA4_FINAL]]>0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))
 ```
+Amb 4, 6 i 8 → 8 × 0,7 + 5 × 0,3 = **7,1**.
 
-**Alternativa — 70 % nivell final + 30 % consistència del procés**
-```
-=IF([[PCTE_FINAL]]<>"", [[PCTE_FINAL]]*0.7 + AVERAGE([[PCTE_T1]],[[PCTE_T2]])*0.3, AVERAGE([[PCTE_T1]],[[PCTE_T2]]))
-```
-Amb T1 = 4, T2 = 6, FINAL = 8 → 8 × 0,7 + 5 × 0,3 = 5,6 + 1,5 = **7,1**. Numèricament canvia poc, però el sistema ja no incentiva l'esprint: el procés compta un 30 %.
+💬 **Debat:** és més just el 70/30 que el 100 % evolutiu? Per a una alumna adulta que treballa, quin model té més sentit?
 
-💬 **Debat:** el model 70/30 és més just que el 100 % evolutiu? Quin missatge dona cada model a l'alumnat?
-
-📌 *Respostes habituals:* «el 70/30 premia el procés, però l'alumna adulta que treballa no pot mantindre la constància»; «l'important és si al final sap fer-ho». Useu-ho per a remarcar que el model no és universal: depén del context (alumnat adult, modalitat, nivell).
-
-> ⚠ El document original parla en un punt del «7 de la PCTE final», però la taula diu 8. S'ha mantingut el 8 de la taula; reviseu quina és la dada correcta.
+📌 *Respostes habituals: «el 70/30 premia el procés, però qui treballa no pot ser constant»; «en FP, el que importa és si al final sap emplenar el contracte». Useu-ho per a remarcar que el model depén del context i ha d'estar a la programació.*
 
 ---
 
-## Cas 2 · La paradoxa de l'alumne constant
+## Cas 2 · La paradoxa de l'alumne constant (PXSI I)
 
-**Context.** En Marc, francés C1, lliura totes les tasques a temps, no falta mai i participa als fòrums. Les notes quasi no canvien en tot el curs. Rep un apte, però el docent té la sensació que hauria pogut arribar molt més lluny.
+**Context.** En Marc cursa 1r de Batxillerat a distància. Lliura totes les pràctiques de *Programació, Xarxes i Sistemes Informàtics I* a temps i participa al fòrum. Les notes quasi no canvien. Aprova, però el docent té la sensació que hauria pogut arribar molt més lluny.
 
-| Competència | S2 | S4 | S6 | S8 | S10 | S12 | Lliurat |
+| CE | S2 | S4 | S6 | S8 | S10 | S12 | Lliurat |
 |---|---|---|---|---|---|---|---|
-| CTO | 6 | 7 | 6 | 7 | 6 | 7 | 100 % |
-| CTE | 7 | 6 | 7 | 6 | 7 | 6 | 100 % |
-| PCTO | — | — | 6 | — | — | 7 | 40 % |
-| PCTE | 6 | 6 | 7 | 6 | 6 | 6 | 100 % |
-| Mediació | — | 6 | — | 6 | — | 6 | 50 % |
-| EC | 8 | 8 | 8 | 8 | 8 | 8 | 100 % |
+| CE1 · Programació | 6 | 7 | 6 | 7 | 6 | 6 | 100 % |
+| CE2 · Sistemes informàtics | 7 | 6 | 7 | 6 | 7 | 6 | 100 % |
+| CE3 · Xarxes | — | — | 6 | — | — | 7 | 40 % |
+| CE4 · Serveis en xarxa | 6 | 6 | 7 | 6 | 6 | 6 | 100 % |
+| CE5 · Ciutadania digital (fòrums, criteri 5.2) | 8 | 8 | 8 | 8 | 8 | 8 | 100 % |
 
-**Nivell 1.** Nota global ≈ 6,7. Aprova amb comoditat. Alumne constant, sense incidències.
+**Nivell 1.** Nota ≈ 6,5. Alumne constant i sense incidències.
 
 **Nivell 2.**
-- **Oscil·lació perfecta** en CTO i CTE (6, 7, 6, 7…), mai 5 ni 8: les tasques no discriminen prou als extrems.
-- **PCTO subrepresentada** (40 %), però quan la fa trau 6–7: possiblement evita l'oral per inseguretat i limita el seu propi progrés.
-- **EC alta però competències estables:** sap maximitzar la participació; per què no avancen les competències lingüístiques?
-- **Absència de variància inicial:** de la primera setmana ja oscil·la entre 6 i 7. Les tasques no són un repte real.
+- **Oscil·lació perfecta** entre 6 i 7 en CE1 i CE2: les pràctiques no discriminen prou als extrems.
+- **CE3 subrepresentada** (40 %): les pràctiques de xarxes demanen muntar un entorn a casa; potser les evita.
+- **CE5 alta i competències tècniques estables:** sap maximitzar la participació al fòrum, però la programació no avança.
+- **Cap variació des de la primera setmana:** les pràctiques no li suposen un repte.
 
-| Hipòtesi A · problema de disseny | Hipòtesi B · problema de motivació |
+| Hipòtesi A · disseny | Hipòtesi B · motivació |
 |---|---|
-| Les tasques no discriminen prou nivells | «Juga a guanyar» sense aprendre de veritat |
-| No hi ha tasques de dificultat alta | Sap el mínim per a traure un 6–7 |
-| Fa el mínim perquè no rep cap estímul | Evita la dificultat per no baixar notes |
-| **Intervenció:** redissenyar tasques de nivell alt | **Intervenció:** conversa sobre els seus objectius |
+| Les pràctiques no discriminen prou nivells | Sap el mínim per a traure un 6–7 |
+| No hi ha reptes de programació de dificultat alta | Evita la dificultat per no baixar notes |
+| **Intervenció:** pràctiques amb ampliacions opcionals | **Intervenció:** parlar dels seus objectius |
 
-**Ítem manual `PCTE_PROGRES` — diferència entre inici i final**
+**Ítem de progrés en CE1**
 ```
-=IF(AND([[PCTE_T1]]>0, [[PCTE_FINAL]]>0), ROUND([[PCTE_FINAL]]-[[PCTE_T1]], 1), 0)
+=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
 ```
-En Marc: 6 → 6, progrés = 0. Un 0 visible és una informació concreta per a iniciar una conversa; no és punitiu.
+En Marc: de 6 a 6, progrés 0. Versió normalitzada, que no perjudica qui ja partia d'alt:
+```
+=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)
+```
+De 3 a 7 → 5,7. De 7 a 8 → 3,3.
 
-**Ítem `PCTE_PROGRES_NORM` — progrés sobre el recorregut possible**
-```
-=IF(AND([[PCTE_T1]]>0, [[PCTE_FINAL]]>0), ROUND(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10, 1), 0)
-```
-De 3 a 7 → 4/7 × 10 = 5,7. De 7 a 8 → 1/3 × 10 = 3,3. El primer ha avançat proporcionalment molt més.
+💬 **Debat:** com interpretaríeu un 0 al camp «Progrés»? Problema de disseny o d'actitud?
 
-💬 **Debat:** com interpretaríeu un 0 al camp «Progrés» a final de curs? Problema del disseny o de l'actitud?
-
-📌 *No té resposta única. El qualificador no jutja: obri preguntes. Si el grup tendeix a culpar l'alumnat, redirigiu: «Pot ser que les tasques no tinguen prou recorregut cap a la dificultat alta?»*
+📌 *Si el grup tendeix a culpar l'alumne, redirigiu: «Les pràctiques tenen prou recorregut cap a la dificultat alta?»*
 
 ---
 
-## Cas 3 · El grup que fa bé la tasca per la raó equivocada
+## Cas 3 · El grup que millora per la raó equivocada (ESPA IV)
 
-**Context.** Vint alumnes d'alemany B1 a distància. La PCTE ha millorat notablement entre la primera i la darrera tasca. Però el desglossament per criteris de rúbrica (ítems manuals) mostra un patró inesperat.
+**Context.** Un grup de vint persones adultes del mòdul IV de l'àmbit cientificotecnològic. Al llarg del quadrimestre han fet tres informes d'experiment (CE2). La docent els avalua amb una rúbrica de quatre criteris, cadascun com a ítem manual.
 
-| Criteri de rúbrica | T1 (inici) | T2 (mig) | T3 (final) | Tendència |
+| Criteri | T1 | T2 | T3 | Tendència |
 |---|---|---|---|---|
-| `PCTE_ADEQUACIO` — Adequació al context | 4,2 | 5,8 | 7,1 | ↑ +2,9 |
-| `PCTE_COHERENCIA` — Coherència i cohesió | 5,1 | 5,3 | 5,4 | → +0,3 |
-| `PCTE_CORRECCIO` — Correcció lingüística | 4,8 | 4,5 | 4,2 | ↓ −0,6 |
-| `PCTE_RIQU` — Riquesa lèxica i estilística | 4,1 | 4,0 | 3,8 | ↓ −0,3 |
-| **Nota global PCTE** | 4,6 | 5,0 | 5,7 | ↑ +1,1 |
+| `CA3_4` · Síntesi en un informe o presentació | 4,2 | 5,8 | 7,1 | ↑ +2,9 |
+| `CA2_2` · Formular hipòtesis i identificar variables | 5,1 | 5,3 | 5,4 | → +0,3 |
+| `CA2_3` · Dissenyar l'experiment i analitzar les dades | 4,8 | 4,5 | 4,2 | ↓ −0,6 |
+| `CA4_3` · Argumentar amb la terminologia adequada | 4,1 | 4,0 | 3,8 | ↓ −0,3 |
+| **Mitjana dels quatre criteris** | 4,6 | 4,9 | 5,1 | ↑ +0,6 |
 
-**Nivell 1.** De 4,6 a 5,7: progrés de +1,1. El grup aprova i la tendència és positiva.
+**Nivell 1.** La nota mitjana de l'informe millora i el grup arriba a l'aprovat.
 
 **Nivell 2.**
-- **Adequació +2,9:** el grup ha après el que s'ha treballat explícitament i el que la rúbrica valora.
-- **Coherència +0,3:** l'organització del discurs quasi no millora; és el que més costa treballar a distància.
-- **Correcció −0,6:** efecte col·lateral; menys atenció als errors gramaticals.
-- **Riquesa −0,3:** opten per vocabulari segur quan les tasques es compliquen (la «U» del progrés).
+- **Síntesi +2,9:** el grup ha après a presentar l'informe amb el format i les seccions que es demanen.
+- **Hipòtesis +0,3:** quasi no millora.
+- **Anàlisi de dades −0,6:** és el nucli del mètode científic (criteri 2.3) i empitjora.
+- **Terminologia −0,3:** quan l'informe es complica, tornen a un llenguatge quotidià.
 
-> 🔍 **Diagnosi:** el grup ha après a superar el sistema, no a escriure millor. Sense el desglossament per ítems manuals, aquesta realitat és invisible.
+> 🔍 **Diagnosi:** el grup ha après a fer informes ben presentats, no a investigar millor. Sense els criteris desglossats, és invisible.
 
-**Fórmula PCTE amb pesos diferenciats** — coherència (35 %) i correcció (30 %) prioritzades
+**Fórmula amb pesos diferenciats** (es prioritzen hipòtesis i anàlisi de dades)
 ```
-=ROUND( [[PCTE_ADEQUACIO]]*0.20 + [[PCTE_COHERENCIA]]*0.35 + [[PCTE_CORRECCIO]]*0.30 + [[PCTE_RIQU]]*0.15, 1)
+=round([[CA2_2]]*0,3+[[CA2_3]]*0,35+[[CA3_4]]*0,15+[[CA4_3]]*0,2;1)
 ```
 
-| Criteri | Nota T3 | Pes | Contribució |
+| Criteri | T3 | Pes | Contribució |
 |---|---|---|---|
-| Adequació | 7,1 | 20 % | 1,42 |
-| Coherència | 5,4 | 35 % | 1,89 |
-| Correcció | 4,2 | 30 % | 1,26 |
-| Riquesa | 3,8 | 15 % | 0,57 |
-| **PCTE calculada** | | | **5,14** (abans 5,7) |
+| `CA2_2` | 5,4 | 30 % | 1,62 |
+| `CA2_3` | 4,2 | 35 % | 1,47 |
+| `CA3_4` | 7,1 | 15 % | 1,07 |
+| `CA4_3` | 3,8 | 20 % | 0,76 |
+| **Nota de l'informe** | | | **4,9** (abans 5,1) |
 
-💬 **Debat:** si l'alumnat sap que coherència i correcció pesen més, canviarà d'estratègia? Seria bo o dolent?
+💬 **Debat:** si l'alumnat sap que l'anàlisi de dades pesa més, canviarà d'estratègia? Seria bo que estudiara «per al qualificador»?
 
-📌 *Si l'alumnat canvia perquè el qualificador ho incentiva, l'estem usant com a eina de regulació de l'aprenentatge, no només de registre. Objecció habitual: «llavors estudien per al qualificador». Resposta: si el qualificador reflecteix el que és lingüísticament important, estudiar per al qualificador és estudiar llengua.*
+📌 *Si el qualificador reflecteix el que és important de la competència, estudiar per al qualificador és aprendre ciència. L'estem usant com a eina de regulació de l'aprenentatge.*
 
 ---
 
-## Cas 4 · La competència que el grup no veia
+## Cas 4 · La competència que cada tutor avalua diferent (ESPA IV)
 
-**Context.** Una EOI implanta per primera vegada un qualificador competencial en tots els grups d'un nivell. Al final del primer semestre, la coordinadora veu que en tots els grups la mediació té notes més baixes i, sobretot, una variància entre grups molt alta.
+**Context.** Al CEEDCV, el mòdul IV de l'àmbit cientificotecnològic té quatre grups amb tutors diferents. La coordinació compara les mitjanes per CE al final del quadrimestre.
 
-| Competència | Grup A | Grup B | Grup C | Grup D | Mitjana | Desv. típica |
+| CE | Grup A | Grup B | Grup C | Grup D | Mitjana | Desviació típica |
 |---|---|---|---|---|---|---|
-| CTO | 7,2 | 6,8 | 7,1 | 7,0 | 7,0 | 0,17 |
-| CTE | 6,1 | 5,9 | 6,3 | 6,0 | 6,1 | 0,17 |
-| PCTO | 6,8 | 7,2 | 6,5 | 7,1 | 6,9 | 0,29 |
-| PCTE | 6,3 | 6,1 | 6,4 | 6,2 | 6,3 | 0,12 |
-| **Mediació** | 5,8 | 4,1 | 7,2 | 3,9 | 5,3 | **1,52** |
-| EC | 7,8 | 7,6 | 7,9 | 7,7 | 7,8 | 0,12 |
+| CE1 · Resolució de problemes | 7,2 | 6,8 | 7,1 | 7,0 | 7,0 | 0,17 |
+| CE2 · Mètode científic | 6,1 | 5,9 | 6,3 | 6,0 | 6,1 | 0,17 |
+| CE5 · Solucions tecnològiques | 6,8 | 7,2 | 6,5 | 7,1 | 6,9 | 0,32 |
+| CE8 · Raonament matemàtic | 6,3 | 6,1 | 6,4 | 6,2 | 6,3 | 0,13 |
+| **CE7 · Sostenibilitat, salut i economia** | 5,8 | 4,1 | 7,2 | 3,9 | 5,3 | **1,55** |
+| CE11 · Cos humà i hàbits saludables | 7,8 | 7,6 | 7,9 | 7,7 | 7,8 | 0,13 |
 
-**Nivell 1.** La mediació és la més baixa (5,3): és la més difícil, cal millorar la instrucció en general.
+**Nivell 1.** La CE7 té la mitjana més baixa: és la més difícil.
 
-**Nivell 2.** La clau és la **desviació típica**: 1,52 davant de 0,12–0,29 en la resta. Un rang de 3,3 punts entre grups del mateix nivell no s'explica per l'alumnat. Tres problemes possibles:
-- **Criteris heterogenis:** cada docent avalua la mediació amb criteris diferents.
-- **Instrucció heterogènia:** s'ha integrat de manera molt diferent a cada grup.
-- **Conceptualització heterogènia:** el Decret 242/2019 la defineix, però la concreció didàctica deixa molt de marge (mediació lingüística o intercultural).
+**Nivell 2.** La clau és la **desviació típica**: 1,55 davant de 0,13–0,32. Una diferència de 3,3 punts entre grups del mateix mòdul no s'explica per l'alumnat:
+- **Criteris aplicats de manera diferent:** la CE7 té cinc criteris molt amplis (medi ambient, salut, economia sostenible, participació).
+- **Instrucció diferent:** cada tutor pot haver posat l'accent en una part.
+- **Evidències diferents:** un grup avalua un projecte, un altre un qüestionari.
 
-> 🔍 **Conclusió:** les notes de mediació no serveixen per a avaluar fins que no hi haja un acord docent sobre què, com i amb quines tasques s'avalua. Publicar-les així pot ser injust. El qualificador ha revelat un problema de coordinació.
+> 🔍 **Conclusió:** les notes de CE7 no són comparables fins que no hi haja un acord del departament sobre què, com i amb quines tasques s'avalua. El qualificador ha revelat un problema de coordinació.
 
-**Ítem de control (ocult a l'alumnat)** — alerta si la dispersió supera 2 punts
+**Ítem de control (ocult a l'alumnat)**: val 1 si la diferència entre grups supera 2 punts.
 ```
-=IF(MAX([[MED_GA]],[[MED_GB]],[[MED_GC]],[[MED_GD]]) - MIN([[MED_GA]],[[MED_GB]],[[MED_GC]],[[MED_GD]])>2, "REVISAR", "OK")
+=if((max([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]])-min([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]]))>2;1;0)
 ```
-⚠ El qualificador d'Aules només retorna números: en la versió per a Aules, retorneu 1 (revisar) o 0 (correcte). Vegeu l'Annex A.
+Els parèntesis al voltant de la resta són imprescindibles.
 
-💬 **Debat:** si les vostres notes de mediació poden ser inconsistents amb les d'un company, com ho gestionaríeu? Ho portaríeu al claustre? Modificaríeu notes ja donades?
+💬 **Debat:** si férem ara un acord de departament sobre la CE7, quin seria el primer punt?
 
-📌 *Territori professional delicat; és normal que el xat calle. Repregunteu: «Pensem en positiu: si férem ara un acord de claustre sobre els criteris de mediació, què hi posaríem com a primer punt?». Això porta de la culpa al disseny.*
-
-> ⚠ Amb les dades de la taula, la desviació típica mostral de mediació dona ≈ 1,55 (no 1,52). La conclusió no canvia.
+📌 *És territori professional delicat; si el xat calla, porteu-ho al disseny: «quina tasca comuna podríem usar en els quatre grups?»*
 
 ---
 
-## Cas 5 · Quan el qualificador diu una cosa i la docent en veu una altra
+## Cas 5 · Quan el qualificador i la docent no coincideixen (AFI)
 
-**Context.** La Joana fa setze anys que és professora d'anglés B2 i sempre ha confiat en el seu criteri. Enguany aplica per primera vegada el qualificador competencial. A final de curs, el qualificador dona a la Valentina una nota que no coincideix amb la seua percepció.
+**Context.** La Joana és professora d'FP des de fa setze anys. Enguany ha muntat el qualificador del mòdul de *Gestió de la documentació jurídica i empresarial* per RA, amb la regla de la programació: **cada RA ha d'arribar a 5 per a aprovar el mòdul**.
 
-| Competència | S2 | S4 | S7 | S10 | S12 | Fórmula | Nota final |
-|---|---|---|---|---|---|---|---|
-| CTO | 8 | 9 | 8 | 9 | 8 | AVERAGE | 8,4 |
-| CTE | 7 | 8 | 7 | 8 | 7 | AVERAGE | 7,4 |
-| PCTE | 6 | 6 | 5 | 5 | 4 | evolutiu | 4,0 |
-| PCTE_COHERENCIA | — | — | 5 | 5 | 4 | manual | — |
-| PCTE_CORRECCIO | — | — | 6 | 5 | 4 | manual | — |
-| PCTE_ADEQUACIO | — | — | 6 | 6 | 5 | manual | — |
-| Mediació | 7 | 8 | — | 7 | 7 | evolutiu | 7,0 |
-| EC | 9 | 9 | 9 | 9 | 9 | manual | 9,0 |
-
-| Component | Pes | Nota | Contribució |
+| RA | Nota | Pes | Contribució |
 |---|---|---|---|
-| CTO | 20 | 8,4 | 1,68 |
-| CTE | 20 | 7,4 | 1,48 |
-| PCTE | 20 | 4,0 | 0,80 |
-| PCTO | 20 | n. d. | — |
-| Mediació | 10 | 7,0 | 0,70 |
-| EC | 10 | 9,0 | 0,90 |
-| **Nota global** | 100 | | **5,56 → No apte per criteri PCTE < 5** |
+| RA1 · Administracions públiques | 8,4 | 15 % | 1,26 |
+| RA2 · Informació jurídica | 7,4 | 15 % | 1,11 |
+| RA3 · Documents societaris | 7,0 | 25 % | 1,75 |
+| RA4 · Contractació | 8,0 | 25 % | 2,00 |
+| RA5 · Documentació per a organismes públics | **4,0** | 20 % | 0,80 |
+| **Ponderada** | | | **6,92** |
+| **Nota del mòdul** (RA5 < 5) | | | **4** |
 
-**Nivell 1 · El que diu el qualificador.** PCTE 4,0 < 5. Amb el requisit mínim del centre (una competència per davall de 5 no es compensa), la nota global és irrellevant: no aprova.
+Evolució de RA5 per criteris:
 
-**Nivell 2 · El que veu la Joana.**
-- **Context personal:** situació familiar molt difícil al segon semestre (ho ha comunicat per missatge).
-- **Participació qualitativa:** sessions síncrones, aportacions de qualitat al fòrum, ajuda a companyes. EC = 9 constant.
-- **Interpretació del descens:** cau sobretot la correcció (6 → 4); adequació i coherència aguanten (5). Menys temps per a polir, no ha oblidat escriure.
-- **Metacognició:** fa les preguntes «correctes»; sap on és.
+| Criteri | T1 | T2 | T3 |
+|---|---|---|---|
+| `RA5_D` · Emplenar impresos i models | 6 | 5 | 4 |
+| `RA5_E` · Valorar els terminis | 5 | 5 | 4 |
+| `RA5_G` · Signatura electrònica | 6 | 6 | 5 |
 
-> 💬 **Dilema central:** el qualificador aplica bé la regla, però la regla no contempla els casos extrems. Pot —i ha de— aplicar un ajust professional per portar la PCTE de 4 a 5?
+> 📊 **El que sap la Joana.** La Valentina ha tingut una situació familiar molt difícil al segon trimestre. Participa a les tutories col·lectives, fa bones preguntes i ajuda companyes al fòrum. El descens de RA5 coincideix amb les setmanes difícils.
+
+> 💬 **Dilema central:** el qualificador aplica bé la regla. Pot —i ha de— la Joana aplicar un ajust professional al RA5?
 
 | Opció | Acció | Avantatge | Risc |
 |---|---|---|---|
-| A | Aplicar la fórmula sense excepció. No apte | Coherència total. Cap precedent | Una alumna mereixedora suspén per circumstàncies externes |
-| B | Ítem manual d'ajust: +1 a PCTE | El judici professional complementa el sistema | Cal documentar-ho molt bé. Expectatives d'excepció |
-| C | Canviar la fórmula per a tothom: mínim 4 (retroactiu) | Equitatiu si hi ha més casos | Canvia les regles a final de partida |
-| D | Proposar a coordinació una revisió de mínims per a casos excepcionals | Solució estructural i col·legiada | No resol el cas de la Valentina ara |
+| A | Aplicar la regla. Mòdul no superat | Coherència total | Una alumna mereixedora no supera el mòdul per circumstàncies externes |
+| B | Ajust professional de +1 en RA5 (de 4 a 5) | El judici docent complementa el sistema | Cal documentar-ho molt bé |
+| C | Canviar el mínim a 4 per a tothom | Equitatiu si hi ha més casos | Canvia les regles a final de curs |
+| D | Proposar al departament una revisió per a casos excepcionals | Solució col·legiada | No resol el cas ara |
 
-**Fórmula PCTE amb ajust limitat** — màxim +1, documentat
+**Fórmula amb ajust limitat**: `RA5_AJUST` val normalment 0 i mai pot sumar més d'un punt.
 ```
-=IF( [[PCTE_NOTA]]>=4, [[PCTE_NOTA]] + MIN([[PCTE_AJUST]], 1), [[PCTE_NOTA]] )
+=if([[RA5_NOTA]]>=4;[[RA5_NOTA]]+min([[RA5_AJUST]];1);[[RA5_NOTA]])
 ```
-`PCTE_AJUST` és un ítem manual que normalment val 0. En casos excepcionals documentats es posa a 1. `MIN(…, 1)` impedeix superar 1 punt, i el camp és visible a l'informe de la docent.
+Amb l'ajust, RA5 = 5 i el mòdul passaria a una nota de 7,12.
 
-💬 **Debat:** com valoreu l'opció B? El qualificador hauria de permetre sempre un marge de judici professional, o ser completament automàtic?
+💬 **Debat:** el qualificador hauria de permetre un marge de judici professional, o hauria de ser completament automàtic? I en FP, on cada RA és una capacitat professional, té sentit?
 
-📌 *Sol ser la conversa més rica de la sessió. Apareixen tres posicions: sistema pur, judici professional, punt mig (sistema amb marge documentat). Deixeu 2–3 minuts. No tanqueu amb «la resposta correcta»: el debat és la lliçó.*
+📌 *Sol ser el debat més ric. No tanqueu amb «la resposta correcta». Recordeu que les opcions s'han d'ajustar a la normativa d'avaluació de l'FP i a la programació del departament.*
 
-> 💡 **Idea clau:** el qualificador competencial no substitueix el judici docent: el fa explícit, el complementa i li dona suport. Quan divergeixen, no és el qualificador qui falla: és una oportunitat per a revisar si el disseny reflecteix les decisions pedagògiques que volem prendre.
-
----
-
-## Annex · Versió breu dels casos (guió de la Sessió 2)
-
-El guió de la Sessió 2 inclou una versió més curta de cinc casos, útil si el temps és molt just o com a escalfament:
-
-| Cas | Dades | Lectura | Decisió |
-|---|---|---|---|
-| 1 · L'aparentment aprovat | CTO 6→8, CTE 5→4, PCTE 7→6 | Mitjana 6, però dinàmiques creuades | Tasques de CTE ara, mentre és recuperable |
-| 2 · Rendiment irregular | 8, 4, 7, 5 | Té nivell; li falta consistència | Planificació i formats, no contingut. Reduir la variància |
-| 3 · Bon final, procés inconsistent | Writing 3 → 4 → 7, Mediació 6 | Nivell final o consistència? | Decidir-ho abans del curs (p. ex. 10–20 % de contínua) |
-| 4 · Mediació baixa en el grup | CTO 7, CTE 5, PCTE 6, MED 4,5 | Patró de grup → problema d'instrucció | Revisar activitats i criteris de mediació |
-| 5 · Participació decreixent | 6, —, 5, — | El silenci és el primer indicador | Contacte ràpid i individual; flexibilitat |
+> 💡 **Idea clau:** el qualificador no substitueix el judici docent: el fa explícit, el complementa i li dona suport.

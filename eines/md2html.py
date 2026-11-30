@@ -241,7 +241,7 @@ def main():
 <main>
 <header class="hero">
   <h1>Guió del formador</h1>
-  <p class="lead">Taller en línia de 12 hores: el qualificador avançat d’Aules a les EOI. Dues sessions síncrones de 2 hores. Cada diapositiva té el text que has de dir, el que es veu a pantalla, els passos que has de fer i els avisos.</p>
+  <p class="lead">Taller en línia de 12 hores: el qualificador avançat d’Aules al CEEDCV, amb exemples de Batxillerat, FP i ESPA. Dues sessions síncrones de 2 hores. Cada diapositiva té el text que has de dir, el que es veu a pantalla, els passos que has de fer i els avisos.</p>
   <div class="tools">
     <button type="button" id="onlysay" aria-pressed="false">Mostra només el text parlat</button>
     <button type="button" id="noextra" aria-pressed="false">Amaga els exemples</button>

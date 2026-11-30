@@ -1,4 +1,4 @@
-# Guió del formador
+# Guió del formador · Versió CEEDCV
 
 ## 1. Visió general (dues sessions síncrones de 120 min)
 
@@ -7,8 +7,8 @@
 | Hora | Durada | Bloc | Tipus |
 |---|---|---|---|
 | 0:00 – 0:20 | 20 min | **1. Activació i bastida:** com estem usant el qualificador? | Qüestionari inicial + debat |
-| 0:20 – 0:45 | 25 min | **2. Conflicte cognitiu:** la mitjana no reflecteix l'aprenentatge | Cas 2 → 4 → 8 + debat |
-| 0:45 – 1:10 | 25 min | **3. Marc conceptual:** del model tradicional al competencial | Exposició dialogada |
+| 0:20 – 0:45 | 25 min | **2. Conflicte cognitiu:** la mitjana no reflecteix l'aprenentatge | Cas 4 → 6 → 8 + debat |
+| 0:45 – 1:10 | 25 min | **3. Marc conceptual:** avaluar per competències específiques i per resultats d'aprenentatge | Exposició dialogada |
 | 1:10 – 1:45 | 35 min | **4. Anàlisi pràctica:** detectar problemes en un qualificador real | Treball individual + posada en comú |
 | 1:45 – 2:00 | 15 min | **5. Tancament i transició** al treball en línia | Síntesi + explicació de la tasca |
 
@@ -19,42 +19,52 @@
 | Hora | Durada | Bloc | Tipus |
 |---|---|---|---|
 | 0:00 – 0:10 | 10 min | **Obertura:** benvinguda, repàs de la Sessió 1, xat | Exposició + xat |
-| 0:10 – 0:40 | 30 min | **A. Automatitzar = fer explícites les decisions pedagògiques** | Cas d'en Carles, tres models, IDs |
-| 0:40 – 1:05 | 25 min | **B. Ítems manuals i condicions avançades** | Rúbriques, progrés, ajust, compensació, mínims |
-| 1:05 – 1:20 | 15 min | **C. Llegir el qualificador com a docent** | Cas de la Sara, informes, tres patrons |
+| 0:10 – 0:40 | 30 min | **A. Automatitzar = fer explícites les decisions pedagògiques** | Cas d'en Carles (PXSI I), tres models, IDs |
+| 0:40 – 1:05 | 25 min | **B. Qualificar per criteris, ítems manuals i condicions** | Criteris, progrés, ajust, compensació, mínims per RA |
+| 1:05 – 1:20 | 15 min | **C. Llegir el qualificador com a docent** | Cas de la Rosa (ESPA), informes, patrons, abandó |
 | 1:20 – 1:30 | 10 min | **Pausa activa** | — |
 | 1:30 – 1:50 | 20 min | **D. Ocultació estratègica i casos pràctics** | Cinc casos amb dades |
 | 1:50 – 2:00 | 10 min | **E. Ruta a Aules, exercicis i tancament** | Demostració + tres idees clau |
 
 **Idees guia del taller (repetiu-les en totes dues sessions):**
 > *«El problema no és el qualificador… és com l'estem utilitzant.»*
-> *«No avaluem activitats: avaluem el que l'alumnat és capaç de fer amb la llengua.»*
+> *«No avaluem activitats: avaluem el grau d'assoliment de les competències específiques o dels resultats d'aprenentatge, a través dels seus criteris.»*
 > *«Automatitzar no elimina el judici docent: el fa explícit.»*
 
-Sigles que s'usen en tot el material: **CTO** (comprensió de textos orals), **CTE** (comprensió de textos escrits), **PCTO** (producció i coproducció de textos orals), **PCTE** (producció i coproducció de textos escrits), **MED** (mediació), **EC** (avaluació contínua / participació).
+### Els tres ensenyaments d'exemple
+
+| Ensenyament | Referents | Sigles al qualificador | Fitxa |
+|---|---|---|---|
+| **Batxillerat** · Programació, Xarxes i Sistemes Informàtics I | 5 CE · 20 criteris | `CE1`–`CE5`, `CA1_1`… | `normativa/pxsi-1-batxillerat.md` |
+| **FP** · CFGS Administració i Finances · Gestió de la documentació jurídica i empresarial (0647) | 5 RA · criteris a)–k) | `RA1`–`RA5`, `RA4_E`… | `normativa/afi-gestio-documentacio-juridica.md` |
+| **ESPA** · Àmbit cientificotecnològic, mòdul IV (nivell II) | 11 CE · criteris del nivell II | `CE1`–`CE11`, `CA2_3`… | `normativa/espa-act-nivell-2.md` |
+
+> ℹ️ No cal explicar els tres ensenyaments sencers. Trieu en cada bloc l'exemple que més s'acoste al grup i useu els altres com a contrast: la lògica és la mateixa (criteris → competència o RA → nota).
 
 ---
 
 ## 2. Preparació prèvia (fer-la 2–3 dies abans)
 
-### 2.1 Curs de demostració
-1. Curs de proves a Aules EaD (p. ex. *«Prova de qualificador»*) amb el **qualificador mal dissenyat** de la Sessió 1: categoria *Qualificador no competencial* amb UD1–UD4, i dins de cada unitat Writing, Speaking, Reading i Listening com a elements manuals. Vegeu `captures/s1-01-qualificador-mal-dissenyat.png`.
-2. **Còpia de seguretat** del curs (o del qualificador) per a restaurar-la. A la Sessió 2 es dediquen 5 minuts a restaurar el qualificador per a qui no ho haja fet.
-3. Un segon curs (o una còpia) amb el **qualificador competencial** ja muntat: categories CTO, CTE, PCTO, PCTE, MED, EC; ítems amb **Número ID** (`PCTE_T1`, `PCTE_T2`, `PCTE_FINAL`…); un ítem calculat amb fórmula; un ítem amagat.
-4. 3–4 estudiants de prova amb notes que reproduïsquen els casos (en Carles: 4/6/8; la Sara: CTO 8, CTE 3, PCTE 7, MED 6).
+### 2.1 Cursos de demostració
+1. Un curs de proves amb un **qualificador per unitats** per a la Sessió 1. Podeu usar la captura `captures/s1-01-qualificador-mal-dissenyat.png` (és d'un curs de llengües, però el problema és idèntic: categories per unitat, mitjanes i tasques repetides) o, millor, reproduir-lo amb temes de PXSI o unitats de treball d'AFI.
+2. **Còpia de seguretat** per a restaurar-lo a la Sessió 2.
+3. Un curs organitzat **per referents d'avaluació**:
+   - PXSI I: categories `CE1`–`CE5`; dins de `CE1`, els ítems `CA1_1`–`CA1_4` i les pràctiques `CE1_P1`, `CE1_P2`, `CE1_PFINAL`.
+   - AFI: categories `RA1`–`RA5` i un ítem calculat de nota del mòdul amb mínim per RA.
+   - ESPA: algunes CE de l'àmbit i un ítem amagat de percentatge de lliuraments.
+4. Estudiants de prova amb les notes dels casos (en Carles: 4/6/8 en CE1; la Rosa: CE1 8, CE3 7, CE8 3, CE10 6).
 
 ### 2.2 Materials per a l'alumnat
-- **Qüestionari inicial** (Sessió 1, Bloc 1) en un formulari amb resultats projectables: com calculeu la nota final, com teniu organitzat el qualificador, quin ús feu de fórmules i ítems.
-- `exercicis.md`, `casos-practics.md` i `fitxa-resum.md` pujats al curs del taller.
-- Fòrum de dubtes obert (compromís de resposta en 24 h).
+- **Qüestionari inicial** (Sessió 1, Bloc 1) amb resultats projectables.
+- La carpeta `aula/` pujada al curs del taller, i un fòrum de dubtes (resposta en 24 h).
 
 ### 2.3 Equip
-- Teams amb pantalla compartida; Aules i la presentació en pestanyes separades amb el mateix zoom.
-- Gravació activada (l'alumnat que falte la té disponible al curs).
-- **Pla B** si falla Aules: captures de `captures/` i continuar amb la part teòrica.
+- Teams amb pantalla compartida; Aules i la presentació en pestanyes separades.
+- Gravació activada.
+- **Pla B** si falla Aules: captures i continuar amb la part teòrica.
 
-### 2.4 Verificació tècnica imprescindible
-Proveu **totes les fórmules** a la vostra instància abans de la Sessió 2 (Annex A). És el punt amb més risc del taller.
+### 2.4 Verificació tècnica
+Proveu les fórmules de l'Annex A al curs de proves. Comproveu també com és el qualificador dels cursos reals del CEEDCV (plantilles del centre, categories que ja venen creades) per a no contradir el que trobaran.
 
 ---
 
@@ -62,14 +72,14 @@ Proveu **totes les fórmules** a la vostra instància abans de la Sessió 2 (Ann
 
 **Objectiu:** obtindre una imatge real de com s'usa el qualificador i obrir la pregunta clau del curs.
 
-1. **(2 min)** Benvinguda. Presentar la idea: abans de la tècnica, analitzar com l'usem.
-2. **(8–10 min) Qüestionari inicial.** 2–3 min per entrar, 5–7 min per respondre. No és una prova; no hi ha respostes correctes.
-3. **(5 min) Resultats en pantalla.** Patrons habituals: mitjana de tasques com a mecanisme principal; mitjanes ponderades; poca atenció a l'evolució; qualificador no organitzat (o parcialment) per competències; fórmules quasi inexistents.
+1. **(2 min)** Benvinguda: abans de la tècnica, analitzar com l'usem.
+2. **(8–10 min) Qüestionari inicial**: com calculeu la nota, com està organitzat el qualificador (per tasques, per temes o UT, per CE o RA), quin ús feu de fórmules i ítems.
+3. **(5 min) Resultats.** Patrons habituals: mitjana de tasques; percentatges per «exàmens / pràctiques / participació»; categories per tema o per unitat de treball; criteris d'avaluació que són a la programació però **no al qualificador**.
 4. **(5 min) Preguntes:**
    - Us sentiu identificats?
-   - El vostre sistema reflecteix el que l'alumnat **sap fer amb la llengua**? *(pausa llarga)*
-   - Un alumne que consulta les seues notes entén què se li avalua, com es calcula, on falla i què ha de millorar?
-   - Si només canviàreu una cosa del vostre qualificador, quina seria? *(arreplegueu 2–3 respostes; es tornarà a fer al Bloc 5)*
+   - La nota que dona el qualificador diu en quin grau ha assolit cada competència específica o cada RA? *(pausa llarga)*
+   - Un alumne adult que consulta les seues notes a les onze de la nit entén què li falta?
+   - Si només canviàreu una cosa del vostre qualificador, quina seria? *(es repeteix al Bloc 5)*
 
 **Missatge clau:** *el problema no és tècnic, és de concepció de l'avaluació.*
 
@@ -77,16 +87,16 @@ Proveu **totes les fórmules** a la vostra instància abans de la Sessió 2 (Ann
 
 ## 4. Sessió 1 · Bloc 2 · Conflicte cognitiu (0:20 – 0:45)
 
-**Objectiu:** que el grup experimente que una mitjana correcta matemàticament pot ser incorrecta pedagògicament.
+**Objectiu:** experimentar que una mitjana correcta matemàticament pot ser incorrecta pedagògicament.
 
 | Tram | Temps | Què passa |
 |---|---|---|
-| Presentació del cas | 5 min | Writing 1 = 2, Writing 2 = 4, Writing 3 = 8. «Quina nota té?» |
-| Debat inicial | 5 min | Apareixen «4,33 (mitjana)» i «8 (última evidència)» |
+| Presentació del cas | 5 min | PXSI I, CE1: pràctica 1 = 4, pràctica 2 = 6, pràctica final = 8. «Quina nota té en CE1?» |
+| Debat inicial | 5 min | Apareixen «6 (mitjana)» i «8 (última evidència)» |
 | Anàlisi guiada | 10 min | Ha après? Què diu el sistema? Tres conseqüències |
-| Cas avançat | 5 min | Speaking 7, Writing 7, Reading 3, Listening 6: la mitjana compensa i amaga |
+| Cas avançat | 5 min | AFI: RA1 7, RA2 7, RA4 3, RA5 6. La mitjana aprova el mòdul… amb un RA no assolit |
 
-**Tres conseqüències de la mitjana:** penalitza l'alumnat que millora; no avalua el nivell actual; dona informació incorrecta a l'alumne i al docent.
+**Tres conseqüències de la mitjana:** penalitza l'alumnat que millora; no avalua el grau d'assoliment actual; dona informació incorrecta a l'alumne i al docent.
 
 **Frases per fixar:** *«La mitjana no mesura el progrés, mesura el passat.»* · *«Les evidències no es sumen: s'interpreten.»*
 
@@ -94,18 +104,27 @@ Proveu **totes les fórmules** a la vostra instància abans de la Sessió 2 (Ann
 
 ## 5. Sessió 1 · Bloc 3 · Marc conceptual (0:45 – 1:10)
 
-**Objectiu:** ordenar el dubte generat al Bloc 2 amb un marc clar.
+**Objectiu:** ordenar el dubte del Bloc 2 amb el marc normatiu de cada ensenyament.
 
-1. **(10 min) Què és el qualificador?** No «on pose les notes» sinó «com represente el que l'alumnat sap fer». El MCER: l'alumnat com a **agent social**; unitats d'avaluació = activitats de llengua (CTO, CTE, PCTO, PCTE, Mediació).
-2. **(10 min) Comparació de models:**
+1. **(8 min) De què parlem quan parlem d'avaluar.**
 
-   | Model tradicional | Model competencial |
+   | | ESO, ESPA i Batxillerat (LOMLOE) | FP |
+   |---|---|---|
+   | Referent final | Perfil d'eixida i competències clau | Competència general del títol |
+   | Què s'avalua | **Competències específiques** de la matèria o àmbit | **Resultats d'aprenentatge** del mòdul |
+   | Com es concreta | **Criteris d'avaluació** de cada CE | **Criteris d'avaluació** de cada RA |
+   | Paper de les tasques | Situacions d'aprenentatge que donen evidències | Activitats que donen evidències |
+
+2. **(10 min) Model tradicional vs. model per referents:**
+
+   | Model tradicional | Model per referents |
    |---|---|
-   | Llista de tasques amb percentatges | Categories per competència |
-   | Una nota per tasca + mitjana final | Les tasques són **evidències** d'una competència |
-   | Fragmenta, penalitza el progrés, poc clar | Interpreta evidències, mostra on millorar |
+   | Categories per tema, UT o tipus de prova | Categories per CE o per RA |
+   | Una nota per tasca + mitjana | Les tasques donen evidències de criteris |
+   | «Exàmens 60 %, pràctiques 30 %, actitud 10 %» | Pes de cada CE o RA, fixat a la programació |
+   | Fragmenta i amaga quin criteri falla | Mostra quin criteri o RA cal reforçar |
 
-3. **(5 min) Avaluació contínua ben entesa:** no és fer moltes activitats ni fer-ne la mitjana; és **valorar la millor evidència disponible del nivell actual** (2 → 4 → 8: el nivell és 8). Una activitat pot evidenciar diverses competències (correu formal: PCTE + mediació + interacció). El qualificador també és **comunicació** amb l'alumnat.
+3. **(7 min) Avaluació contínua ben entesa** i particularitats del CEEDCV: alumnat adult, ritme irregular, entregues a distància. Una tasca pot evidenciar diversos criteris (una pràctica de PXSI: `CA1_2`, `CA1_3` i `CA1_4`; un contracte d'AFI: `RA4_D`, `RA4_E` i `RA4_F`).
 
 **Frase per fixar:** *«No es tracta de calcular millor les notes, sinó de representar millor l'aprenentatge.»*
 
@@ -115,26 +134,24 @@ Proveu **totes les fórmules** a la vostra instància abans de la Sessió 2 (Ann
 
 **Objectiu:** aplicar la mirada pedagògica a un qualificador real.
 
-Captura: `s1-01-qualificador-mal-dissenyat.png`
+Captura: `s1-01-qualificador-mal-dissenyat.png` (curs de llengües organitzat per unitats). Si podeu, substituïu-la per un qualificador equivalent de PXSI («Tema 1 … Tema 4») o d'AFI («UT1 … UT6»).
 
 | Pas | Temps | Dinàmica |
 |---|---|---|
 | Observació | 3 min | Mirar sense analitzar. «Està ben dissenyat?» |
-| Anàlisi individual | 5–7 min | Identificar 2–3 problemes amb les preguntes guia (`exercicis.md`, Activitat 1.2) |
+| Anàlisi individual | 5–7 min | 2–3 problemes amb les preguntes guia |
 | Posada en comú | 10 min | Recollir idees i reforçar-les |
-| Anàlisi guiada | 10–12 min | Els cinc problemes (taula de baix) |
-| Cas final | 5 min | UD1 6, UD2 5, UD3 7, UD4 7, final 5 → aprova; però CTE malament. L'aprovaríeu? |
+| Anàlisi guiada | 10–12 min | Els sis problemes (taula de baix) |
+| Cas final | 5 min | AFI: UT1 6, UT2 5, UT3 7, UT4 7, examen 5 → aprova; però el RA2 no està assolit. L'aprovaríeu? |
 
-| Problema | Què es veu a la captura |
+| Problema | Què es veu |
 |---|---|
-| 1. Organització per unitats | Categories UD1–UD4 en lloc de competències |
-| 2. Fragmentació | Writing/Speaking/Reading/Listening repetits a cada unitat; no hi ha una visió global de cada destresa |
-| 3. Mitjana | UD1 i UD2 amb *Mitjana de les qualificacions*; tot pesa igual |
-| 4. Compensació de competències | Un Reading baix es compensa amb un Speaking alt |
-| 5. No interpretable | L'alumne veu «Unitat 1: 6» i no sap en què falla |
-| *6. (extra) Agregacions incoherents* | *UD1–UD2 amb mitjana i UD3–UD4 amb Natural i pesos del 25 %; totals sobre 100 i sobre 400 barrejats en un «Total del curs» amb mitjana* |
-
-> El problema 6 no és al guió original: s'ha afegit a partir de la captura. Useu-lo si el grup ja ha detectat els cinc primers.
+| 1. Organització per unitats | Categories per unitat o tema, no per CE ni RA |
+| 2. Fragmentació | Els mateixos tipus de tasca repetits a cada unitat; no es veu cap competència sencera |
+| 3. Mitjana | Tot pesa igual; es penalitza el progrés |
+| 4. Compensació | Un RA o una CE no assolida queda amagada per les altres |
+| 5. No interpretable | L'alumne veu «Unitat 1: 6» i no sap quin criteri falla |
+| 6. Agregacions incoherents | Unes unitats fan la mitjana, altres sumen amb pesos; escales barrejades |
 
 **Frase per fixar:** *«Un qualificador pot estar ben fet tècnicament i mal plantejat pedagògicament.»*
 
@@ -142,21 +159,19 @@ Captura: `s1-01-qualificador-mal-dissenyat.png`
 
 ## 7. Sessió 1 · Bloc 5 · Tancament i transició (1:45 – 2:00)
 
-1. **(5 min) Síntesi** en tres idees: el qualificador és una eina pedagògica; la mitjana no reflecteix l'aprenentatge; no avaluem tasques, avaluem competències.
-2. **(5 min) Reflexió:** repetir la pregunta «quina cosa canviaríeu?». Fer notar com han canviat les respostes (de coses superficials a estructura, criteris, competències).
-3. **(3–4 min) Treball en línia 1:** analitzar el qualificador propi, sense canviar-lo encara (`exercicis.md`, Treball en línia 1).
+1. **(5 min) Síntesi** en tres idees: el qualificador és una eina pedagògica; la mitjana no reflecteix l'aprenentatge; avaluem CE o RA a través dels criteris, no tasques.
+2. **(5 min) Reflexió:** repetir «quina cosa canviaríeu?» i comparar les respostes.
+3. **(3–4 min) Treball en línia 1:** analitzar el qualificador propi.
 4. **(1–2 min) Tancament:** *«El problema no és Moodle, és el model d'avaluació que hi ha darrere.»*
-
-**No afegiu contingut nou en aquest bloc.**
 
 ---
 
 ## 8. Sessió 2 · Obertura (0:00 – 0:10)
 
-1. Obrir la sala 2 minuts abans amb la pantalla de benvinguda.
-2. **(3 min) Repàs de la Sessió 1:** *«L'objectiu de l'avaluació no és mesurar el que l'alumnat ha fet, sinó evidenciar el que és capaç de fer en la llengua.»*
-3. **(4 min) Xat:** descriure el qualificador propi en una frase (metàfora, queixa, orgull).
-4. **(5 min, si cal) Restaurar el qualificador** per a qui no ho haja fet.
+1. Sala oberta 2 minuts abans.
+2. **(3 min) Repàs:** *«L'objectiu de l'avaluació no és mesurar el que l'alumnat ha fet, sinó evidenciar el grau d'assoliment de les competències o dels resultats d'aprenentatge.»*
+3. **(4 min) Xat:** el vostre qualificador en una frase.
+4. **(5 min, si cal) Restaurar** el qualificador de proves.
 
 ---
 
@@ -164,30 +179,29 @@ Captura: `s1-01-qualificador-mal-dissenyat.png`
 
 | Tram | Temps | Contingut |
 |---|---|---|
-| A.1 | 8 min | **En Carles:** PCTE_T0 = 0, T1 = 4, T2 = 6, T3 = 8. Xat: quina nota i per què? Tres respostes legítimes (evolutiu, acumulatiu, «depén del disseny»). Si no decidim, Aules fa la mitjana: **no és neutre**. Mostrar categories, configuració bàsica i total |
+| A.1 | 8 min | **En Carles (PXSI I, CE1):** `CE1_P1` = 4, `CE1_P2` = 6, `CE1_PFINAL` = 8. Xat: quina nota en CE1 i per què? Si no decidim, Aules fa la mitjana: **no és neutre** |
 | A.2 | 4 min | **Automatitzar** = prendre una decisió una vegada i escriure-la com a regla. Coherència, equitat, transparència |
-| A.3 | 10 min | **Tres models:** acumulatiu, evolutiu i de suficiència (fórmules a la taula de baix). Xat: quin triaríeu? |
-| A.4 | 5 min | **Exemple complet** B1 de francés: PCTE_T1, PCTE_T2, PCTE_FINAL; fórmula de priorització de l'última evidència |
-| A.5 | 3 min | **Nomenclatura d'IDs:** majúscules, guió baix, sense espais ni accents, mateixa abreviatura. Dissenyar-la abans de crear els ítems |
+| A.3 | 10 min | **Tres models:** acumulatiu, evolutiu i de suficiència |
+| A.4 | 5 min | **Exemple complet** AFI, RA4: `RA4_T1`, `RA4_T2`, `RA4_FINAL` → «prioritza l'última evidència» |
+| A.5 | 3 min | **Nomenclatura d'IDs:** `CE1`, `CA1_3`, `RA4_E`, `CE1_PFINAL` |
 
-| Model | Lògica | Fórmula (sintaxi del guió) |
+| Model | Lògica | Fórmula |
 |---|---|---|
-| Acumulatiu | Totes les evidències valen igual | `=AVERAGE([[PCTE_T1]],[[PCTE_T2]],[[PCTE_T3]])` |
-| Evolutiu | L'última evidència és el nivell actual | `=IF([[PCTE_T3]]<>"", [[PCTE_T3]], [[PCTE_T2]])` |
-| Suficiència | La final, si abans hi ha un mínim | `=IF(AVERAGE([[PCTE_T1]],[[PCTE_T2]])>=5, [[PCTE_T3]], [[PCTE_T2]])` |
+| Acumulatiu | Totes les evidències valen igual | `=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])` |
+| Evolutiu | L'última evidència és el grau d'assoliment actual | `=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])` |
+| Suficiència | La final, si abans hi ha un mínim | `=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])` |
 
 ---
 
-## 10. Sessió 2 · Bloc B · Ítems manuals i condicions (0:40 – 1:05)
+## 10. Sessió 2 · Bloc B · Qualificar per criteris, ítems manuals i condicions (0:40 – 1:05)
 
-1. **(5 min) El problema:** una activitat avalua diverses competències (correu formal: PCTE + CTE + mediació) però Aules dona una nota per activitat.
-2. **(7 min) Ítems manuals:** columnes no vinculades a cap activitat. Tres usos:
-   - Descompondre una rúbrica (`PCTE_COHERENCIA`, `PCTE_CORRECCIO`, `PCTE_ADEQUACIO`).
-   - Registrar el progrés (`=[[TAREA_FINAL]]-[[TAREA_INICIAL]]`).
-   - Ajust professional justificat (`AJUST_DOCENT`, màxim ±1, documentat i visible).
-3. **(13 min) Condicions avançades.** Xat previ: un criteri real en llengua natural. Després:
-   - **Compensació amb llindar:** `=IF(AND([[CTO]]>=4, [[CTE]]>=4), ([[CTO]]+[[CTE]])/2, MIN([[CTO]],[[CTE]]))` amb la taula Anna/Berta/Carla/David.
-   - **Requisit mínim:** `=IF([[PCTE]]>=5, [[PCTE]], 0)` i la versió suau `=IF([[PCTE]]>=5, [[PCTE]], [[PCTE]]/2)`.
+1. **(5 min) El problema:** una tasca evidencia diversos criteris, però Aules li dona una sola nota.
+2. **(7 min) Ítems manuals:**
+   - **Un ítem per criteri** (`CA1_2`, `CA1_3`, `CA1_4`) i la CE com a mitjana dels seus criteris: `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])`.
+   - **Progrés** i **ajust professional** limitat.
+3. **(13 min) Condicions.** Xat previ: un criteri real en llengua natural. Després:
+   - **Mínim per RA (FP):** el mòdul només s'aprova si cada RA arriba a 5; si no, la nota queda com a màxim en 4.
+   - **Compensació amb llindar (ESPA):** CE8 i CE9 (matemàtiques) es fan mitjana només si totes dues arriben a 4.
 
 **Regla d'or:** si no sabeu explicar la fórmula en un paràgraf en llengua natural, no reflecteix cap decisió real.
 
@@ -195,10 +209,10 @@ Captura: `s1-01-qualificador-mal-dissenyat.png`
 
 ## 11. Sessió 2 · Bloc C · Llegir el qualificador (1:05 – 1:20)
 
-1. **(4 min) Del registre a l'anàlisi.** La qualitat no la donen les fórmules sinó la lectura.
-2. **(4 min) La Sara:** CTO 8, CTE 3, PCTE 7, MED 6 → mitjana 6 «va bé»; lectura pedagògica: dèficit específic en CTE, intervenir al febrer, no al maig.
-3. **(3 min) Dos informes:** *Informe d'usuari* (el que veu l'alumne, per competències → autoregulació) i *Informe de l'avaluador* (tot el grup → tendències de grup i revisió del disseny).
-4. **(4 min) Tres patrons:** estable sense millora (6-6-6) → repte; descens i abandó (7-4-—) → contacte immediat; descompensat amb bona nota global → investigar la divergència. Xat: quin patró veieu més?
+1. **(4 min) Del registre a l'anàlisi.**
+2. **(4 min) La Rosa (ESPA mòdul IV):** CE1 8, CE3 7, CE8 3, CE10 6 → mitjana 6. Lectura pedagògica: dificultat específica en modelització matemàtica (CE8).
+3. **(3 min) Dos informes:** *Informe d'usuari* (per CE o RA → autoregulació) i *Informe de l'avaluador* (tendències de grup).
+4. **(4 min) Tres patrons** i, a l'ESPA i a l'FP a distància, el que més pesa: **l'abandó silenciós**. Ítem ocult de percentatge de lliuraments.
 
 ---
 
@@ -208,36 +222,27 @@ Captura: `s1-01-qualificador-mal-dissenyat.png`
 
 ## 13. Sessió 2 · Bloc D · Ocultació i casos (1:30 – 1:50)
 
-1. **(6 min) Ocultació estratègica.** Mostrar: notes per competència, nota de cada activitat, criteris en text, feedback, nota final. Amagar: ítems intermedis, variables tècniques, desglossament de rúbrica (fins al feedback), notes fins acabar de corregir, ítems d'ajust. Amagar no és opacitat: la lògica es documenta a la guia docent.
-2. **(14 min) Cinc casos** (`casos-practics.md`). Per cas: dades → 60–90 s de xat → lectura → fórmula → debat. **Si aneu tard: casos 1, 3 i 5.**
+1. **(6 min) Ocultació estratègica:** mostrar notes per CE o RA, nota de cada activitat, criteris en text, feedback i nota final; amagar ítems intermedis, criteris desglossats fins al feedback, ítems d'ajust i de control.
+2. **(14 min) Cinc casos** (`casos-practics.md`): 1 AFI · 2 PXSI I · 3 ESPA · 4 ESPA (coordinació entre grups) · 5 AFI (judici professional). **Si aneu tard: casos 1, 3 i 5.**
 
 ---
 
 ## 14. Sessió 2 · Bloc E · Ruta a Aules i tancament (1:50 – 2:00)
 
-1. **(5 min) Ruta per a introduir una fórmula** (en directe o amb captures `s2-*`):
-   1. Curs → **Qualificacions** → **Configuració del butlletí d'avaluació**.
-   2. Comprovar que cada ítem referenciat té **Número ID** (a l'activitat: *Paràmetres → Paràmetres comuns del mòdul → Número ID*; a un element manual: *Edita*).
-   3. **Afig → Afig un element de qualificació**: nom descriptiu, qualificació màxima, Número ID.
-   4. Menú ⋯ de l'element → **Edita el càlcul** → escriure la fórmula començant per `=`.
-   5. Desar i comprovar a l'**Informe de l'avaluador**. Si apareix un error: ID mal escrita, `=` oblidat, claudàtors simples.
-
-   > ⚠ Els noms exactes dels passos 3 i 4 s'han de verificar: el guió original parla de «Tipus d'agregació: Càlcul», que no correspon al formulari habitual de Moodle.
-2. **(3 min) Tres exercicis** per a casa (`exercicis.md`).
-3. **(2 min) Tres idees clau** i encàrrec per a la sessió de tancament: presentar el qualificador dissenyat.
+1. **(5 min) Ruta per a introduir una fórmula:** Qualificacions → *Configuració del butlletí d'avaluació* → Número ID a cada ítem → *Afig un element de qualificació* → ⋯ → *Edita el càlcul* → comprovar a l'*Informe de l'avaluador*.
+2. **(3 min) Exercicis** per a casa (`exercicis.md`).
+3. **(2 min) Tres idees clau** i encàrrec de la sessió de tancament.
 
 ---
 
 ## 15. Sessió de tancament (pendent de desenvolupar)
 
-El guió de la Sessió 2 anuncia una sessió final on cada participant presenta el seu qualificador. Proposta d'esquema, a validar:
-
 | Durada | Bloc |
 |---|---|
-| 10 min | Obertura i criteris de la presentació (coherència, decisió pedagògica clara, capacitat d'explicar-la) |
-| 80 min | Presentacions breus (3–4 min) en grups + retroacció entre iguals |
-| 20 min | Dubtes tècnics recurrents i errors detectats |
-| 10 min | Tancament del taller i enquesta |
+| 10 min | Obertura i criteris de la presentació |
+| 80 min | Presentacions breus agrupades per ensenyament (Batxillerat, FP, ESPA) + retroacció |
+| 20 min | Dubtes tècnics recurrents |
+| 10 min | Tancament i enquesta |
 
 ---
 
@@ -246,70 +251,65 @@ El guió de la Sessió 2 anuncia una sessió final on cada participant presenta 
 | Símptoma | Causa probable | Solució |
 |---|---|---|
 | La fórmula dona error | ID diferent (majúscula, espai, guió), `=` oblidat, claudàtors simples | Copiar l'ID del camp *Número ID* i enganxar-la |
-| La fórmula no s'accepta (error de «multiplicació implícita») | Arguments separats amb comes; o funcions inexistents (`ISBLANK`, `NOT`, `<>`, textos) | Separar amb `;` i usar l'Annex A.3 |
-| La condició dona un resultat absurd | Comparació sense parèntesis (`[[A]]-[[B]]>2`) | Escriure `([[A]]-[[B]])>2` |
-| Resultat estrany amb tasques no lliurades | Moodle compta la nota buida com a 0 | Usar `[[X]]>0` (o `min(1;ceil([[X]]))`) per a saber si té nota |
-| El total no quadra | Agregacions diferents entre categories, escales barrejades | Revisar *Configuració del butlletí d'avaluació* |
-| L'alumnat veu massa columnes | Ítems intermedis visibles | Amagar-los (la fórmula continua funcionant) |
-| L'alumnat veu la nota abans que el feedback | Ítem visible abans d'acabar de corregir | Amagar l'ítem o usar «Amagat fins a» |
-| Silenci al xat més de 60 s | Pregunta poc clara o ningú vol ser el primer | Reformular («una sola paraula») o donar un exemple propi |
-| Pregunta molt tècnica que s'allarga | Cas particular | Màxim 2 min; continuar al fòrum |
-| Participant que «enfonsa» la proposta | Resistència al canvi | Reconéixer i redirigir: «avui estem al primer pas» |
-| Falla la demo en directe | Aules lent, fórmula que no va | No més de 2 min: continuar amb la teoria i penjar la demo gravada |
+| Error de «multiplicació implícita» | Arguments separats amb comes | Separar amb `;` |
+| La condició dona un resultat absurd | Comparació sense parèntesis | `([[A]]-[[B]])>2` |
+| Resultat estrany amb tasques no lliurades | La nota buida compta com a 0 | Condició `[[X]]>0` |
+| «Al meu departament els pesos són uns altres» | Els pesos del material són exemples | Usar els de la programació |
+| «En FP no es pot aprovar amb un RA suspés?» | Depén de la programació i de la normativa d'avaluació | Remetre a la programació; el material mostra com aplicar-ho si es decideix |
+| L'alumnat veu massa columnes | Ítems per criteri visibles | Amagar-los (la fórmula continua funcionant) |
+| Silenci al xat més de 60 s | Pregunta poc clara | Reformular o donar un exemple propi |
 | Aneu tard | — | Bloc D: només casos 1, 3 i 5 |
-| Aneu ràpid | — | No avanceu de bloc: aprofundiu o obriu preguntes |
 
 ---
 
-## Annex A · De la sintaxi del guió a la sintaxi d'Aules
+## Annex A · Fórmules per a Aules
 
-Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes). El qualificador d'Aules és el de Moodle, que té un motor propi i més limitat. Aquest annex s'ha revisat amb el **codi font de Moodle** (`lib/evalmath/evalmath.class.php`, `lib/mathslib.php`, `lib/grade/grade_item.php`) i **totes les fórmules s'han executat amb el motor real de Moodle** (versions 3.9, 4.1 i 4.5) amb valors de prova. Vegeu `eines/prova-formules/`.
-
-> ✅ **Comprovat a Aules EaD:** el condicional `if(…;…;…)` funciona. ⚠ **Pendent:** provar a Aules la resta de fórmules de l'A.3 (al motor de Moodle funcionen totes) i confirmar el separador `;` del paquet d'idioma valencià.
+Totes les fórmules d'este annex s'han executat amb el **motor de càlcul de Moodle** (versions 3.9, 4.1 i 4.5) i valors de prova: vegeu `eines/prova-formules/formules-ceedcv.json`. El condicional `if(…;…;…)` està comprovat a Aules EaD.
 
 ### A.1 Què accepta el motor de Moodle
 
 | Element | Accepta? | Detall |
 |---|---|---|
-| `average`, `max`, `min`, `sum`, `round(x; d)`, `mod`, `power` | ✅ | Funcions del motor des de sempre |
-| `floor`, `ceil`, `abs`, `sqrt` | ✅ | Funcions bàsiques |
+| `average`, `max`, `min`, `sum`, `round(x; d)` | ✅ | |
 | `+ - * /` i parèntesis | ✅ | |
-| Comparadors `>`, `<`, `>=`, `<=`, `==` | ✅ | Retornen 1 (cert) o 0 (fals). **No hi ha `<>` ni `!=`** |
-| Condicional `if(cond; a; b)` | ✅ Confirmat a Aules | És la forma que cal usar. Separeu els arguments amb `;` |
-| `and(…)` / `or(…)` | ✅ | Per a combinar condicions dins d'un `if` |
-| `ISBLANK`, `NOT`, textos entre cometes (`"OK"`) | ❌ | Error de fórmula. Només es poden retornar números |
-| Majúscules (`IF`, `MAX`) | ✅ | La fórmula es passa a minúscules abans de calcular |
+| Comparadors `>`, `<`, `>=`, `<=`, `==` | ✅ | Valen 1 (cert) o 0 (fals). **No hi ha `<>` ni `!=`** |
+| `if(cond; a; b)`, `and(…)`, `or(…)` | ✅ | Separeu els arguments amb `;` |
+| `ISBLANK`, `NOT`, textos entre cometes | ❌ | Només es poden retornar números |
 
-### A.2 Tres regles que expliquen quasi tots els errors
+### A.2 Tres regles
 
-1. **Separador `;` i coma decimal.** El formulari *Edita el càlcul* tradueix la fórmula segons l'idioma: la **coma decimal** del valencià es converteix en punt. Si separeu els arguments amb comes, `if([[T3]]>0,[[T3]],[[T2]])` es llig com `if(gi1>0.gi1.gi2)` i dona un error de «multiplicació implícita» (clau interna `implicitmultiplicationnotallowed`). **Separeu sempre amb `;`** i escriviu els decimals amb coma (`0,7`).
-2. **La nota buida val 0.** Moodle compta una tasca no qualificada com a 0 dins de la fórmula («a la manera del full de càlcul»); si *totes* les notes de la fórmula estan buides, el resultat queda buit. Per a preguntar «té nota?» useu `[[X]]>0`.
-3. **Poseu parèntesis a les comparacions.** En el motor de Moodle els comparadors tenen **més prioritat que la suma i la resta**: `[[A]]-[[B]]>2` es calcula com `[[A]]-([[B]]>2)`. Comprovat: amb A = 7 i B = 6 dona 1 en lloc de 0. Escriviu sempre `([[A]]-[[B]])>2`.
+1. **Separador `;` i coma decimal.** Amb comes, Aules llig els arguments com a decimals i dona un error de «multiplicació implícita».
+2. **La nota buida val 0.** Per a preguntar «té nota?», useu `[[X]]>0`.
+3. **Parèntesis a les comparacions.** Els comparadors es calculen abans que la suma i la resta: escriviu `([[A]]-[[B]])>2`.
 
-### A.3 Fórmules del taller per a Aules (totes comprovades)
+### A.3 Fórmules del taller (versió CEEDCV)
 
-| Fórmula | Fórmula per a Aules | Proves superades |
+| Ús | Fórmula per a Aules | Proves superades |
 |---|---|---|
-| Acumulatiu | `=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | 4/6/8 → 6 |
-| Evolutiu | `=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])` | 4/6/8 → 8 · 4/6/buida → 6 |
-| Suficiència | `=if(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])` | 4/6/8 → 8 · 3/4/8 → 4 · 5/5/9 → 9 |
-| Última evidència | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` | 4/6/8 → 8 · 4/6/buida → 5 |
-| Compensació (llindar 4) | `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` | Anna 6,5 · Berta 3 · Carla 4 · David 2 |
-| Requisit mínim | `=if([[PCTE]]>=5;[[PCTE]];0)` | 7 → 7 · 5 → 5 · 4,9 → 0 |
-| Mínim suau | `=if([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)` | 7 → 7 · 4 → 2 |
-| Millor de tres | `=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | 4/8/6 → 8 |
-| Ponderada 70/30 | `=[[CTO]]*0,7+[[CTE]]*0,3` | 8/5 → 7,1 |
-| 70 % final + 30 % procés (cas 1) | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))` | 4/6/8 → 7,1 · 4/6/buida → 5 |
-| Progrés normalitzat (cas 2) | `=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)` | 3→7: 5,7 · 7→8: 3,3 |
-| Rúbrica ponderada (cas 3) | `=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)` | dades del cas 3 → 5,1 |
-| Alerta de dispersió (cas 4) | `=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))>2;1;0)` | grups del cas 4 → 1 · grups de CTO → 0 |
-| Ajust limitat (cas 5) | `=if([[PCTE_NOTA]]>=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])` | 4+1 → 5 · 4+3 → 5 · 3+1 → 3 |
+| **PXSI** · CE1 com a mitjana dels criteris | `=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])` | 6/7/8/5 → 6,5 |
+| **PXSI** · Nota de la matèria (pesos d'exemple) | `=[[CE1]]*0,35+[[CE2]]*0,2+[[CE3]]*0,15+[[CE4]]*0,2+[[CE5]]*0,1` | 8/6/5/7/9 → 7,05 |
+| **PXSI** · Acumulatiu (Carles) | `=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])` | 4/6/8 → 6 |
+| **PXSI** · Evolutiu (Carles) | `=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])` | 4/6/8 → 8 · final buida → 6 |
+| **PXSI** · Suficiència (Carles) | `=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])` | 4/6/8 → 8 · 3/4/8 → 4 |
+| **PXSI** · Progrés (cas 2) | `=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)` | 6→6: 0 · 4→7: 3 |
+| **PXSI** · Progrés normalitzat (cas 2) | `=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round(([[CE1_PFINAL]]-[[CE1_P1]])/(10-[[CE1_P1]])*10;1);0)` | 3→7: 5,7 · 7→8: 3,3 |
+| **AFI** · RA4 a partir dels criteris amb pesos | `=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)` | tot 6 → 6 |
+| **AFI** · Mòdul amb mínim de 5 per RA (pesos d'exemple) | `=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])>=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))` | tot 6 → 6 · RA5 = 4 → 4 · 7/6/8/5/9 → 7 |
+| **AFI** · 70 % final + 30 % procés en RA4 (cas 1) | `=if([[RA4_FINAL]]>0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))` | 4/6/8 → 7,1 · final buida → 5 |
+| **AFI** · Ajust limitat en RA5 (cas 5) | `=if([[RA5_NOTA]]>=4;[[RA5_NOTA]]+min([[RA5_AJUST]];1);[[RA5_NOTA]])` | 4+1 → 5 · 4+3 → 5 · 3+1 → 3 |
+| **ESPA** · Compensació CE8 i CE9 | `=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))` | 7/6 → 6,5 · 9/2 → 2 |
+| **ESPA** · Informe científic amb pesos (cas 3) | `=round([[CA2_2]]*0,3+[[CA2_3]]*0,35+[[CA3_4]]*0,15+[[CA4_3]]*0,2;1)` | dades del cas → 4,9 |
+| **ESPA** · Alerta de dispersió entre grups (cas 4) | `=if((max([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]])-min([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]]))>2;1;0)` | grups del cas → 1 |
+| **ESPA** · Percentatge de lliuraments | `=(([[CE2_T1]]>0)+([[CE2_T2]]>0)+([[CE2_T3]]>0)+([[CE2_T4]]>0))/4*10` | 2 de 4 → 5 · 4 de 4 → 10 |
+| **ESPA** · Alerta d'abandó (menys de 3 de 4) | `=if((([[CE2_T1]]>0)+([[CE2_T2]]>0)+([[CE2_T3]]>0)+([[CE2_T4]]>0))<3;1;0)` | 2 de 4 → 1 · 3 de 4 → 0 |
+| **ESPA** · Nota de l'àmbit (mitjana de les CE) | `=average([[CE1]];[[CE2]];[[CE3]];[[CE4]];[[CE5]];[[CE6]];[[CE7]];[[CE8]];[[CE9]];[[CE10]];[[CE11]])` | tot 6 → 6 |
 
 **Límits que cal conéixer:**
-- El resultat d'un element calculat es retalla entre la seua qualificació mínima i màxima. Un **progrés negatiu** (o la diferència simple `=[[PCTE_FINAL]]-[[PCTE_T1]]`) queda en 0 si el mínim de l'element és 0.
-- Al **progrés normalitzat**, si la primera nota és un 10 hi ha una divisió entre zero i la fórmula dona error per a eixe alumne.
+- El resultat d'un element calculat queda entre la seua qualificació mínima i màxima: un progrés negatiu es mostra com a 0 si el mínim és 0.
+- Una mitjana ponderada simple (com la nota de PXSI o de l'àmbit) també es pot fer sense fórmula, amb l'agregació *Mitjana ponderada de qualificacions* de la categoria. La fórmula és necessària quan hi ha condicions (mínims, compensació, evolutiu).
+- Els **pesos** i la regla del **mínim per RA** són exemples: cal aplicar els de la programació i la normativa d'avaluació vigent de cada ensenyament.
 
-### A.4 Altres afirmacions dels guions per verificar
-- **Canviar el Número ID d'un ítem.** El guió diu que no es pot sense esborrar l'ítem. A Moodle el Número ID normalment **sí** es pot editar i les fórmules es guarden internament amb l'identificador de l'ítem. Comproveu-ho abans de dir-ho en veu alta; el consell de dissenyar la nomenclatura abans continua sent bo.
-- **Ruta de creació de l'ítem calculat** (Bloc E): «Tipus d'agregació: Càlcul» → probablement *Afig un element de qualificació* + *Edita el càlcul*.
-- **Bloc «Progrés»** per a avisar de no-lliuraments: comproveu si està disponible a Aules EaD.
+### A.4 Altres coses per verificar
+- **Ruta de creació de l'ítem calculat**: *Afig un element de qualificació* + *Edita el càlcul*.
+- **Canviar el Número ID d'un ítem**: a Moodle normalment es pot editar; comproveu-ho abans d'afirmar el contrari.
+- **Plantilles del centre**: si els cursos del CEEDCV ja porten categories creades, adapteu-hi la proposta.

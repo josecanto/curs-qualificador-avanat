@@ -1,10 +1,10 @@
 # Text del formador · Taller de 12 hores
 
-**El qualificador avançat d'Aules a les EOI (Educació a Distància)**
+**El qualificador avançat d'Aules al CEEDCV (Educació a Distància)**
 
 Aquest document és el text que cal dir, diapositiva per diapositiva, amb el temps de cada tram, per a les dues sessions síncrones. Les frases en cita (`>`) són per a dir en veu alta. El text en *cursiva i claudàtors* són accions teues: què cliques, què mostres, què demanes al xat. Les línies que comencen per ⚠ són avisos per a tu. Les diapositives es numeren per sessió: **1.4** és la diapositiva 4 de la Sessió 1.
 
-Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un full de càlcul. **Per a escriure-les a Aules, useu l'Annex A de `guio-formador.md`**: s'hi separa amb `;`, els decimals van amb coma, no hi ha `ISBLANK` ni textos, i les condicions s'escriuen amb `if(…;…;…)` i `and(…)`. Totes estan comprovades amb el motor de Moodle.
+Els exemples són de tres ensenyaments del CEEDCV: **Batxillerat** (Programació, Xarxes i Sistemes Informàtics I), **FP** (CFGS Administració i Finances, mòdul de Gestió de la documentació jurídica i empresarial) i **ESPA** (àmbit cientificotecnològic, mòdul IV). Teniu les competències, els resultats d'aprenentatge i els criteris literals a `normativa/`. Les fórmules estan en sintaxi d'Aules i s'han comprovat amb el motor de Moodle (Annex A de `guio-formador.md`).
 
 ## Resum de temps
 
@@ -17,7 +17,7 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 | 1 | 1:45 | 15 | Bloc 5 · Tancament i transició | 1.22–1.25 |
 | 2 | 0:00 | 10 | Obertura | 2.1–2.3 |
 | 2 | 0:10 | 30 | Bloc A · Automatitzar | 2.4–2.11 |
-| 2 | 0:40 | 25 | Bloc B · Ítems manuals i condicions | 2.12–2.17 |
+| 2 | 0:40 | 25 | Bloc B · Criteris, ítems manuals i condicions | 2.12–2.17 |
 | 2 | 1:05 | 15 | Bloc C · Llegir el qualificador | 2.18–2.22 |
 | 2 | 1:20 | 10 | Pausa | 2.23 |
 | 2 | 1:30 | 20 | Bloc D · Ocultació i casos | 2.24–2.30 |
@@ -29,10 +29,10 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 ## Abans de començar (15 min abans de cada sessió)
 
-1. Obri la sala de Teams 2 minuts abans, amb la pantalla de benvinguda (`captures/00-portada-taller.png`).
+1. Obri la sala de Teams 2 minuts abans, amb una pantalla de benvinguda.
 2. Pestanyes: presentació, Aules (curs de proves) i, a la Sessió 1, el formulari del qüestionari inicial amb els resultats.
-3. Sessió 1: el qualificador mal dissenyat obert però minimitzat (`captures/s1-01-qualificador-mal-dissenyat.png` com a pla B).
-4. Sessió 2: el curs competencial amb els estudiants de prova (en Carles, la Sara) i la còpia de seguretat per a restaurar.
+3. Sessió 1: el qualificador per unitats obert però minimitzat (`captures/s1-01-qualificador-mal-dissenyat.png` com a pla B).
+4. Sessió 2: els cursos de proves organitzats per CE (PXSI I, ESPA) i per RA (AFI), amb els estudiants de prova (en Carles, la Rosa) i la còpia de seguretat per a restaurar.
 5. Activa la gravació.
 
 **Pla B si cau Aules:** continua amb les diapositives i les captures; penja la demostració gravada al curs.
@@ -45,11 +45,11 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** situar el grup i anunciar que comencem per la pràctica pròpia, no per la tècnica.
 
-> Bon dia a totes i a tots. Abans de començar amb continguts més tècnics o amb el funcionament del qualificador en Aules, m'agradaria que férem una cosa molt més important: aturar-nos un moment i analitzar com l'estem utilitzant actualment en la nostra pràctica docent.
+> Bon dia a totes i a tots. Abans de començar amb continguts tècnics, m'agradaria que férem una cosa més important: aturar-nos un moment i analitzar com estem utilitzant el qualificador d'Aules a les nostres matèries i mòduls.
 
-> Moltes vegades pensem que ja sabem usar el qualificador, que ja el tenim «controlat». Però si ho mirem amb deteniment, no sempre l'estem utilitzant com una eina pedagògica, sinó més bé com un registre de notes. I això és normal, perquè és el model que hem heretat.
+> Al CEEDCV el qualificador és quasi l'única finestra que té l'alumnat per a saber com va. Moltes vegades pensem que ja el tenim «controlat», però si el mirem amb deteniment, sovint l'usem com un registre de notes i no com una eina pedagògica. I és normal: és el model que hem heretat.
 
-*[Portada a pantalla: `captures/00-portada-taller.png`.]*
+*[Pantalla de benvinguda del taller.]*
 
 **Transició:** «Per això, el primer que farem serà un xicotet qüestionari.»
 
@@ -57,15 +57,15 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** que cada persona descriga com treballa ara, sense sentir-se avaluada.
 
-> És molt breu, no és una prova, no té cap avaluació ni conseqüències, i ara mateix no hi ha respostes correctes o incorrectes. El que busquem és tindre una imatge real de com esteu treballant cadascú amb el qualificador. Per favor, entreu en el formulari que teniu en pantalla.
+> És molt breu, no és una prova i no hi ha respostes correctes o incorrectes. Volem una imatge real de com esteu treballant cadascú. Per favor, entreu al formulari que teniu en pantalla.
 
 *[Pausa de 2–3 minuts perquè hi accedisquen.]*
 
-> Mentrestant, vos explique què trobareu. Les preguntes vos fan reflexionar sobre tres aspectes: com calculeu la nota final de l'alumnat, com teniu organitzat el qualificador, i quin ús feu d'eines com les fórmules o els ítems. No li doneu massa voltes: responeu de manera intuïtiva, pensant en el que feu habitualment.
+> Les preguntes vos fan pensar en tres coses: com calculeu la nota final, com teniu organitzat el qualificador —per tasques, per temes o unitats de treball, per competències o resultats d'aprenentatge— i si els criteris d'avaluació de la programació apareixen d'alguna manera al qualificador. Responeu de manera intuïtiva.
 
 *[Pausa de 5–7 minuts. Vegeu `exercicis.md`, Activitat 1.1.]*
 
-⚠ Si algú no pot obrir el formulari, que responga al xat les tres preguntes.
+⚠ Si algú no pot obrir el formulari, que responga al xat.
 
 ## Diapositiva 1.3 · Els resultats (0:11 – 0:15 · 4 min)
 
@@ -73,45 +73,41 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 *[Projecta les respostes.]*
 
-> Anem a veure els resultats. En aquest tipus de qüestionaris solen aparéixer patrons molt clars, i m'agradaria saber si també és el vostre cas. És molt habitual que una part important del professorat utilitze la mitjana de les tasques com a mecanisme principal de qualificació. Altres vegades es fa una mitjana ponderada, amb diferents percentatges. I només en alguns casos es té en compte realment l'evolució de l'alumnat.
+> En este tipus de qüestionaris solen aparéixer patrons clars. És molt habitual calcular la nota amb la mitjana de les tasques, o amb percentatges per tipus d'activitat: tant per a l'examen, tant per a les tasques, tant per a la participació. I és molt habitual que les categories del qualificador siguen temes o unitats de treball.
 
-> També sol passar que el qualificador no està organitzat clarament per competències, o només ho està parcialment. I un altre element que apareix sovint és que l'ús de fórmules és molt limitat o pràcticament inexistent.
+> El que també apareix sovint és una cosa curiosa: els criteris d'avaluació són a la programació, però **no són al qualificador**. La programació parla de competències específiques o de resultats d'aprenentatge, i el qualificador parla de «Tasca 3» i «Examen de la segona avaluació».
 
-*[Compara aquests patrons amb els resultats reals del grup.]*
+*[Compara estos patrons amb els resultats reals del grup.]*
 
 ## Diapositiva 1.4 · La pregunta clau (0:15 – 0:18 · 3 min)
 
 **Objectiu:** obrir la pregunta que vertebra tot el curs.
 
-> Vos sentiu identificats amb estos resultats?
+> Vos sentiu identificats?
 
 *[Pausa. Deixa que intervinguen algunes persones.]*
 
-> I ara una segona pregunta, una mica més incòmoda. Creieu que el sistema de qualificació que esteu utilitzant actualment reflecteix realment el que l'alumnat sap fer amb la llengua?
+> Ara una pregunta més incòmoda. La nota que dona el vostre qualificador diu en quin grau ha assolit l'alumne cada competència específica o cada resultat d'aprenentatge?
 
-*[Pausa llarga. És molt important deixar pensar.]*
+*[Pausa llarga.]*
 
-> No cal que respongueu tots en veu alta, però sí que ho penseu amb sinceritat. Perquè esta és la pregunta clau de tot el curs.
+> No cal que respongueu en veu alta, però penseu-ho amb sinceritat. És la pregunta clau del curs.
 
-> Anem un poc més enllà. Penseu en el vostre qualificador real. Imagineu un alumne que entra i consulta les seues qualificacions. És capaç d'entendre què se li està avaluant exactament? Com es calcula la seua nota final? En quines coses està fallant? Què hauria de millorar?
-
-> En molts casos —i és completament normal— la resposta és que no del tot. I no és perquè no sapiguem utilitzar Moodle. No és un problema tècnic. És un problema de concepció de l'avaluació.
+> Anem un poc més enllà. Penseu en una alumna adulta que treballa i que entra al qualificador a les onze de la nit, després de posar els xiquets a dormir. Entén què se li avalua? Com es calcula la seua nota? Què li falta per a aprovar? En molts casos, la resposta és «no del tot». I no és un problema tècnic: és un problema de concepció de l'avaluació.
 
 ## Diapositiva 1.5 · Registre o eina d'aprenentatge (0:18 – 0:20 · 2 min)
 
-**Objectiu:** fixar el punt de partida i la idea inicial.
+**Objectiu:** fixar el punt de partida.
 
-> Hem crescut professionalment en un model molt basat en activitats, notes i mitjanes. Però a les Escoles Oficials d'Idiomes el marc és diferent. No avaluem activitats. Avaluem el que l'alumnat és capaç de fer amb la llengua en situacions reals.
+> Hem crescut professionalment amb un model d'activitats, notes i mitjanes. Però la normativa actual ens demana una altra cosa: en ESO, ESPA i Batxillerat avaluem el grau d'assoliment de les **competències específiques** a través dels seus criteris; en FP, el dels **resultats d'aprenentatge**. No avaluem activitats.
 
-> El qualificador pot funcionar de dues maneres: com un simple registre de notes, o com una eina per a entendre i analitzar l'aprenentatge. I sovint, sense adonar-nos-en, l'usem més com el primer. Quedeu-vos amb esta idea: **el problema no és el qualificador, és com l'estem utilitzant.** Ningú ens ha ensenyat a usar-lo des d'un enfocament competencial.
+> El qualificador pot ser un simple registre de notes o una eina per a entendre l'aprenentatge. Quedeu-vos amb esta idea: **el problema no és el qualificador, és com l'estem utilitzant.**
 
-> En este curs no ens centrarem només en configurar Moodle o fer fórmules: aprendrem a usar el qualificador per a prendre decisions pedagògiques. I el primer pas és qüestionar el que fem ara.
-
-> Una última pregunta per a tancar este bloc: si hagueréu de canviar només una cosa del vostre qualificador actual, quina seria?
+> Una última pregunta per a tancar el bloc: si hagueréu de canviar només una cosa del vostre qualificador, quina seria?
 
 *[Arreplega 2 o 3 intervencions i apunta-les: les recuperaràs a la diapositiva 1.23.]*
 
-**Transició:** «Ja tenim un punt de partida real. Ara anem a posar-lo a prova amb un cas molt concret.»
+**Transició:** «Ara posem-ho a prova amb un cas molt concret.»
 
 ---
 
@@ -121,19 +117,19 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** provocar la discrepància entre les respostes.
 
-> Ara que hem vist com usem el qualificador, posem-ho a prova. Mireu estes dades.
+> Mireu estes dades. Són tres pràctiques de programació d'un alumne de 1r de Batxillerat, a la matèria de Programació, Xarxes i Sistemes Informàtics I. Totes tres aporten evidències de la competència específica 1: resoldre problemes desenvolupant programari.
 
-| Activitat | Nota |
+| Evidència de CE1 | Nota |
 |---|---|
-| Writing 1 | 2 |
-| Writing 2 | 4 |
-| Writing 3 | 8 |
+| Pràctica 1 | 4 |
+| Pràctica 2 | 6 |
+| Pràctica final | 8 |
 
-> Quina nota té aquest alumne?
+> Quina nota té en la competència específica 1?
 
-*[Pausa. Deixa que responguen. Apareixeran «la mitjana: 4,33» i «un 8, perquè és l'última evidència».]*
+*[Pausa. Apareixeran «la mitjana: 6» i «un 8, perquè és l'última evidència».]*
 
-> I ací és on comença el debat.
+> I ací comença el debat.
 
 ⚠ No dones la resposta. L'objectiu del bloc és generar dubte.
 
@@ -141,51 +137,49 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** separar la correcció matemàtica de la pedagògica.
 
-> Parem un moment. La mitjana és correcta des del punt de vista matemàtic; això no ho discutim. La pregunta és: és correcta pedagògicament?
+> La mitjana és correcta matemàticament; això no ho discutim. La pregunta és si és correcta pedagògicament.
 
-> Pensem en aquest alumne. Al principi tenia un 2. Després millora: un 4. I finalment arriba a un 8. Ha aprés o no ha aprés?
+> Al principi, l'alumne programava amb moltes dificultats: un 4. Després millora: un 6. I a la pràctica final arriba a un 8. Ha aprés a programar o no?
 
-*[Pausa. Resposta esperada: sí, i ha millorat de manera significativa.]*
+*[Pausa. Resposta esperada: sí, i ha millorat molt.]*
 
-> Però si usem la mitjana, el resultat és 4,33. Què ens diu el sistema? Que està suspés, que el seu nivell és baix. Això és real? No. El seu nivell actual està molt més a prop del 8 que del 4. El sistema no reflecteix l'aprenentatge.
-
-> **La mitjana no mesura el progrés: mesura el passat.** Dona el mateix pes als errors inicials que a les evidències finals. I l'aprenentatge és un procés, no una acumulació de resultats.
+> Però si fem la mitjana, el sistema diu un 6. El seu grau d'assoliment actual de la CE1 està molt més a prop del 8. **La mitjana no mesura el progrés: mesura el passat.** Dona el mateix pes als errors del principi que a l'evidència final.
 
 ## Diapositiva 1.8 · Tres conseqüències (0:30 – 0:35 · 5 min)
 
 **Objectiu:** fer explícit el cost de la mitjana.
 
-> Si este alumne fa una nova tasca i trau un 8, quin és el seu nivell? Alt. No és un 4. Tenim un desajust entre el que l'alumne sap fer i el que el sistema diu. I això té conseqüències greus.
+> Si este alumne fa una altra pràctica i trau un 8, quin és el seu nivell? Alt. No és un 6. Tenim un desajust entre el que sap fer i el que diu el sistema.
 
-> Primera: penalitzem l'alumnat que millora. Segona: no estem avaluant el nivell actual. Tercera: donem informació incorrecta tant a l'alumne com al docent.
+> Primera conseqüència: penalitzem l'alumnat que millora. Segona: no avaluem el grau d'assoliment actual. Tercera: donem informació incorrecta a l'alumne i al docent.
 
-> Un sistema de qualificació pot funcionar tècnicament i estar mal des del punt de vista pedagògic.
+> Un sistema de qualificació pot funcionar tècnicament i estar mal plantejat pedagògicament.
 
 ## Diapositiva 1.9 · El cas avançat: la compensació (0:35 – 0:40 · 5 min)
 
-**Objectiu:** mostrar que la mitjana amaga una competència deficient.
+**Objectiu:** mostrar que la mitjana amaga un resultat d'aprenentatge no assolit.
 
-> Compliquem-ho un poc més. Un alumne té speaking 7, writing 7, reading 3 i listening 6. Si fem una mitjana, pot aprovar. Però domina totes les competències?
+> Canviem d'ensenyament. Una alumna del cicle superior d'Administració i Finances, mòdul de Gestió de la documentació jurídica i empresarial. Té RA1 —administracions públiques— un 7; RA2 —informació jurídica— un 7; RA4 —contractes— un 3; RA5 —documentació per als organismes públics— un 6. Si fem la mitjana, un 5,75: aprova.
 
 *[Pausa.]*
 
-> No. Té una competència clarament deficient: la comprensió escrita. I el sistema ho amaga, ho compensa, ho dilueix. A les EOI això és especialment problemàtic, perquè no avaluem una nota global: avaluem competències comunicatives. No té sentit compensar-les.
+> Pot emplenar els contractes més habituals d'una empresa? No: el RA4 no està assolit. I en FP cada resultat d'aprenentatge és una capacitat professional. La mitjana compensa, dilueix i amaga el problema.
 
 ## Diapositiva 1.10 · El model mental (0:40 – 0:45 · 5 min)
 
 **Objectiu:** passar del cas a la idea: les evidències s'interpreten.
 
-> El problema no és només la mitjana: és el model mental que hi ha darrere. Un model que entén l'avaluació com a suma de tasques, càlcul de notes i resultat final. El model del MCER és un altre: l'avaluació ha de reflectir què és capaç de fer l'alumne en aquest moment, no el que feia abans.
+> El problema no és només la mitjana: és el model mental que hi ha darrere. Un model que entén l'avaluació com a suma de tasques. La normativa ens demana avaluar el grau d'assoliment de les competències o dels resultats d'aprenentatge **ara**, no fer la mitjana del que feia fa tres mesos.
 
-> En un model competencial, **les evidències no es sumen: s'interpreten**. I això vol dir passar de calcular notes a prendre decisions pedagògiques. El qualificador no és una calculadora: és una eina per a representar l'aprenentatge.
+> **Les evidències no es sumen: s'interpreten.** I això vol dir passar de calcular notes a prendre decisions pedagògiques.
 
-> Si tingueu aquest alumne a classe, el consideraríeu apte en producció escrita?
+> Si tingueu esta alumna d'AFI a classe, diríeu que és capaç d'emplenar un contracte de compravenda?
 
 *[Debat curt.]*
 
 > Això és el que hauria de reflectir el qualificador. No una mitjana: una decisió pedagògica coherent.
 
-**Transició:** «En el bloc següent veurem quin és el model que sí que ens permet fer això.»
+**Transició:** «Anem a veure quin marc ens permet fer això.»
 
 ---
 
@@ -195,61 +189,59 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** reformular el qualificador com a representació de l'aprenentatge.
 
-> Després del que acabem de veure, és probable que tingueu una sensació clara: alguna cosa no acaba de quadrar en com avaluem. I això és el que buscàvem. Ara posarem ordre a tot això.
+> Després del que hem vist, és probable que tingueu una sensació: alguna cosa no acaba de quadrar. Posem-hi ordre.
 
-> Què és realment el qualificador? Tècnicament, un lloc on posar notes, un registre, una taula de càlcul. Però pedagògicament és una eina per a representar l'aprenentatge. No és «on pose les notes», sinó «com represente el que l'alumnat sap fer».
+> Tècnicament, el qualificador és un lloc on posar notes. Pedagògicament, és una eina per a **representar l'aprenentatge**. No és «on pose les notes», sinó «com represente en quin grau l'alumnat ha assolit allò que diu la normativa».
 
-## Diapositiva 1.12 · El MCER i les activitats de llengua (0:50 – 0:55 · 5 min)
+## Diapositiva 1.12 · Què avaluem en cada ensenyament (0:50 – 0:55 · 5 min)
 
 **Objectiu:** fixar les unitats reals d'avaluació.
 
-> El Marc Europeu Comú de Referència ens diu que l'alumnat no és un acumulador de coneixements: és un agent social. Utilitza la llengua per a fer coses en contextos reals. Per tant, l'avaluació ha de respondre a competències, no a continguts ni a exercicis.
+> Al CEEDCV convivim amb dos marcs. En ESO, ESPA i Batxillerat, la LOMLOE organitza el currículum en competències específiques, cadascuna amb els seus criteris d'avaluació. En FP, el títol fixa resultats d'aprenentatge, també amb els seus criteris.
 
-*[Enumera lentament.]*
+| | ESO, ESPA i Batxillerat | FP |
+|---|---|---|
+| Què s'avalua | Competències específiques | Resultats d'aprenentatge |
+| Com es concreta | Criteris d'avaluació | Criteris d'avaluació |
+| Exemple | PXSI I: 5 CE i 20 criteris · ESPA ACT: 11 CE | AFI, GDJE: 5 RA amb criteris a)–k) |
 
-> Comprensió de textos orals. Comprensió de textos escrits. Producció oral. Producció escrita. Mediació. Aquestes són les unitats reals d'avaluació. No les tasques.
+> Estes són les unitats reals d'avaluació. No les tasques ni els temes.
 
-## Diapositiva 1.13 · Model tradicional vs. model competencial (0:55 – 1:05 · 10 min)
+## Diapositiva 1.13 · Model tradicional vs. model per referents (0:55 – 1:05 · 10 min)
 
-**Objectiu:** comparar els dos models i connectar-los amb el cas anterior.
+**Objectiu:** comparar els dos models i connectar-los amb els casos.
 
-> El model tradicional es basa en una llista de tasques, una nota per tasca i una mitjana final: Writing 1, Writing 2, Listening test, examen final, cadascun amb un percentatge. Quin és el problema?
+> El model tradicional es basa en temes o unitats de treball i en tipus de prova: examen, tasques, participació, amb un percentatge per a cada cosa. Quin és el problema?
 
 *[Pausa. Deixa que algú ho diga.]*
 
-> Fragmenta l'aprenentatge, no reflecteix competències, penalitza el progrés, no és clar per a l'alumnat i, sobretot, no està alineat amb el que ens demana el marc normatiu.
+> Fragmenta l'aprenentatge, no diu quin criteri falla, penalitza el progrés i no està alineat amb la normativa d'avaluació.
 
-> El model competencial s'organitza per competències: comprensió oral, comprensió escrita, producció oral, producció escrita, mediació. I les activitats no són el centre: són **evidències**. Una tasca no és una nota; és una prova del nivell de l'alumne en una competència. En lloc de sumar resultats, interpretem evidències.
+> El model per referents organitza el qualificador per competències específiques o per resultats d'aprenentatge. Les tasques no són el centre: són **evidències** de criteris. Una pràctica de programació no és una nota; és una prova del grau d'assoliment dels criteris 1.2, 1.3 i 1.4.
 
-| Model tradicional | Model competencial |
+| Model tradicional | Model per referents |
 |---|---|
-| Tasques amb percentatges | Categories per competència |
-| Una nota per tasca + mitjana | Tasques = evidències |
-| Fragmenta i penalitza el progrés | Interpreta i mostra on millorar |
+| Categories per tema, UT o tipus de prova | Categories per CE o per RA |
+| Una nota per tasca + mitjana | Tasques = evidències de criteris |
+| «Exàmens 60 %, tasques 30 %, participació 10 %» | Pes de cada CE o RA, fixat a la programació |
 
 ## Diapositiva 1.14 · L'avaluació contínua ben entesa (1:05 – 1:08 · 3 min)
 
 **Objectiu:** desfer la confusió entre avaluació contínua i mitjana.
 
-> Ací hem de ser molt precisos. L'avaluació contínua **no** és fer moltes activitats. Ni tampoc fer la mitjana de totes. L'avaluació contínua és **valorar la millor evidència disponible del nivell actual** de l'alumne.
+> L'avaluació contínua **no** és fer moltes activitats ni fer-ne la mitjana. És **valorar la millor evidència disponible del grau d'assoliment actual**. Amb 4, 6, 8, el nivell actual és el 8.
 
-*[Pausa. Deixa que ho assimilen.]*
-
-> Tornem al cas: 2, 4, 8. Quin és el nivell actual? El 8, perquè és la millor evidència del que sap fer ara. Avaluació no acumulativa: evolutiva.
-
-> Un altre element: una mateixa activitat pot treballar diverses competències. Respondre un correu formal és producció escrita, mediació i interacció. El qualificador ha de poder reflectir-ho, no reduir-ho a una única nota.
+> I una mateixa tasca pot evidenciar diversos criteris. Un contracte d'arrendament emplenat a l'aplicació evidencia el criteri 4.d —recopilar la informació—, el 4.e —emplenar el model— i el 4.f —verificar les dades. El qualificador hauria de poder reflectir-ho.
 
 ## Diapositiva 1.15 · El qualificador com a comunicació (1:08 – 1:10 · 2 min)
 
 **Objectiu:** tancar el marc amb els criteris d'un bon qualificador.
 
-> El qualificador també és una eina de comunicació, sobretot a distància. L'alumnat ha d'entendre què s'avalua, saber com es calcula la nota i identificar què ha de millorar. Si no, el qualificador no funciona bé.
-
-> Un bon qualificador és clar, coherent, alineat amb competències i útil per a prendre decisions. I això vol dir usar categories, ítems, fórmules i informes, no com a eines tècniques, sinó com a eines pedagògiques.
+> A distància, el qualificador és una eina de comunicació. L'alumnat ha d'entendre què s'avalua, com es calcula la nota i què ha de millorar. Un bon qualificador és clar, coherent, alineat amb els referents d'avaluació i útil per a prendre decisions.
 
 > **No es tracta de calcular millor les notes, sinó de representar millor l'aprenentatge.**
 
-**Transició:** «Ara que tenim el marc, veiem com es tradueix en un cas real.»
+**Transició:** «Ara apliquem-ho a un qualificador real.»
 
 ---
 
@@ -259,25 +251,21 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** observar sense analitzar encara.
 
-> Entendre el model està bé. Però si no sabem detectar els problemes en la pràctica, no podem canviar res. El que vos mostre ara és un qualificador que podria ser perfectament real; és molt semblant al que trobem en molts cursos d'Aules.
+> Si no sabem detectar els problemes en la pràctica, no podem canviar res. Vos mostre un qualificador real. És d'un curs de llengües, però fixeu-vos en l'estructura: és exactament la mateixa que trobem en molts cursos de qualsevol matèria o mòdul, amb «Tema 1, Tema 2» o «UT1, UT2».
 
-*[Comparteix el curs «Prova de qualificador» → Configuració del butlletí d'avaluació. Imatge: `captures/s1-01-qualificador-mal-dissenyat.png`.]*
+*[Comparteix el qualificador per unitats. Imatge: `captures/s1-01-qualificador-mal-dissenyat.png`.]*
 
-> Mireu-lo uns segons. Només observeu-lo.
+> Mireu-lo uns segons. Està ben dissenyat?
 
-*[Pausa de 30 segons.]*
+*[Pausa de 30 segons. Deixa que responguen.]*
 
-> Està ben dissenyat?
-
-*[Deixa que responguen. Sorgiran «sí, està ben estructurat», «és clar», «té percentatges».]*
-
-> És interessant: tècnicament, funciona. Però això no vol dir que estiga bé pedagògicament.
+> Tècnicament, funciona. Però això no vol dir que estiga bé pedagògicament.
 
 ## Diapositiva 1.17 · Anàlisi individual (1:13 – 1:20 · 7 min)
 
-**Objectiu:** que cada persona detecte 2 o 3 problemes per si mateixa.
+**Objectiu:** que cada persona detecte 2 o 3 problemes.
 
-> Durant uns minuts, penseu individualment. Intenteu identificar problemes en aquest qualificador. Algunes preguntes guia: com està organitzat? Què s'està avaluant realment? Reflecteix competències o activitats? Té en compte el progrés? És clar per a l'alumnat? Amb dos o tres problemes n'hi ha prou.
+> Penseu individualment uns minuts. Com està organitzat? Què s'avalua realment: tasques o criteris? Es veu el grau d'assoliment de cada competència? Té en compte el progrés? És clar per a l'alumnat?
 
 *[5–7 minuts. `exercicis.md`, Activitat 1.2.]*
 
@@ -285,43 +273,43 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** que siguen ells qui diguen els problemes.
 
-> Posem-ho en comú. Qui vol començar? Quin problema heu detectat?
+> Qui vol començar? Quin problema heu detectat?
 
-*[Recull les idees i reforça-les: organització per unitats, ús de la mitjana, no hi ha competències, tot són ítems manuals, no es veu el progrés.]*
+*[Recull i reforça: organització per unitats, mitjanes, no es veuen les competències, no es veu el progrés.]*
 
-> Alguna cosa més? Què passaria amb un alumne que millora molt?
+> Alguna cosa més? Què passaria amb un alumne que millora molt? I amb un que té una part sense assolir?
 
-⚠ No dones la llista abans que la troben ells. Fes-los parlar.
+⚠ No dones la llista abans que la troben ells.
 
-## Diapositiva 1.19 · Els cinc problemes (1:30 – 1:40 · 10 min)
+## Diapositiva 1.19 · Els problemes (1:30 – 1:40 · 10 min)
 
 **Objectiu:** ordenar el que ha dit el grup.
 
-> Ordenem-ho. **Problema 1: organització per unitats.** Unitat 1, 2, 3, 4. Però què hauríem d'avaluar? Competències. No està alineat amb el model competencial.
+> **Problema 1: organització per unitats.** Què hauríem d'avaluar? Competències específiques o resultats d'aprenentatge. El qualificador no hi està alineat.
 
-> **Problema 2: fragmentació.** Dins de cada unitat hi ha writing, speaking, reading i listening, cadascun com un element independent. On és la competència global? No es veu.
+> **Problema 2: fragmentació.** Els mateixos tipus de tasca es repeteixen a cada unitat, cadascun com un element solt. On és la competència sencera? No es veu.
 
-> **Problema 3: la mitjana.** Totes les activitats pesen igual i es fa una mitjana. Ja sabem què implica: penalitza el progrés i no reflecteix el nivell actual.
+> **Problema 3: la mitjana.** Tot pesa igual. Ja sabem que penalitza el progrés.
 
-> **Problema 4: compensació de competències.** Un alumne pot anar bé en speaking, malament en reading, i aprovar igual. Té sentit a les EOI? No.
+> **Problema 4: compensació.** Una part no assolida queda amagada per les altres. En FP, això vol dir aprovar un mòdul amb un RA sense assolir.
 
-> **Problema 5: no és interpretable.** L'alumne veu «Unitat 1: 6, Unitat 2: 5», però no sap en què falla ni què ha de millorar. El qualificador no ajuda a aprendre.
+> **Problema 5: no és interpretable.** L'alumne veu «Unitat 1: 6» i no sap quin criteri ha de reforçar.
 
-> *(Exemple · si hi ha temps)* Mireu també les agregacions: les unitats 1 i 2 fan la mitjana; la 3 i la 4 usen Natural amb un 25 % per destresa i un total sobre 400. Al final, el total del curs fa la mitjana de coses que no estan en la mateixa escala. Ni tan sols internament és coherent.
+> *(Exemple · si hi ha temps)* Mireu també les agregacions: unes unitats fan la mitjana i altres sumen amb pesos i totals sobre 400. El total barreja escales diferents. Ni tan sols és coherent per dins.
 
 ## Diapositiva 1.20 · Cas real: l'aprovaríeu? (1:40 – 1:44 · 4 min)
 
-**Objectiu:** confrontar el sistema amb la realitat de l'alumne.
+**Objectiu:** confrontar el sistema amb la realitat.
 
-> Un alumne té: Unitat 1, 6; Unitat 2, 5; Unitat 3, 7; Unitat 4, 7; examen final, 5. Aprova. Però si mirem en detall: producció escrita, bé; producció oral, bé; comprensió escrita, malament. L'aprovaríeu?
+> Mòdul de Gestió de la documentació jurídica i empresarial: UT1, 6; UT2, 5; UT3, 7; UT4, 7; examen final, 5. Aprova. Però, per RA, el RA2 —actualitzar la informació jurídica i seleccionar la legislació aplicable— no està assolit. L'aprovaríeu?
 
 *[Debat breu.]*
 
-> Ací està el problema: el sistema diu una cosa i la realitat n'és una altra.
+> El sistema diu una cosa i la realitat n'és una altra.
 
 ## Diapositiva 1.21 · Tancament del bloc (1:44 – 1:45 · 1 min)
 
-> No hem après una eina: hem après a mirar el qualificador amb ulls pedagògics. És el primer pas per a poder redissenyar-lo. **Un qualificador pot estar ben fet tècnicament i mal plantejat pedagògicament.**
+> No hem après una eina: hem après a mirar el qualificador amb ulls pedagògics. **Un qualificador pot estar ben fet tècnicament i mal plantejat pedagògicament.**
 
 **Transició:** «Anem tancant la sessió.»
 
@@ -333,35 +321,33 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** consolidar sense afegir contingut nou.
 
-> Si vos fixeu, en estes dues hores no hem parlat de configuracions tècniques. No hem vist botons ni hem fet fórmules. I és intencionat: abans d'aprendre a usar el qualificador, necessitàvem entendre per a què serveix i qüestionar el model que usem.
+> En estes dues hores no hem vist botons ni fórmules. És intencionat: abans d'usar el qualificador, calia entendre per a què serveix.
 
-> **Idea 1:** el qualificador no és un registre de notes; és una eina pedagògica, pensada per a interpretar l'aprenentatge. **Idea 2:** la mitjana no reflecteix l'aprenentatge; pot ser correcta matemàticament i incorrecta pedagògicament. **Idea 3:** no avaluem tasques; avaluem competències. I això canvia completament com organitzem el qualificador.
+> **Idea 1:** el qualificador no és un registre de notes; és una eina pedagògica. **Idea 2:** la mitjana no reflecteix l'aprenentatge. **Idea 3:** no avaluem tasques; avaluem competències específiques o resultats d'aprenentatge a través dels seus criteris.
 
 ## Diapositiva 1.23 · Torna la pregunta (1:50 – 1:55 · 5 min)
 
 **Objectiu:** fer visible el canvi de mirada.
 
-> Torne a la pregunta del principi: si haguéreu de canviar una cosa del vostre qualificador, quina seria? Però ara, amb tot el que hem vist.
+> Si haguéreu de canviar una cosa del vostre qualificador, quina seria? Ara, amb tot el que hem vist.
 
-*[Arreplega 2 o 3 intervencions i compara-les amb les que vas apuntar a la diapositiva 1.5.]*
+*[Arreplega 2 o 3 intervencions i compara-les amb les de la diapositiva 1.5.]*
 
-> Fixeu-vos com han canviat les respostes. Al principi parlàvem de coses més superficials; ara parlem d'estructura, criteris, competències, interpretació. La mirada ja està canviant.
+> Fixeu-vos com han canviat les respostes: ara parlem d'estructura, criteris i interpretació. La mirada ja està canviant.
 
 ## Diapositiva 1.24 · Treball en línia 1 (1:55 – 1:59 · 4 min)
 
-**Objectiu:** activar el treball autònom de la setmana.
+**Objectiu:** activar el treball autònom.
 
-> Durant estos dies vos proposem una cosa molt senzilla però molt potent: analitzar el vostre propi qualificador. No es tracta de canviar-lo ni de redissenyar-lo encara: es tracta d'entendre'l. Com està organitzat? En tasques o en competències? Usa mitjanes? Té en compte el progrés? És clar per a l'alumnat? En definitiva, mirar-lo amb les ulleres que hem treballat hui.
-
-> Moltes vegades volem millorar directament sense haver entés què falla. Sense este pas, els canvis no són profunds.
+> Esta setmana vos proposem analitzar el vostre qualificador. No canviar-lo encara: entendre'l. Com està organitzat? Hi apareixen els criteris de la programació? Usa mitjanes? Té en compte el progrés? Es pot aprovar amb una competència o un RA sense assolir? És clar per a l'alumnat?
 
 *[Mostra la tasca del curs: `exercicis.md`, Treball en línia 1.]*
 
 ## Diapositiva 1.25 · Fins a la pròxima (1:59 – 2:00 · 1 min)
 
-> En la pròxima sessió començarem a construir un qualificador diferent: com organitzar-lo per competències, com introduir l'avaluació contínua i com usar fórmules amb sentit pedagògic. Però tot això només té sentit si partim del que analitzeu esta setmana.
+> En la pròxima sessió començarem a construir: organitzar el qualificador per competències o RA, qualificar per criteris i usar fórmules amb sentit pedagògic.
 
-> **El problema no és Moodle: és el model d'avaluació que hi ha darrere.** I la bona notícia és que això es pot canviar. Moltes gràcies, i ens veiem en la pròxima sessió.
+> **El problema no és Moodle: és el model d'avaluació que hi ha darrere.** I això es pot canviar. Moltes gràcies.
 
 ---
 
@@ -371,33 +357,31 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** reconnectar amb el grup i situar la sessió.
 
-> Bon dia a tothom, i benvinguts a la segona sessió del curs sobre el qualificador competencial a les EOI. Em fa il·lusió veure-vos ací de nou.
+> Bon dia i benvinguts a la segona sessió. La setmana passada vam entendre per què el qualificador és molt més que un registre de notes, i per què organitzar-lo per temes amb una mitjana al final no s'alinea amb la manera com la normativa ens demana avaluar. Si algú no va poder connectar-se, la gravació és al curs.
 
-> La setmana passada vam entendre per què el qualificador és molt més que un registre de notes, i per què el model tradicional —una llista de tasques amb una mitjana al final— no s'alinea ni amb el MCER, ni amb la normativa de les EOI, ni amb el que sabem que funciona a distància. Si algú no va poder connectar-se, la gravació és al curs, i ara faig un repàs breu.
-
-*[Obri la sala 2 minuts abans amb música i la pantalla de benvinguda.]*
+*[Obri la sala 2 minuts abans amb la pantalla de benvinguda.]*
 
 ## Diapositiva 2.2 · Repàs de la Sessió 1 (0:03 – 0:06 · 3 min)
 
-**Objectiu:** recuperar la idea central i les seues conseqüències.
+**Objectiu:** recuperar la idea central.
 
-> En poques paraules: **«L'objectiu de l'avaluació no és mesurar el que l'alumnat ha fet, sinó evidenciar el que és capaç de fer en la llengua.»**
+> En poques paraules: **l'objectiu de l'avaluació no és mesurar el que l'alumnat ha fet, sinó evidenciar el grau d'assoliment de les competències específiques o dels resultats d'aprenentatge.**
 
-> Conseqüència directa: el qualificador s'organitza per les activitats de llengua del MCER —comprensió oral, comprensió escrita, producció oral, producció escrita i mediació—, no per les tasques. Les tasques són mitjans: evidències que alimenten una competència. I la mitjana aritmètica de totes les tasques penalitza el progrés; volem que la nota reflectisca la capacitat actual.
+> Conseqüència: el qualificador s'organitza per CE o per RA, no per tasques. Les tasques són evidències de criteris. I la mitjana de totes les tasques penalitza el progrés.
 
 ## Diapositiva 2.3 · El vostre qualificador en una frase (0:06 – 0:10 · 4 min)
 
-**Objectiu:** cohesió de grup i punt de partida compartit.
+**Objectiu:** cohesió de grup i punt de partida.
 
-> Tinc curiositat per saber on estem cadascú. Escriviu al xat, en una frase, com descriuríeu ara mateix el vostre qualificador a algú que no el coneix. Una metàfora, una queixa, un orgull, el que vulgueu.
+> Escriviu al xat, en una frase, com descriuríeu ara el vostre qualificador. Una metàfora, una queixa, un orgull.
 
-*[3 minuts. Si el xat calla, dona exemples: «un full d'Excel que ningú entén, jo inclòs», «una llista interminable de columnes», «un laberint que funciona per inèrcia». Llig 4–5 respostes.]*
+*[3 minuts. Si el xat calla: «un full de càlcul que només entenc jo», «una llista de tasques sense fi». Llig 4–5 respostes.]*
 
-> Estes descripcions són el punt de partida; al final del curs voldria que el pogueu descriure d'una altra manera. En la majoria de casos el qualificador s'ha construït des de les activitats cap a la nota, no des de les decisions pedagògiques cap a les activitats. No és culpa vostra: és el procés natural quan comences amb Aules. Hui l'invertirem: partirem de decisions pedagògiques explícites i construirem el sistema que les executa.
+> En la majoria de casos el qualificador s'ha construït des de les activitats cap a la nota. Hui farem el camí contrari: partirem de decisions pedagògiques explícites i construirem el sistema que les aplica.
 
-*[Si cal, dedica 5 minuts a restaurar el qualificador de proves per a qui no ho haja fet.]*
+*[Si cal, 5 minuts per a restaurar el qualificador de proves.]*
 
-**Transició:** «Comencem pel concepte clau del dia: què vol dir automatitzar, i per què és una decisió pedagògica, no tècnica.»
+**Transició:** «Comencem pel concepte clau del dia: automatitzar.»
 
 ---
 
@@ -407,238 +391,206 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** posar el grup davant una decisió que normalment no es pren.
 
-> Imagineu un alumne, en Carles, de B1 d'anglés. Ha fet tres tasques de producció escrita al llarg del trimestre.
+> En Carles cursa PXSI I a distància. Per a la competència específica 1 ha fet tres pràctiques de programació:
 
-| Tasca | Contingut | Nota |
+| ID a Aules | Pràctica | Nota |
 |---|---|---|
-| PCTE_T0 | Presentació al fòrum | 0 |
-| PCTE_T1 | Carta de presentació (setmana 2) | 4 |
-| PCTE_T2 | Ressenya d'un film (setmana 6) | 6 |
-| PCTE_T3 | Tasca integradora final (setmana 11) | 8 |
+| `CE1_P1` | Calculadora de despeses (setmana 3) | 4 |
+| `CE1_P2` | Gestor de notes amb llistes (setmana 7) | 6 |
+| `CE1_PFINAL` | Joc de preguntes amb fitxers (setmana 12) | 8 |
 
-> Preneu-vos uns segons per mirar estes notes. Què vos diu el patró?
+> Quina nota reflecteix millor el grau d'assoliment de la CE1 al final del curs? Escriviu al xat una nota i, sobretot, la lògica.
 
-*[Pausa real de 5 segons.]*
-
-> Jo hi veig una progressió clara: no és un alumne que oscil·la, és un alumne que millora de manera sostinguda. La pregunta és: quina nota reflecteix millor el que en Carles és capaç de fer en producció escrita al final del trimestre? Escriviu al xat, en una frase, quina nota li donaríeu i per què. No cal una xifra exacta: doneu una lògica.
-
-*[Espera 90 segons. Agrupa les respostes: (a) «el 8, és el seu nivell actual» — evolutiu; (b) «la mitjana, un 6» — acumulatiu; (c) «depén de com ho hages dissenyat». Llig-ne una de cada grup sense dir quina és millor.]*
+*[Espera 90 segons. Agrupa: (a) «el 8, és el seu nivell actual» — evolutiu; (b) «la mitjana, un 6» — acumulatiu; (c) «depén del disseny».]*
 
 ## Diapositiva 2.5 · Tres respostes legítimes (0:14 – 0:18 · 4 min)
 
-**Objectiu:** mostrar que cada resposta és una decisió, i que no decidir també ho és.
+**Objectiu:** mostrar que cada resposta és una decisió i que no decidir també ho és.
 
-> Qui diu «un 8, és el seu nivell actual» pren una decisió: l'última evidència és la més representativa. Té sentit en avaluació contínua: si al gener és A2 i al juny és B1, no té sentit fer la mitjana entre A2 i B1.
+> Qui diu «un 8» decideix que l'última evidència és la més representativa. Qui diu «un 6» decideix que totes compten igual i premia la constància. Qui diu «depén del disseny» té raó: sense un model triat, no es pot respondre.
 
-> Qui diu «la mitjana, perquè totes les tasques han de comptar» també pren una decisió: totes les evidències aporten informació equivalent, cal reconéixer l'esforç sostingut i desincentivar l'esprint final.
+> Totes tres són defensables. El problema és quan no hem decidit i Aules, per defecte, fa la mitjana. **Fer la mitjana també és una decisió: no és neutre.** En Carles tindria un 6 encara que el seu grau d'assoliment actual siga un 8.
 
-> I qui diu «depén de com ho hages dissenyat» dona potser la resposta més sofisticada: sense saber quin model has triat, no es pot respondre.
-
-> Totes tres són defensables. El problema és quan no hem pres la decisió i Aules, per defecte, fa la mitjana. **Fer la mitjana també és una decisió: no és neutre.** Si no decidim, el sistema decideix per nosaltres. En el cas d'en Carles, amb la configuració per defecte, té un 6. Si el seu nivell real és un 8, li donem dos punts menys i li diem que el seu esforç de millora no ha tingut recompensa.
-
-*[Mostra al curs de proves les categories, la configuració bàsica i el total.]*
-
-⚠ Amb T0 = 0 inclòs, la mitjana de les quatre tasques és 4,5, no 6. El 6 correspon a la mitjana de T1–T3. Aclareix-ho si algú ho calcula.
+*[Mostra al curs de proves les categories `CE1`–`CE5` i com es calcula el total per defecte.]*
 
 ## Diapositiva 2.6 · Què vol dir automatitzar (0:18 – 0:22 · 4 min)
 
 **Objectiu:** definir automatitzar com a pedagogia materialitzada en una regla.
 
-> Automatitzar vol dir prendre una decisió una sola vegada, en dissenyar el qualificador, i escriure-la com una regla que el sistema aplica a tot l'alumnat de manera coherent, igualitària i transparent. No és informàtica avançada: és **pedagogia materialitzada en una regla**.
+> Automatitzar vol dir prendre una decisió una sola vegada, en dissenyar el qualificador, i escriure-la com una regla que s'aplica a tot l'alumnat. **Coherència:** la mateixa regla per a tothom. **Equitat:** la regla és visible i justificable davant una reclamació. **Transparència:** està a la programació i l'alumnat la coneix des del principi.
 
-> Tres virtuts. **Coherència:** la mateixa regla per a tothom. **Equitat:** la regla és visible i justificable si hi ha una reclamació. **Transparència:** es documenta a la guia docent i l'alumnat la coneix des del principi, cosa que redueix molt les queixes de final de curs.
-
-> Automatitzar no elimina el judici docent: el fa explícit. Converteix una decisió implícita en una decisió compartida, documentada i reproduïble. Davant una reclamació, la defensa és senzilla: «esta és la regla, i es va comunicar al principi del curs».
+> Automatitzar no elimina el judici docent: el fa explícit. I davant una reclamació, la defensa és senzilla: esta és la regla, i estava a la programació.
 
 ## Diapositiva 2.7 · Model 1: acumulatiu (0:22 – 0:25 · 3 min)
 
-**Objectiu:** presentar el model més habitual amb la seua lògica i el seu risc.
+**Objectiu:** presentar el model més habitual.
 
-> Mentre explique els tres models, penseu quin s'adequa més al que feu. El primer és l'acumulatiu: la mitjana de totes les tasques. Lògica: totes les evidències aporten informació equivalent.
+> El model acumulatiu fa la mitjana de totes les evidències.
 
 ```
-=AVERAGE([[PCTE_T1]],[[PCTE_T2]],[[PCTE_T3]])
+=average([[CE1_P1]];[[CE1_P2]];[[CE1_PFINAL]])
 ```
 
-> Té sentit quan totes les tasques són comparables i voleu premiar la constància. El risc: en Carles. (4 + 6 + 8) / 3 = 6, però el seu nivell actual és 8.
+> Té sentit quan les evidències són comparables i voleu premiar la constància. El risc: en Carles. Dona un 6.
 
 ## Diapositiva 2.8 · Model 2: evolutiu (0:25 – 0:28 · 3 min)
 
 **Objectiu:** llegir la primera fórmula condicional.
 
-> El model evolutiu: l'última evidència és la més representativa. Si ha fet la tasca final, és la seua nota; si no, mirem l'anterior. L'aprenentatge lingüístic és progressiu.
+> El model evolutiu diu que l'última evidència és la més representativa.
 
 ```
-=IF([[PCTE_T3]]<>"", [[PCTE_T3]], [[PCTE_T2]])
+=if([[CE1_PFINAL]]>0;[[CE1_PFINAL]];[[CE1_P2]])
 ```
 
-> Llegim-la amb calma. IF vol dir: si es compleix una condició, fes una cosa; si no, una altra. La condició és «PCTE_T3 diferent de buit». Si té nota, el resultat és PCTE_T3; si no, PCTE_T2. En Carles tindria un 8.
+> Si la pràctica final té nota, val la final; si no, la segona. En Carles té un 8. Fixeu-vos en dos detalls d'Aules: separem amb punt i coma, i preguntem «té nota?» amb «més gran que zero», perquè una tasca sense nota val zero dins de la fórmula.
 
-> El risc: premia un mal planificador. Qui no ha treballat en tot el curs però fa una bona tasca final pot obtindre una nota alta.
-
-⚠ A Aules no existeix `<>` i la nota buida compta com a 0. Fórmula per a Aules: `=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])`.
+> El risc: premia qui només treballa al final.
 
 ## Diapositiva 2.9 · Model 3: suficiència (0:28 – 0:32 · 4 min)
 
 **Objectiu:** presentar el compromís i fer triar.
 
-> El model de suficiència és un compromís: prioritzem la tasca final, però només si abans l'alumne ha demostrat un mínim de competència.
+> El model de suficiència prioritza la final, però només si abans hi ha un mínim.
 
 ```
-=IF(AVERAGE([[PCTE_T1]],[[PCTE_T2]])>=5, [[PCTE_T3]], [[PCTE_T2]])
+=if(average([[CE1_P1]];[[CE1_P2]])>=5;[[CE1_PFINAL]];[[CE1_P2]])
 ```
 
-> Si la mitjana de T1 i T2 és 5 o més, la nota és la tasca final. Si no, la nota és T2, la més recent abans de la final. Criteri: «reconec la progressió, però només si has treballat tot el curs».
+> Pensant en una matèria o mòdul vostre, quin triaríeu? Escriviu-ho al xat amb el motiu.
 
-> Pensant en un curs real vostre, quin dels tres triaríeu? Escriviu al xat la tria i, en una frase, per què.
+*[3 minuts reals. Llig 5–6 respostes. Busca diversitat. No digues quin és «el millor».]*
 
-*[3 minuts reals. Llig 5–6 respostes. Busca diversitat; si només apareix un model, pregunta explícitament pels altres. No digues mai quin és «el millor».]*
+> La pregunta no és quina fórmula és millor, sinó quin model reflecteix la vostra concepció de l'avaluació. I ha d'estar a la programació abans de començar.
 
-> La pregunta important no és quina fórmula és millor, sinó quin model reflecteix la vostra concepció de l'avaluació. I un cop decidit, cal comunicar-lo a l'alumnat abans de començar el curs.
-
-## Diapositiva 2.10 · Un exemple complet (0:32 – 0:37 · 5 min)
+## Diapositiva 2.10 · Un exemple complet en FP (0:32 – 0:37 · 5 min)
 
 **Objectiu:** passar de la decisió en llengua natural a la fórmula.
 
-> Dissenyeu la categoria PCTE d'un B1 de francés a distància amb tres tasques:
+> Mòdul de Gestió de la documentació jurídica i empresarial, RA4: emplenar els models de contractació privats més habituals.
 
-| ID a Aules | Tasca | Quan |
+| ID a Aules | Evidència | Quan |
 |---|---|---|
-| PCTE_T1 | Carta de presentació personal | Setmana 3 |
-| PCTE_T2 | Ressenya d'un esdeveniment cultural | Setmana 7 |
-| PCTE_FINAL | Dossier integrador (3 textos) | Setmana 12 |
+| `RA4_T1` | Contracte de compravenda | Setmana 4 |
+| `RA4_T2` | Contracte d'arrendament | Setmana 8 |
+| `RA4_FINAL` | Dossier de contractes signats digitalment | Setmana 12 |
 
-> Decisió: si ha presentat la tasca final, és la que representa el seu nivell; si no, la mitjana de les dues primeres. En llengua natural: «prioritza l'última evidència».
+> Decisió en llengua natural: si ha presentat el dossier final, és el que representa el grau d'assoliment del RA4; si no, la mitjana dels dos contractes.
 
 ```
-=IF(NOT(ISBLANK([[PCTE_FINAL]])), [[PCTE_FINAL]], AVERAGE([[PCTE_T1]],[[PCTE_T2]]))
+=if([[RA4_FINAL]]>0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
 ```
 
-> Pas a pas: ISBLANK retorna vertader si PCTE_FINAL està buit; NOT ho inverteix: «si PCTE_FINAL té nota». Si és cert, la nota és PCTE_FINAL; si no, la mitjana de T1 i T2.
-
-*[Si pots, escriu la fórmula en directe en un document compartit. To tranquil: «no és tan complicat com sembla la primera vegada».]*
-
-⚠ `ISBLANK` i `NOT` no existeixen al qualificador de Moodle. Fórmula per a Aules: `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))`. Separeu sempre amb `;`: amb comes dona un error de «multiplicació implícita».
+*[Si pots, escriu-la en directe. To tranquil: «no és tan complicat com sembla».]*
 
 ## Diapositiva 2.11 · La nomenclatura dels IDs (0:37 – 0:40 · 3 min)
 
-**Objectiu:** evitar l'error més freqüent abans que es produïsca.
+**Objectiu:** evitar l'error més freqüent.
 
-> Este és un dels punts tècnics més importants de la sessió. Quan creeu un ítem, Aules vos deixa assignar-li un **Número ID**. És el que usem a les fórmules entre claudàtors dobles: `[[PCTE_T1]]`. Si l'ítem no té Número ID, la fórmula no funciona.
+> Cada ítem que apareix en una fórmula necessita un **Número ID**, entre claudàtors dobles. Vos propose un patró comú per al centre:
 
-| ❌ Evitar | ✓ Recomanat |
-|---|---|
-| `Tarea 1` (espais, minúscules, accents) | `PCTE_T1` |
-| `PCTE Tarea 1` (espai al mig) | `PCTE_T1` |
-| `T1` i `TAREA2` (abreviatures mixtes) | `T1` i `T2` |
-| `[PCTE_T1]` (amb claudàtors) | `PCTE_T1` (claudàtors només a la fórmula) |
-| `PCTE-T1` (guió normal) | `PCTE_T1` (guió baix) |
+| Element | ID | Exemple |
+|---|---|---|
+| Competència específica | `CE1` | PXSI I, ESPA |
+| Resultat d'aprenentatge | `RA4` | AFI |
+| Criteri d'avaluació | `CA1_3` · `RA4_E` | Criteri 1.3 · criteri 4.e) |
+| Evidència | `CE1_P2` · `RA4_FINAL` | Pràctica 2 · dossier final |
 
-> Quan tingueu fórmules amb cinc o sis referències, llegir-les depén de la coherència de la nomenclatura. Dissenyeu-la en paper, abans de crear els ítems.
+> Majúscules i guió baix; sense espais, accents ni punts. Dissenyeu-la en paper abans de crear els ítems: quan tingueu deu referències en una fórmula, llegir-la dependrà d'això.
 
-⚠ El guió original afirma que el Número ID no es pot canviar sense esborrar l'ítem. A Moodle normalment sí que es pot editar. Comprova-ho a Aules abans de dir-ho; el consell de planificar-ho abans continua sent vàlid.
-
-**Transició:** «Ja sabem què vol dir automatitzar i quins models podem triar. Pugem un nivell: què fem quan una activitat no correspon a una sola competència?»
+**Transició:** «Pugem un nivell: què fem quan una tasca evidencia diversos criteris?»
 
 ---
 
-# SESSIÓ 2 · BLOC B · Ítems manuals i condicions avançades (0:40 – 1:05)
+# SESSIÓ 2 · BLOC B · Qualificar per criteris, ítems manuals i condicions (0:40 – 1:05)
 
-## Diapositiva 2.12 · Una activitat, diverses competències (0:40 – 0:45 · 5 min)
+## Diapositiva 2.12 · Una tasca, diversos criteris (0:40 – 0:45 · 5 min)
 
 **Objectiu:** plantejar el problema que resolen els ítems manuals.
 
-> Fins ara: una activitat, un ítem, una categoria. Però penseu en un correu formal on l'alumne respon a una sol·licitud a partir d'un document annex. Què avaluem? Producció escrita, evidentment. Però també comprensió escrita, perquè ha d'entendre l'annex. I mediació, perquè transforma informació en un altre registre per a un altre destinatari.
+> Penseu en la pràctica final d'en Carles. Què evidencia? El criteri 1.2, resoldre el problema aplicant el pensament computacional; el 1.3, programar l'aplicació i validar-la; i el 1.4, respectar les llicències del codi que reutilitza. Si li posem un 8 global, no sabem si ha fallat en les llicències.
 
-> El model tradicional li posa una sola nota, un 7, que suposadament ho representa tot barrejat. Però potser té un 9 en producció escrita i un 4 en mediació. El 7 amaga les dues realitats. I Aules, per defecte, només permet una nota per activitat.
+> I en AFI, un contracte emplenat evidencia el 4.d, el 4.e i el 4.f. Aules, per defecte, dona una nota per tasca. La solució: **ítems manuals**.
 
-> Una activitat complexa avalua diverses competències. El qualificador ha de poder reflectir-ho. Una solució: **els ítems manuals**.
+## Diapositiva 2.13 · Un ítem per criteri (0:45 – 0:49 · 4 min)
 
-## Diapositiva 2.13 · Ítems manuals: rúbriques i progrés (0:45 – 0:49 · 4 min)
+**Objectiu:** presentar la qualificació per criteris.
 
-**Objectiu:** presentar els dos primers usos.
-
-> Un ítem manual és una columna del qualificador no vinculada a cap activitat. La creeu directament, amb nom, Número ID i valor màxim, i la ompliu a mà o amb una fórmula.
-
-> **Ús 1: descompondre una tasca.** Una ressenya avaluada amb una rúbrica de tres criteris es pot convertir en tres ítems: `PCTE_COHERENCIA`, `PCTE_CORRECCIO` i `PCTE_ADEQUACIO`. L'alumne veu tres notes; el feedback és més fàcil («la coherència està molt bé, la correcció necessita treball») i podeu veure l'evolució de cada criteri. Si en teniu molts, els amagueu i mostreu només l'agregat; ho veurem al Bloc D.
-
-> **Ús 2: registrar el progrés.**
+> Un ítem manual és una columna del qualificador no vinculada a cap activitat. Podeu crear-ne una per criteri —`CA1_1`, `CA1_2`, `CA1_3`, `CA1_4`— i calcular la competència a partir d'elles:
 
 ```
-=[[TAREA_FINAL]]-[[TAREA_INICIAL]]
+=average([[CA1_1]];[[CA1_2]];[[CA1_3]];[[CA1_4]])
 ```
 
-> De 4 a 7 dona +3; de 6 a 6, 0. Però no és justa amb qui ja partia d'alt: amb un 8 només pot millorar 2. Una versió que calcula el progrés sobre el recorregut possible queda com a ampliació.
+> Si els criteris no pesen igual, ho escriviu. Per exemple, el RA4 d'AFI donant més pes a emplenar el model (4.e):
 
-⚠ Un ítem del qualificador sol tindre un mínim de 0: un progrés negatiu pot quedar retallat. Verifica-ho.
+```
+=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
+```
 
-## Diapositiva 2.14 · Ítems manuals: l'ajust professional (0:49 – 0:52 · 3 min)
+> Si teniu molts ítems per criteri, els amagueu i mostreu la CE o el RA. Ho veurem al Bloc D.
 
-**Objectiu:** presentar l'ús més delicat amb els seus riscos.
+## Diapositiva 2.14 · Progrés i ajust professional (0:49 – 0:52 · 3 min)
 
-> **Ús 3: ajust professional justificat.** Un alumne amb una primera meitat fluixa per motius personals i una segona meitat excel·lent. Podeu crear un ítem `AJUST_DOCENT` que permeta sumar o restar fins a un punt, sempre justificat.
+**Objectiu:** presentar els altres dos usos.
+
+> **Progrés:** un ítem que fa visible la millora.
+
+```
+=if(and([[CE1_P1]]>0;[[CE1_PFINAL]]>0);round([[CE1_PFINAL]]-[[CE1_P1]];1);0)
+```
+
+> **Ajust professional:** un ítem que permet sumar com a màxim un punt en casos excepcionals, documentats i visibles. Si l'useu, que forme part del disseny des del principi.
 
 | ⚠ Risc | ✓ Com gestionar-lo |
 |---|---|
-| Subjectivitat sense criteris clars | Documentar els criteris d'ús per escrit |
-| Inconsistència dins del grup | Aplicar els mateixos criteris a tot el grup |
-| Difícil de justificar en una reclamació | Usar-lo només en casos excepcionals |
-| Possibilitat de tracte desigual | Fer-lo visible al qualificador, no amagat |
-
-> El meu consell: si l'useu, que forme part del disseny des del principi, documentat i visible. La transparència és la millor protecció.
+| Subjectivitat | Criteris d'ús escrits a la programació |
+| Inconsistència | Els mateixos criteris per a tothom |
+| Difícil de justificar | Només en casos excepcionals |
 
 ## Diapositiva 2.15 · Un criteri vostre (0:52 – 0:55 · 3 min)
 
-**Objectiu:** partir d'un criteri real del grup per a introduir les condicions.
+**Objectiu:** partir d'un criteri real del grup.
 
-> Penseu en un criteri real, una mica sofisticat, del vostre sistema. Per exemple: «si no supera el 5 en comprensió oral, no pot aprovar», o «la nota és la mitjana de comprensió oral i escrita, però si una és inferior a 4, la nota és la més baixa». Escriviu-lo al xat en llengua natural.
+> Escriviu al xat un criteri real del vostre sistema en llengua natural. Per exemple: «per a aprovar el mòdul cal tindre tots els RA aprovats», o «si una competència està per davall de 4, no es pot compensar».
 
-*[2,5 minuts. Llig 3–4 respostes. Seran criteris de mínim o de compensació. Tria'n un i usa'l per a introduir les dues fórmules següents: «Veig al xat un criteri molt típic: […]».]*
+*[2,5 minuts. Llig 3–4 respostes i tria'n un de mínim i un de compensació.]*
 
-## Diapositiva 2.16 · Compensació amb llindar (0:55 – 1:01 · 6 min)
+## Diapositiva 2.16 · Mínim per RA (0:55 – 1:01 · 6 min)
 
-**Objectiu:** llegir una fórmula amb AND i MIN i comprovar-la amb exemples.
+**Objectiu:** escriure el criteri més habitual en FP.
 
-> Criteri: «Si té almenys un 4 en CTO i en CTE, la nota de comprensió és la mitjana. Si alguna és inferior a 4, la nota és la més baixa. No es pot compensar una comprensió escrita molt fluixa amb una oral excel·lent.»
-
-```
-=IF(AND([[CTO]]>=4, [[CTE]]>=4), ([[CTO]]+[[CTE]])/2, MIN([[CTO]],[[CTE]]))
-```
-
-> AND retorna vertader només si totes les condicions són certes. Si ho són, fem la mitjana; si no, MIN retorna el valor més baix.
-
-| Alumne | CTO | CTE | Càlcul | Resultat |
-|---|---|---|---|---|
-| Anna | 7 | 6 | totes dues ≥ 4 → (7+6)/2 | 6,5 |
-| Berta | 8 | 3 | CTE < 4 → MIN(8,3) | 3 |
-| Carla | 4 | 4 | totes dues ≥ 4 → (4+4)/2 | 4 |
-| David | 9 | 2 | CTE < 4 → MIN(9,2) | 2 |
-
-> En David té un 9 en CTO i un 2 en CTE. Amb la mitjana tindria un 5,5 i aprovaria. Amb esta fórmula té un 2: el domini de la llengua requereix un mínim en totes dues competències.
-
-⚠ Fórmula per a Aules: `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))`. Comprovada amb els quatre alumnes de la taula.
-
-## Diapositiva 2.17 · Requisit mínim (1:01 – 1:05 · 4 min)
-
-**Objectiu:** presentar el llindar absolut i la seua versió suau.
-
-> Criteri: «Si no arriba al 5 en producció escrita, la nota de PCTE és 0. No es pot compensar.»
+> Criteri: «La nota del mòdul és la ponderada dels RA, però només si tots arriben a 5. Si algun no hi arriba, la nota és com a màxim un 4.» Amb els pesos d'exemple —15, 15, 25, 25 i 20 %—:
 
 ```
-=IF([[PCTE]]>=5, [[PCTE]], 0)
+=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])>=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))
 ```
 
-> Potser penseu que és molt dur posar un 0 a qui té un 4. Pot ser-ho; depén del disseny. Una versió més suau:
+| RA1 | RA2 | RA3 | RA4 | RA5 | Ponderada | Nota del mòdul |
+|---|---|---|---|---|---|---|
+| 6 | 6 | 6 | 6 | 6 | 6 | 6 |
+| 7 | 6 | 8 | 5 | 9 | 7 | 7 |
+| 8 | 8 | 8 | 8 | 4 | 7,2 | **4** |
+
+> Llegim-la: `min(...)` és el RA més baix. Si arriba a 5, ponderada; si no, el més baix entre 4 i la ponderada.
+
+⚠ Els pesos i la regla són exemples. La regla que val és la de la programació del departament i la normativa d'avaluació de l'FP.
+
+## Diapositiva 2.17 · Compensació amb llindar (1:01 – 1:05 · 4 min)
+
+**Objectiu:** presentar el segon tipus de condició.
+
+> Ara en ESPA. Les competències 8 i 9 de l'àmbit cientificotecnològic són les més matemàtiques: raonament i simbolisme. Criteri: «Si totes dues arriben a 4, la mitjana; si no, la més baixa.»
 
 ```
-=IF([[PCTE]]>=5, [[PCTE]], [[PCTE]]/2)
+=if(and([[CE8]]>=4;[[CE9]]>=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))
 ```
 
-> Un 4 passa a ser un 2: marca el problema sense ser tan extrem. Com sempre, decisió pedagògica, no tècnica.
+> Amb 7 i 6 dona 6,5. Amb 9 i 2 dona 2: no es pot compensar un simbolisme matemàtic molt fluix amb un bon raonament.
 
-> La pregunta que heu de respondre primer no és «quina fórmula use», sinó «quina decisió vull reflectir». Si no sabeu explicar en un paràgraf, en llengua natural, què fa la fórmula, probablement no reflecteix cap decisió real. Dissenyeu primer en llengua natural; traduïu després.
+> La pregunta prèvia sempre és la mateixa: quina decisió vull reflectir? Si no sabeu explicar la fórmula en un paràgraf, no reflecteix cap decisió real.
 
-**Transició:** «Ja tenim caixa d'eines. Però el poder real del qualificador no és com el construïm, sinó com el llegim.»
+**Transició:** «Ja tenim caixa d'eines. Però el poder real del qualificador és com el llegim.»
 
 ---
 
@@ -648,67 +600,59 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** canviar d'actitud davant del qualificador.
 
-> Pot semblar contraintuïtiu: la sofisticació de les fórmules no determina la qualitat pedagògica del qualificador. La determina la vostra capacitat d'interpretar el que les dades diuen. Es pot fer molt bon ús d'un qualificador amb fórmules senzilles si es llig amb atenció, i molt mal ús d'un de sofisticat si no s'hi dedica temps.
+> La qualitat pedagògica del qualificador no la donen les fórmules sofisticades, sinó la vostra capacitat d'interpretar les dades. L'ús pedagògic comença quan el mireu com una font de dades sobre l'aprenentatge.
 
-> L'ús pedagògic comença quan deixeu de mirar-lo com un registre de notes i el mireu com una font de dades sobre l'aprenentatge. És un canvi d'actitud abans que un canvi tècnic.
-
-## Diapositiva 2.19 · El cas de la Sara (1:09 – 1:13 · 4 min)
+## Diapositiva 2.19 · El cas de la Rosa (1:09 – 1:13 · 4 min)
 
 **Objectiu:** mostrar el que la mitjana amaga.
 
-> Obriu l'informe al febrer per fer un seguiment a mig curs i veieu la Sara:
+> La Rosa té 46 anys i cursa el mòdul IV d'ESPA per a obtindre el graduat. A meitat del quadrimestre veieu això a l'àmbit cientificotecnològic:
 
-| Competència | Nota |
+| CE1 · Problemes | CE3 · Informació | CE8 · Raonament matemàtic | CE10 · Patrimoni natural | Mitjana |
+|---|---|---|---|---|
+| 8 | 7 | 3 | 6 | 6 |
+
+| Lectura superficial | Lectura pedagògica |
 |---|---|
-| CTO | 8 |
-| CTE | 3 |
-| PCTE | 7 |
-| Mediació | 6 |
+| Mitjana de 6: va bé | Dificultat molt marcada en CE8 |
+| No cal intervenir | Resol problemes quotidians, però no els modelitza |
+| Següent alumna | Intervenció específica en modelització |
 
-> Mitjana ràpida: 6. «Va bé», i passeu al següent. Però si mireu 30 segons:
-
-| ⚠ Lectura superficial | ✓ Lectura pedagògica |
-|---|---|
-| Mitjana de 6 | Dèficit molt marcat en CTE (3) |
-| Aprova sense dificultats | CTO (8) i PCTE (7) excel·lents |
-| No cal intervenció | La diferència CTO 8 / CTE 3 és anòmala |
-| Següent alumne | Problema específic, no de nivell |
-
-> Una sola competència molt per davall rarament és un problema de nivell general: potser certs tipus de text, velocitat lectora, vocabulari, estratègies de lectura. La intervenció, feta al febrer, és molt més eficaç que al maig.
-
-*[Si tens el curs de proves, mostra-ho a l'Informe de l'avaluador. Imatge: `captures/s2-11-informe-avaluador-grup.png` (pendent).]*
+> Una sola competència molt per davall de les altres rarament és un problema de nivell general. Intervenir ara és molt més eficaç que al final del quadrimestre.
 
 ## Diapositiva 2.20 · Dos informes clau (1:13 – 1:16 · 3 min)
 
 **Objectiu:** saber què aporta cada informe.
 
-> **Informe d'usuari:** el que veu l'alumne. Organitzat per competències, la Sara veu CTO 8, CTE 3, PCTE 7, Mediació 6 i sap immediatament on ha de treballar. En un qualificador per tasques veuria «Writing 1: 6, Listening test: 7…» i no en trauria cap conclusió. Això alimenta l'autoregulació.
+> L'**Informe d'usuari** és el que veu l'alumne. Si està organitzat per CE o RA, la Rosa veu de seguida on ha de treballar. És autoregulació.
 
-> **Informe de l'avaluador:** el que veieu vosaltres, tot el grup en una pantalla. Serveix per a detectar tendències de grup. Si tot el grup té CTO alta i mediació baixa, el problema no és de l'alumnat: és que l'hem treballada o avaluada menys. La intervenció és revisar el disseny del curs.
+> L'**Informe de l'avaluador** és el que veieu vosaltres: tot el grup. Si tot el grup falla en una mateixa CE o RA, el problema no és l'alumnat: cal revisar el disseny del curs.
 
-> Un bon qualificador vos serveix per a analitzar el grup, no només per a avaluar l'alumnat. És una eina de formació contínua del docent.
+## Diapositiva 2.21 · Patrons d'alarma i abandó (1:16 – 1:19 · 3 min)
 
-## Diapositiva 2.21 · Tres patrons d'alarma (1:16 – 1:19 · 3 min)
+**Objectiu:** reconéixer els patrons, especialment l'abandó.
 
-**Objectiu:** reconéixer tres patrons i la seua intervenció.
+> **Estable sense millora:** 6, 6, 6 en totes les pràctiques. Les tasques no li suposen un repte. Proposeu-li una ampliació.
 
-> **Patró 1: estable sense millora.** 6, 6, 6, amb el 100 % lliurat. Lectura superficial: tot va bé. Lectura pedagògica: el nivell d'exigència no és suficient; ha trobat el mínim i s'hi ha instal·lat. Està acreditant, no aprenent. Decisió: proposar-li un repte. Si les notes comencen a oscil·lar, és bon senyal.
+> **Descompensat amb bona mitjana:** com la Rosa. Investigueu la divergència.
 
-> **Patró 2: descens i possible abandó.** 7, 4 i després no lliura. A distància és una alarma: l'alumne s'està desconnectant. Decisió: intervenció immediata i individual. «He vist que les dues últimes setmanes t'ha costat més. Hi ha alguna cosa amb què et puga ajudar?» Feta a temps recupera molta gent; després de la tasca final, ningú.
+> I el que més pesa al CEEDCV: **descens i abandó silenciós.** 7, 4 i després no lliura res. Alumnat adult, treball, família: desapareix sense avisar. Un missatge personal a temps en recupera molt; després de la tasca final, ningú.
 
-> **Patró 3: descompensat amb bona nota global.** CTO 6 → 8; CTE 5 → 4; PCTE 7 → 6. Mitjana ≈ 6. Però hi ha dues tendències oposades que es cancel·len. Decisió: investigar la divergència i intervenir en comprensió escrita.
+> Podeu fer que el qualificador ho detecte. Un ítem ocult amb el percentatge de lliuraments:
 
-> *(Exemple · si hi ha temps)* Si Aules té el bloc «Progrés», vos avisarà dels no-lliuraments. Si no, poseu-vos un recordatori setmanal per revisar l'informe buscant el patró 2.
+```
+=(([[CE2_T1]]>0)+([[CE2_T2]]>0)+([[CE2_T3]]>0)+([[CE2_T4]]>0))/4*10
+```
 
-⚠ Comprova si el bloc «Progrés» està disponible a Aules EaD abans de mencionar-lo.
+> Cada comparació val 1 si la tasca té nota. Dues de quatre dona un 5. Una ullada setmanal a esta columna val més que qualsevol fórmula sofisticada.
 
 ## Diapositiva 2.22 · Quin patró veieu més? (1:19 – 1:20 · 1 min)
 
-> Últim exercici del bloc: escriviu al xat «el patró que més vegades he vist és el ___, sobretot en…».
+> Escriviu al xat: «el patró que més he vist és el ___, sobretot en…».
 
-*[Llig 3–4 respostes i connecta: «Això de detectar l'abandó a temps és el que més valor aporta, i hi continuarem després de la pausa.»]*
+*[Llig 3–4 respostes i connecta amb la pausa.]*
 
-**Transició:** «Fem una pausa de deu minuts. Després veurem què mostrar i què amagar, i cinc casos pràctics.»
+**Transició:** «Fem una pausa de deu minuts. Després, què mostrar i què amagar, i cinc casos.»
 
 ---
 
@@ -716,9 +660,9 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 ## Diapositiva 2.23 · Pausa activa (1:20 – 1:30 · 10 min)
 
-> Aprofiteu per estirar les cames, beure aigua i descansar la mirada. Ens veiem en deu minuts.
+> Estireu les cames, beveu aigua i descanseu la mirada. Ens veiem en deu minuts.
 
-*[Deixa la diapositiva amb el compte enrere. Revisa el xat per si hi ha dubtes pendents.]*
+*[Compte enrere en pantalla. Revisa el xat.]*
 
 ---
 
@@ -728,91 +672,79 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 **Objectiu:** decidir la visibilitat des del que l'alumnat necessita.
 
-> Amb categories, ítems manuals, fórmules i rúbriques descompostes, el qualificador pot tindre 20 o 30 columnes. Si ho mostreu tot, no és transparència: és sobrecàrrega. Una alumna que veu trenta columnes amb codis estranys no entén «massa»: no entén res.
+> Si qualifiqueu per criteris, PXSI I té vint criteris i l'àmbit cientificotecnològic d'ESPA en té més de quaranta. Mostrar-ho tot no és transparència: és sobrecàrrega.
 
-> La pregunta no és «puc amagar això?», sinó «què necessita veure el meu alumnat per a aprendre millor?».
-
-| ✓ Mostrar | ⊘ Amagar (només docent) |
+| ✓ Mostrar a l'alumnat | ⊘ Amagar (només docent) |
 |---|---|
-| Notes finals per competència | Ítems intermedis (PCTE_T1, PCTE_T2…) |
-| Nota de cada activitat | Fórmules i variables tècniques |
-| Ponderacions i criteris (en text) | Desglossament de rúbrica (fins al feedback) |
-| Feedback i comentaris | Notes fins acabar de corregir el grup |
-| Nota global final | Ítems d'ajust professional |
+| Nota de cada CE o RA | Ítems intermedis de càlcul |
+| Nota de cada activitat | Criteris desglossats (fins al feedback) |
+| Criteris i pesos, en text a la guia | Ítems d'ajust i de control (lliuraments, dispersió) |
+| Feedback | Notes fins acabar de corregir el grup |
+| Nota final | Variables tècniques |
 
-> Segona dimensió: el moment. Podeu amagar la nota d'una tasca fins haver corregit tot el grup i pujat el feedback. Tothom la rep alhora i, sobretot, l'alumne veu el feedback abans que la nota; si veu primer la nota, sovint ja no llig el feedback.
-
-> Amagar no vol dir opacitat. L'alumnat ha de conéixer la lògica del càlcul des del principi: documenteu-la a la guia docent o en un apartat fix del curs.
-
-*[Mostra com s'amaga un ítem. Imatge: `captures/s2-09-amagar-item.png` (pendent).]*
+> Amagar un ítem no trenca la fórmula. I amagar la nota fins haver pujat el feedback fa que l'alumnat llija primer el feedback. Però amagar no és opacitat: la lògica del càlcul ha d'estar a la programació i a la guia de la matèria o mòdul.
 
 ## Diapositiva 2.25 · Com treballarem els casos (1:36 – 1:37 · 1 min)
 
-> Treballarem cinc casos que representen situacions típiques de les EOI. Per a cada cas vos mostre les dades, teniu un minut per a interpretar-les al xat i després fem la lectura pedagògica junts. Sigueu actius.
+> Treballarem cinc casos del CEEDCV: dos d'FP, un de Batxillerat i dos d'ESPA. Dades, un minut de xat, lectura pedagògica junts.
 
-⚠ Dona sempre el minut de xat abans de la teua lectura. Construeix la interpretació a partir de les respostes. Si no n'hi ha, dona un exemple: «Jo, mirant estes dades, em pregunte…». Material complet a `casos-practics.md`.
+⚠ Material complet a `casos-practics.md`. Construeix la lectura a partir de les respostes del xat.
 
-## Diapositiva 2.26 · Cas 1 · Millora real o efecte esprint? (1:37 – 1:40 · 3 min)
+## Diapositiva 2.26 · Cas 1 · Millora real o esforç al final? AFI (1:37 – 1:40 · 3 min)
 
 **Objectiu:** distingir progrés real d'esforç concentrat al final.
 
-> L'Aigerim, B2 d'anglés, treballa a temps complet. PCTE: 4, —, 6, 8. Sembla una progressió clara. Però el salt final és de 2 punts en una sola tasca; la CTE va de 6 a 4; i no lliura quan la nota no compta directament. El 8 final és aprenentatge o esprint? I el nostre disseny ho incentiva?
+> La Laia, d'AFI, treballa a temps complet. RA4: 4, —, 6, 8. Sembla una progressió clara. Però el salt final és de dos punts en una sola tasca, el RA1 va de 6 a 4 i no lliura quan la nota no compta directament.
 
 ```
-=IF([[PCTE_FINAL]]<>"", [[PCTE_FINAL]]*0.7 + AVERAGE([[PCTE_T1]],[[PCTE_T2]])*0.3, AVERAGE([[PCTE_T1]],[[PCTE_T2]]))
+=if([[RA4_FINAL]]>0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))
 ```
 
-> Amb 70 % final i 30 % procés: 8 × 0,7 + 5 × 0,3 = 7,1. La nota canvia poc, però ja no s'incentiva l'esprint. És més just que el 100 % evolutiu? Quin missatge dona cada model?
+> Amb un 70 % per a la final i un 30 % per al procés: 7,1. Per a una alumna que treballa, quin model és més just?
 
-## Diapositiva 2.27 · Cas 2 · La paradoxa de l'alumne constant (1:40 – 1:43 · 3 min)
+## Diapositiva 2.27 · Cas 2 · L'alumne constant · PXSI I (1:40 – 1:43 · 3 min)
 
-**Objectiu:** llegir l'absència de progrés com a pregunta, no com a judici.
+**Objectiu:** llegir l'absència de progrés com a pregunta.
 
-> En Marc, C1 de francés, ho lliura tot i oscil·la entre 6 i 7 tot el curs, amb EC = 8 constant i només un 40 % de PCTO. Problema de disseny (les tasques no discriminen) o de motivació (fa el mínim)?
+> En Marc, de PXSI I, ho lliura tot i oscil·la entre 6 i 7 en totes les CE, amb un 8 constant en CE5 pels fòrums i només un 40 % de pràctiques de xarxes. Problema de disseny o de motivació? Un ítem de progrés en CE1 dona 0: és una informació concreta per a parlar amb ell.
 
-```
-=IF(AND([[PCTE_T1]]>0, [[PCTE_FINAL]]>0), ROUND([[PCTE_FINAL]]-[[PCTE_T1]], 1), 0)
-```
+⚠ Si vas tard, salta els casos 2 i 4.
 
-> Un ítem de progrés que val 0 és una informació concreta per a iniciar una conversa. Com interpretaríeu un 0?
+## Diapositiva 2.28 · Cas 3 · El grup que millora per la raó equivocada · ESPA (1:43 – 1:46 · 3 min)
 
-⚠ Si vas tard, salta els casos 2 i 4 i deixa'ls com a treball autònom.
+**Objectiu:** descobrir amb els criteris el que la nota amaga.
 
-## Diapositiva 2.28 · Cas 3 · El grup que fa bé la tasca per la raó equivocada (1:43 – 1:46 · 3 min)
-
-**Objectiu:** descobrir, amb el desglossament de rúbrica, el que la nota global amaga.
-
-> Vint alumnes de B1 d'alemany. PCTE global de 4,6 a 5,7. Però per criteris: adequació +2,9, coherència +0,3, correcció −0,6, riquesa −0,3. El grup ha après a superar el sistema, no a escriure millor.
+> Vint persones del mòdul IV fan tres informes d'experiment. La nota mitjana puja de 4,6 a 5,1. Però, per criteris: la síntesi i presentació de l'informe puja 2,9 punts; les hipòtesis quasi no es mouen; l'anàlisi de dades baixa 0,6 i la terminologia 0,3. Han après a fer informes ben presentats, no a investigar millor.
 
 ```
-=ROUND( [[PCTE_ADEQUACIO]]*0.20 + [[PCTE_COHERENCIA]]*0.35 + [[PCTE_CORRECCIO]]*0.30 + [[PCTE_RIQU]]*0.15, 1)
+=round([[CA2_2]]*0,3+[[CA2_3]]*0,35+[[CA3_4]]*0,15+[[CA4_3]]*0,2;1)
 ```
 
-> Amb pesos diferenciats, la PCTE final és 5,14. Si l'alumnat sap que coherència i correcció pesen més, canviarà d'estratègia? Seria bo? Si el qualificador reflecteix el que és lingüísticament important, estudiar per al qualificador és estudiar llengua.
+> Amb més pes per a hipòtesis i anàlisi de dades, la nota de l'informe és 4,9. Si l'alumnat ho sap, canviarà d'estratègia? Seria bo?
 
-## Diapositiva 2.29 · Cas 4 · La competència que el grup no veia (1:46 – 1:47 · 1 min)
+## Diapositiva 2.29 · Cas 4 · Cada tutor avalua diferent · ESPA (1:46 – 1:47 · 1 min)
 
 **Objectiu:** usar el qualificador per a detectar un problema de coordinació.
 
-> Quatre grups del mateix nivell. Totes les competències tenen una desviació típica entre 0,12 i 0,29; la mediació, 1,52, amb grups entre 3,9 i 7,2. No és l'alumnat: són criteris, instrucció o concepte heterogenis. Les notes de mediació no serveixen fins que no hi haja un acord docent. Si féssem ara un acord de claustre, quin seria el primer punt?
+> Quatre grups del mòdul IV amb tutors diferents. Totes les CE tenen poca dispersió entre grups, menys la CE7 —sostenibilitat, salut i economia—, amb grups entre 3,9 i 7,2. No és l'alumnat: és coordinació. Quin seria el primer punt d'un acord de departament?
 
-## Diapositiva 2.30 · Cas 5 · Quan el qualificador i la docent no coincideixen (1:47 – 1:50 · 3 min)
+## Diapositiva 2.30 · Cas 5 · El qualificador i la docent no coincideixen · AFI (1:47 – 1:50 · 3 min)
 
 **Objectiu:** debatre el lloc del judici professional.
 
-> La Joana, setze anys d'experiència. La Valentina té CTO 8,4, CTE 7,4, EC 9, però PCTE 4,0. Global 5,56, però no apta pel mínim de PCTE. La Joana sap que ha tingut una situació familiar difícil, que participa molt i que el descens és sobretot de correcció. Quatre opcions: aplicar la norma, ajust de +1, canviar el mínim per a tothom, o proposar una revisió a coordinació.
+> La Joana, docent d'FP. La Valentina té una ponderada de 6,92, però el RA5 és un 4 i la programació exigix un 5 en cada RA: la nota del mòdul és un 4. La Joana sap que ha passat un trimestre familiar molt difícil i que el descens coincidix amb eixes setmanes. Quatre opcions: aplicar la regla, un ajust de +1, baixar el mínim per a tothom o portar-ho al departament.
 
 ```
-=IF( [[PCTE_NOTA]]>=4, [[PCTE_NOTA]] + MIN([[PCTE_AJUST]], 1), [[PCTE_NOTA]] )
+=if([[RA5_NOTA]]>=4;[[RA5_NOTA]]+min([[RA5_AJUST]];1);[[RA5_NOTA]])
 ```
 
-> El qualificador hauria de permetre sempre un marge de judici professional, o ser completament automàtic?
+> El qualificador hauria de permetre un marge de judici professional?
 
-*[2–3 minuts de debat. No tanques amb «la resposta correcta»: el debat és la lliçó.]*
+*[2–3 minuts de debat. No tanques amb «la resposta correcta».]*
 
-> El qualificador competencial no substitueix el judici docent: el fa explícit, el complementa i li dona suport.
+> El qualificador no substituïx el judici docent: el fa explícit.
 
-**Transició:** «Estos casos vos donen un repertori per a llegir el vostre qualificador d'una altra manera. Ja no és un registre: és una font d'informació.»
+**Transició:** «Estos casos vos donen un repertori per a llegir el qualificador d'una altra manera.»
 
 ---
 
@@ -820,38 +752,29 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 ## Diapositiva 2.31 · La ruta per a introduir una fórmula (1:50 – 1:55 · 5 min)
 
-**Objectiu:** que sàpiguen fer-ho demà al seu curs.
-
-> Si demà voleu introduir una fórmula al vostre curs, esta és la ruta. Teniu tots els passos al material.
+**Objectiu:** que sàpiguen fer-ho demà.
 
 - *[Curs → **Qualificacions** → **Configuració del butlletí d'avaluació**.]*
-- *[Comprova que tots els ítems referenciats tenen **Número ID**. Imatges: `captures/s2-02-numero-id-activitat.png`, `captures/s2-03-numero-id-element-manual.png` (pendents).]*
-- *[**Afig → Afig un element de qualificació**: nom descriptiu («Nota final PCTE»), qualificació màxima i Número ID. Imatge: `captures/s2-04-afegir-element.png` (pendent).]*
-- *[Desa. L'element apareix sense valor.]*
-- *[Menú ⋯ de l'element → **Edita el càlcul** → escriu la fórmula començant per `=`. Imatge: `captures/s2-06-edita-calcul.png` (pendent).]*
+- *[Comprova que tots els ítems referenciats tenen **Número ID**: a l'activitat, *Paràmetres comuns del mòdul*; a l'element manual, ⋯ → *Edita*.]*
+- *[**Afig → Afig un element de qualificació**: «Nota del mòdul», qualificació màxima 10, Número ID.]*
+- *[Menú ⋯ de l'element → **Edita el càlcul** → enganxa la fórmula, començant per `=`. Imatge: `captures/s2-14-calcul-minim-ra.png` (pendent).]*
 - *[Desa i comprova el resultat a l'**Informe de l'avaluador**.]*
 
-> Si veieu un error o un valor estrany, reviseu els tres errors habituals: un ID mal escrit, el signe igual oblidat o claudàtors simples en lloc de dobles. El més freqüent és el primer: una majúscula, un espai en lloc d'un guió baix. No escriviu l'ID a mà: copieu-lo del camp Número ID i enganxeu-lo.
+> Si dona error: copieu l'ID del camp Número ID en lloc d'escriure'l, comproveu el signe igual, els claudàtors dobles i el punt i coma.
 
-⚠ El guió original diu que el càlcul es tria a «Tipus d'agregació: Càlcul». Al formulari habitual de Moodle s'escriu des d'*Edita el càlcul*. Verifica els noms exactes a Aules EaD.
+## Diapositiva 2.32 · Exercicis per a casa (1:55 – 1:58 · 3 min)
 
-## Diapositiva 2.32 · Tres exercicis per a casa (1:55 – 1:58 · 3 min)
+> Teniu cinc exercicis al material, amb solucions: una CE a partir dels criteris, la millor de tres pràctiques, el mínim per RA, la compensació amb llindar i el percentatge de lliuraments. I un sisé: trobar l'error.
 
-**Objectiu:** deixar pràctica autònoma amb solució.
-
-> No els fem ara; els teniu al material amb les solucions. Un: la millor de tres tasques, amb MAX. Dos: el requisit mínim, i la versió suau. Tres: comprensió ponderada amb CTO al 70 % i CTE al 30 %; comproveu que els pesos sumen 1.
-
-*[Mostra `exercicis.md`, Exercicis de fórmules.]*
+*[Mostra `exercicis.md`.]*
 
 ## Diapositiva 2.33 · Tres idees i encàrrec final (1:58 – 2:00 · 2 min)
 
-**Objectiu:** tancar amb les idees clau i la tasca de la sessió de tancament.
+**Objectiu:** tancar amb les idees clau.
 
-> Si de hui vos quedeu només amb tres coses, ja haurà valgut la pena. **Una:** automatitzar és fer explícites les decisions pedagògiques; ho feu en nom del judici docent, no en lloc d'ell. **Dos:** el qualificador és una eina d'anàlisi: vos diu on cal suport, quan intervenir i on ajustar la vostra pràctica. **Tres:** la visibilitat és una decisió pedagògica: mostreu el que ajuda a aprendre, amagueu el sistema intern i documenteu sempre la lògica a la guia docent.
+> **Una:** automatitzar és fer explícites les decisions pedagògiques. **Dos:** el qualificador és una eina d'anàlisi, i al CEEDCV la primera alarma que ha de detectar és l'abandó. **Tres:** la visibilitat és una decisió pedagògica: mostreu les CE o els RA, amagueu el càlcul i documenteu sempre la lògica a la programació.
 
-> A la sessió de tancament vos demanarem que presenteu el qualificador que heu dissenyat. No cal que siga perfecte ni sofisticat: cal que siga coherent, que reflectisca una decisió pedagògica clara i que sapigueu explicar per què heu triat cada opció.
-
-> El fòrum està obert i respondré en 24 hores. No tingueu vergonya de preguntar. Moltes gràcies per la participació i per la qualitat de les respostes. Bon treball.
+> A la sessió de tancament presentareu el qualificador que heu dissenyat per a una matèria o mòdul vostre. No cal que siga perfecte: ha de ser coherent, reflectir una decisió clara i que sapigueu explicar-la. Moltes gràcies.
 
 ---
 
@@ -859,26 +782,21 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 | Pregunta | Resposta |
 |---|---|
-| La fórmula em dona error. Què he fet malament? | Per ordre de freqüència: l'ID no coincideix exactament; falta el `=`; claudàtors simples. Copieu l'ID i enganxeu-lo. |
-| Puc fer fórmules sense IDs? | No. Primer els ítems amb ID; després l'ítem calculat. |
-| Puc canviar l'ID d'un ítem? | El guió diu que no; a Moodle normalment sí. **Verifica-ho** abans de respondre. |
-| Si amague un ítem, la fórmula funciona? | Sí. Amagar només afecta la visibilitat per a l'alumnat. |
-| Funcionen amb qualsevol activitat? | Sí, si té nota numèrica i Número ID. Compte amb els ítems sense qualificar. |
-| He de canviar totes les fórmules alhora? | No. Comenceu per una categoria (PCTE o CTE), proveu-la un trimestre i amplieu. |
-| Com ho explique a l'alumnat? | La lògica, no la fórmula: «La nota de producció escrita serà la de la tasca final integradora, si la lliureu; si no, la mitjana de les dues tasques del curs, perquè la final mostra millor el vostre nivell.» |
-| I si em reclamen la nota? | Guia docent amb criteris + fórmula + resultat. Un procés documentat i reproduïble. |
-| I si la nota em sembla injusta? | Ajust professional documentat. Si passa sovint, la fórmula no reflecteix la vostra concepció: repenseu-la. |
-| Es pot obligar el professorat a fer el canvi? | El canvi només funciona quan el docent el fa propi: formació, suport i acord de claustre. |
-| I si canvia el docent del curs? | Per això cal documentar el disseny a la guia docent. |
-| Puc usar fórmules per a altres coses? | Sí: indicadors (apte / cal revisió), consistència de lliuraments, predicció a mig curs. A Aules només retornen números. |
+| La fórmula em dona error | ID diferent, falta el `=` o claudàtors simples; o separació amb comes en lloc de `;` |
+| He de crear un ítem per a cada criteri? | No sempre. Comenceu per la CE o el RA que més dubtes vos genera |
+| En FP es pot aprovar un mòdul amb un RA no superat? | Depén de la normativa d'avaluació i de la programació; el qualificador només aplica la regla que hi hàgeu fixat |
+| Els pesos han de ser els del material? | No. Són exemples. Valen els de la programació |
+| Si amague un ítem, la fórmula funciona? | Sí |
+| Com ho explique a l'alumnat? | La lògica, no la fórmula, a la guia: «La nota del mòdul és la mitjana ponderada dels cinc resultats d'aprenentatge; per a aprovar cal superar-los tots» |
+| I si em reclamen la nota? | Programació amb els criteris + fórmula + resultat: un procés documentat i reproduïble |
+| I si la nota em sembla injusta? | Ajust professional documentat; si passa sovint, la fórmula no reflecteix la vostra concepció |
 
 ## Annex · Situacions imprevistes
 
 | Situació | Què fer |
 |---|---|
-| Silenci al xat (> 60 s) | Reformula més concret («una sola paraula») o dona un exemple propi |
-| Pregunta molt tècnica | Màxim 2 min; «anota-la i continuem al fòrum» |
-| Participant que «enfonsa» la proposta | «Entenc la preocupació. El canvi és gradual: hui estem al primer pas» |
-| Falla la demo | No més de 2 min; continua amb la teoria i penja la demo gravada |
-| Vas ràpid | No avances de bloc: aprofundeix, obri preguntes o afig un cas |
+| Silenci al xat (> 60 s) | Reformula més concret o dona un exemple propi |
+| Pregunta molt tècnica o normativa | Màxim 2 min; continua al fòrum |
+| «Al meu departament ho fem d'una altra manera» | Perfecte: el taller ensenya a traduir al qualificador el que digueu vosaltres |
+| Falla la demo | No més de 2 min; continua amb la teoria |
 | Vas tard (> 5 min al final del Bloc B) | Al Bloc D, només casos 1, 3 i 5 |

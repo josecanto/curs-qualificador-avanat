@@ -1,67 +1,74 @@
-# Taller en línia: el qualificador avançat d'Aules a les EOI
+# Taller en línia: el qualificador avançat d'Aules al CEEDCV
 
-![Portada del taller](captures/00-portada-taller.png)
+> **Versió CEEDCV** (branca `claude/ceedcv`). Adaptació del taller *Qualificador avançat en les EOI* per al professorat del **Centre Específic d'Educació a Distància de la Comunitat Valenciana**. Els exemples són de tres ensenyaments del centre:
+>
+> - **Batxillerat** · *Programació, Xarxes i Sistemes Informàtics I* (competències específiques i criteris d'avaluació).
+> - **FP · CFGS Administració i Finances** · mòdul *Gestió de la documentació jurídica i empresarial* (resultats d'aprenentatge i criteris d'avaluació).
+> - **ESPA** · *Àmbit cientificotecnològic*, mòdul IV (competències específiques i criteris del nivell II).
 
-**Durada:** 12 hores · **Format:** taller en línia (sessions síncrones de 2 hores per Teams + treball autònom a Aules)
-**Dates:** del 15 al 26 d'abril (curs 2025-2026) · **Organitza:** CEFIRE de Llengües i Internacionalització
+**Durada proposada:** 12 hores · **Format:** taller en línia (sessions síncrones de 2 hores per Teams + treball autònom a Aules)
 **Plataforma:** Aules de la GVA, sabor *Educació a Distància*
-**Públic:** professorat d'EOI a distància que ja ha fet el mòdul **6 · Qualificador bàsic** (sap crear activitats, configurar-ne la qualificació, crear categories i triar l'agregació).
+**Públic:** professorat del CEEDCV que ja sap crear activitats qualificables, categories i agregacions al qualificador (nivell del *Qualificador bàsic*).
 
-Aquest taller és el **mòdul 11** de l'itinerari formatiu per al professorat d'EOI a distància.
-
-![Itinerari formatiu per al professorat d'EOI a distància](captures/00-itinerari-formatiu.png)
+> ⚠ **Pendent de concretar:** dates, modalitat de reconeixement de la formació i distribució exacta d'hores. La portada i l'itinerari gràfic de la versió EOI (`captures/00-*.png`) no s'usen en esta versió: cal un disseny nou amb la identitat del CEEDCV.
 
 ## Objectius d'aprenentatge
 
 En acabar el taller, les persones participants sabran:
 
-1. **Analitzar críticament** un qualificador real i detectar-hi els problemes pedagògics (organització per unitats, mitjanes, compensació de competències, poca llegibilitat per a l'alumnat).
-2. **Organitzar el qualificador per competències** (CTO, CTE, PCTO, PCTE, Mediació) en lloc de per tasques o unitats.
-3. **Triar i justificar un model de càlcul** (acumulatiu, evolutiu o de suficiència) i traduir-lo a una **fórmula** d'Aules amb una **nomenclatura d'IDs** coherent.
-4. **Usar ítems manuals i condicions avançades**: descompondre rúbriques, registrar el progrés, compensació amb llindar i requisits mínims.
-5. **Llegir el qualificador com a docent**: reconéixer patrons d'alarma (estabilitat sense millora, descens i abandó, descompensació) i decidir-ne la intervenció.
-6. **Decidir què es mostra i què s'amaga** a l'alumnat (ocultació estratègica) i documentar la lògica del càlcul a la guia docent.
+1. **Analitzar críticament** un qualificador real i detectar-hi problemes pedagògics: organització per unitats o per tasques, mitjanes que penalitzen el progrés, compensació entre competències o resultats d'aprenentatge, notes que l'alumnat no sap interpretar.
+2. **Organitzar el qualificador pels referents d'avaluació** de cada ensenyament: **competències específiques i criteris** (ESO, ESPA i Batxillerat) o **resultats d'aprenentatge i criteris** (FP).
+3. **Triar i justificar un model de càlcul** (acumulatiu, evolutiu o de suficiència) i traduir-lo a una **fórmula** d'Aules amb una **nomenclatura d'IDs** coherent (`CE1`, `CA1_3`, `RA4_E`…).
+4. **Usar ítems manuals i condicions**: qualificar per criteris, ponderar competències o RA, exigir mínims per RA, registrar el progrés i el lliurament.
+5. **Llegir el qualificador com a docent**: reconéixer patrons d'alarma, especialment l'**abandó**, molt present en l'alumnat adult a distància.
+6. **Decidir què es mostra i què s'amaga** a l'alumnat i documentar la lògica del càlcul a la programació i a la guia de la matèria o mòdul.
 
 ## Estructura del taller (12 h)
 
 | Setmana | Moment | Durada | Contingut |
 |---|---|---|---|
-| 1 | **Sessió síncrona 1** · Repensar el qualificador | 2 h | Diagnòstic, conflicte cognitiu (la mitjana), marc competencial, anàlisi d'un qualificador mal dissenyat |
+| 1 | **Sessió síncrona 1** · Repensar el qualificador | 2 h | Diagnòstic, conflicte cognitiu (la mitjana), marc d'avaluació per competències i per RA, anàlisi d'un qualificador mal dissenyat |
 | 1 | Treball en línia 1 | ≈ 3 h | Analitzar el qualificador propi amb la plantilla d'anàlisi |
-| 2 | **Sessió síncrona 2** · Automatització, anàlisi i fórmules | 2 h | Models de càlcul, IDs, ítems manuals, condicions, patrons, ocultació, casos pràctics |
-| 2 | Treball en línia 2 | ≈ 3 h | Exercicis de fórmules i disseny del qualificador competencial propi |
+| 2 | **Sessió síncrona 2** · Automatització, anàlisi i fórmules | 2 h | Models de càlcul, IDs, qualificació per criteris, condicions, patrons, ocultació, casos pràctics |
+| 2 | Treball en línia 2 | ≈ 3 h | Exercicis de fórmules i disseny del qualificador propi |
 | 3 | **Sessió de tancament** | 2 h | Presentació dels qualificadors dissenyats *(pendent de desenvolupar)* |
 
-> ⚠ La distribució d'hores del treball en línia i la data de cada sessió no apareixen als materials originals: **cal confirmar-les** amb la fitxa oficial del CEFIRE.
+## Els tres ensenyaments d'exemple
+
+| Ensenyament | Referents d'avaluació | Al qualificador | Fitxa normativa |
+|---|---|---|---|
+| Batxillerat · PXSI I | 5 competències específiques · 20 criteris | Categories `CE1`–`CE5`, ítems `CA1_1`… | [`normativa/pxsi-1-batxillerat.md`](normativa/pxsi-1-batxillerat.md) |
+| FP · AFI · GDJE (0647) | 5 resultats d'aprenentatge · criteris a)–k) | Categories `RA1`–`RA5`, ítems `RA4_E`… | [`normativa/afi-gestio-documentacio-juridica.md`](normativa/afi-gestio-documentacio-juridica.md) |
+| ESPA · ACT mòdul IV | 11 competències específiques · criteris del nivell II | Categories `CE1`–`CE11`, ítems `CA2_3`… | [`normativa/espa-act-nivell-2.md`](normativa/espa-act-nivell-2.md) |
 
 ## Contingut d'aquest repositori
 
 | Fitxer | Per a què serveix |
 |---|---|
-| [`guio-formador.md`](guio-formador.md) | Pla minut a minut de les dues sessions, preparació, blocs i problemes habituals |
+| [`guio-formador.md`](guio-formador.md) | Pla minut a minut de les dues sessions, preparació, blocs, problemes habituals i annex de fórmules |
 | [`text-formador.md`](text-formador.md) | Text per a dir, diapositiva per diapositiva, de les dues sessions |
-| [`text-formador.html`](text-formador.html) | El mateix text en format web navegable (índex lateral, mode «només text parlat», llistes de comprovació) |
+| [`text-formador.html`](text-formador.html) | El mateix text en format web navegable |
 | [`exercicis.md`](exercicis.md) | Activitats de les sessions, treball en línia i exercicis de fórmules amb solucions |
-| [`casos-practics.md`](casos-practics.md) | Els cinc casos pràctics elaborats del Bloc D (anàlisi longitudinal i fórmules) |
-| [`captures.md`](captures.md) | Llista de captures d'Aules: fetes i pendents, amb ruta i què destacar |
-| [`fitxa-resum.md`](fitxa-resum.md) | Fitxa d'una pàgina per a repartir en acabar (fórmules, IDs, patrons) |
-| [`bibliografia.md`](bibliografia.md) | Dossier bibliogràfic «Formació a distància del professorat d'idiomes» (CEFIRE, 23/09/2025) |
-| `captures/` | Imatges del taller (noms fixats a `captures.md`) |
-| [`aula/`](aula/index.html) | **Materials HTML per a l'alumnat**: portada, Sessió 1, Sessió 2, guia de fórmules, quadern de pràctiques, casos pràctics, treball en línia (plantilles per a omplir) i fitxa resum. Cada pàgina és autònoma i es pot pujar a Aules |
+| [`casos-practics.md`](casos-practics.md) | Cinc casos pràctics del Bloc D amb alumnat de PXSI I, AFI i ESPA |
+| [`fitxa-resum.md`](fitxa-resum.md) | Fitxa d'una pàgina per a repartir en acabar |
+| [`normativa/`](normativa/) | Competències, resultats d'aprenentatge i criteris literals dels tres ensenyaments, amb la font |
+| [`captures.md`](captures.md) | Llista de captures d'Aules: fetes i pendents |
+| [`bibliografia.md`](bibliografia.md) | Dossier bibliogràfic sobre formació a distància (CEFIRE, 23/09/2025) |
+| [`aula/`](aula/index.html) | **Materials HTML per a l'alumnat del taller**: portada, Sessió 1, Sessió 2, guia de fórmules, quadern de pràctiques, casos pràctics, treball en línia i fitxa resum |
 | `eines/md2html.py` | Regenera `text-formador.html` a partir de `text-formador.md` |
 | `eines/genera-aula.py` | Regenera `aula/*.html` a partir de `aula/src/*.md` (cal `pip install markdown`) |
-| `eines/prova-formules/` | Executa les fórmules de l'Annex A amb el motor de càlcul de Moodle i valors de prova |
+| `eines/prova-formules/` | Executa les fórmules amb el motor de càlcul de Moodle (`formules.json` genèriques, `formules-ceedcv.json` d'esta versió) |
 
 ## Abans de començar: coses que cal fer i verificar
 
-1. **Prepara un curs de proves** a Aules EaD amb el qualificador «mal dissenyat» de la Sessió 1 i una còpia de seguretat per a restaurar-lo (vegeu `guio-formador.md`, secció 2).
-2. **Fórmules per a Aules.** Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes), i això no funciona tal qual al qualificador de Moodle. L'**Annex A de `guio-formador.md`** dona cada fórmula en sintaxi d'Aules (separador `;`, coma decimal), amb `if(…;…;…)` i `and(…)` per a les condicions. Totes s'han executat amb el motor real de Moodle 3.9, 4.1 i 4.5 (`eines/prova-formules/`). Proveu-ne almenys una a la vostra instància d'Aules.
-3. **Fes les captures pendents** seguint `captures.md` i marca-les amb ✅.
-4. Contrasta els noms de menús amb la terminologia d'Aules EaD fixada al curs bàsic: *Configuració del butlletí d'avaluació*, *Informe de l'avaluador*, *Informe d'usuari*, *Afig*, *Mode d'edició*.
+1. **Prepareu un curs de proves** a Aules EaD amb un qualificador «per unitats» per a la Sessió 1 i un altre organitzat per CE o RA per a la Sessió 2 (vegeu `guio-formador.md`, secció 2).
+2. **Fórmules.** Totes les fórmules del material s'han executat amb el motor de Moodle 3.9, 4.1 i 4.5. Proveu-ne almenys una a la vostra instància d'Aules (`if(…;…;…)`, separador `;`).
+3. **Normativa.** Cotejeu els textos de `normativa/` amb les fonts oficials abans d'usar-los en una programació: el Decret 108/2022 està modificat pel Decret 66/2024, i el text del mòdul d'AFI prové d'una programació que reproduïx el RD 1584/2011.
+4. **Pesos i mínims.** Els percentatges de les CE i els RA, i la regla de «cada RA ha d'arribar a 5», són **exemples didàctics**: el que val és el que fixe la programació del departament.
+5. Feu les captures pendents de `captures.md`.
 
 ## Pròxims passos possibles
 
-- Desenvolupar el guió de la **sessió de tancament** (presentació i coavaluació dels qualificadors).
-- Convertir el guió en **diapositives** amb les captures incrustades.
-- Preparar la **plantilla d'anàlisi** del treball en línia 1 com a qüestionari o tasca d'Aules.
-- Fer un **curs plantilla** a Aules amb el qualificador competencial complet per a restaurar.
+- Desenvolupar el guió de la **sessió de tancament**.
+- Dissenyar la **portada** del taller amb la identitat del CEEDCV.
+- Preparar un **curs plantilla** per ensenyament (Batxillerat, FP, ESPA) amb el qualificador muntat per a restaurar.
