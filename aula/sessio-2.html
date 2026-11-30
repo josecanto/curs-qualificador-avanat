@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automatització, anàlisi i fórmules</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Materials de l'alumnat · mateix sistema visual que text-formador.html */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --fg:#1B2438; --muted:#55607A; --line:#D8DEE5;
+  --accent:#17706B; --accent-soft:#E1F0EE; --warn:#A5461A; --warn-soft:#FBEBE2;
+  --info:#0F5A8A; --info-soft:#E3EEF7; --act:#7A4EA3; --act-soft:#F0E9F7;
+  --say-bg:#F0F6F5; --chip:#E7EBF1;
+  --head:'DM Sans',Arial,sans-serif; --body:'Nunito Sans',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--head);text-wrap:balance;line-height:1.15;margin:0}
+img{max-width:100%;height:auto}
+
+/* Capçalera i navegació entre materials */
+.topbar{max-width:1080px;margin:0 auto;padding:18px 0 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-right:auto}
+.brand b{color:var(--accent)}
+nav.mats{max-width:1080px;margin:0 auto 8px;display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+nav.mats a{flex:none;font-size:15px;font-weight:700;text-decoration:none;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav.mats a:hover{border-color:var(--accent)}
+nav.mats a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,.btn{font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{max-width:1080px;margin:0 auto;min-width:0}
+.hero{padding:22px 0 18px}
+.hero .kicker{font-family:var(--head);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.hero .lead{font-size:20px;max-width:64ch;color:var(--muted);margin:0}
+.banner{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;margin:0 0 22px}
+
+/* Seccions com a targetes */
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,3vw,32px);margin:0 0 22px;scroll-margin-top:12px}
+section.card>h2{font-size:clamp(23px,2.8vw,29px);margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+section.card>h2 .num{flex:none;font-size:15px;color:var(--accent);letter-spacing:.06em}
+section.card h3{font-size:20px;margin:22px 0 8px}
+section.card h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+section.card>:last-child{margin-bottom:0}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 5px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+/* Requadres */
+blockquote{margin:0 0 14px;border-radius:10px;padding:14px 18px;background:var(--chip);border-left:5px solid var(--muted)}
+blockquote p:last-child{margin-bottom:0}
+blockquote.idea{background:var(--say-bg);border-left-color:var(--accent)}
+blockquote.idea p{font-size:19px}
+blockquote.atencio{background:var(--warn-soft);border-left-color:var(--warn)}
+blockquote.activitat{background:var(--act-soft);border-left-color:var(--act)}
+blockquote.debat{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.debat strong:first-child{color:var(--info)}
+blockquote.dada{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.frase{background:transparent;border-left-color:var(--accent);font-family:var(--head);font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.3}
+
+/* Taules i codi */
+.tw{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td{font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--chip);border-radius:10px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;font-size:15px;white-space:pre-wrap;word-break:break-word}
+pre .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+/* Plegables (solucions, lectura pedagògica) */
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:0 0 14px;background:var(--surface)}
+details>summary{cursor:pointer;font-family:var(--head);font-weight:700;padding:12px 0;color:var(--accent);list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>:last-child{margin-bottom:14px}
+
+/* Graella de materials a la portada */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0 0 6px}
+.grid a{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid a:hover{border-color:var(--accent)}
+.grid a b{display:block;font-family:var(--head);font-size:19px;color:var(--accent);margin-bottom:4px}
+.grid a span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+
+/* Formulari del treball en línia */
+p.q{margin:16px 0 6px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:16px}
+.opts input{accent-color:var(--accent);width:18px;height:18px}
+.saved{font-size:14px;color:var(--muted)}
+
+/* Peu i navegació anterior/següent */
+.pager{max-width:1080px;margin:28px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--fg)}
+.pager a small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.pager a b{font-family:var(--head);color:var(--accent)}
+.pager a.next{text-align:right}
+footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px}
+
+@media (max-width:640px){body{font-size:17px}.hero .lead{font-size:18px}}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt;padding:0}
+  .topbar,nav.mats,.tools,.pager,pre .copy,.noprint{display:none!important}
+  section.card{border:0;padding:0;margin:0 0 14pt;break-inside:auto}
+  section.card>h2{break-after:avoid}
+  blockquote,table,pre,details{break-inside:avoid}
+  details{border:0;padding:0}
+  details>summary{color:#000}
+  a{color:#000;text-decoration:none}
+  textarea{border:1px solid #999;min-height:120px;background:#fff}
+  /* Fitxa resum: dues columnes, compacta */
+  body.fitxa{font-size:8.6pt;line-height:1.35}
+  body.fitxa .hero{padding:0 0 4pt}
+  body.fitxa .hero h1{font-size:18pt;margin:0 0 2pt}
+  body.fitxa .hero .lead,body.fitxa .hero .kicker,body.fitxa footer.end{display:none}
+  body.fitxa main{columns:2;column-gap:8mm}
+  body.fitxa section.card{break-inside:avoid;margin:0 0 7pt}
+  body.fitxa section.card>h2{font-size:11.5pt;margin:0 0 3pt}
+  body.fitxa table{font-size:8pt;min-width:0}
+  body.fitxa th,body.fitxa td{padding:2pt 4pt}
+  body.fitxa th{font-size:7pt}
+  body.fitxa code{font-size:7.6pt;padding:0 2pt}
+  body.fitxa blockquote{padding:5pt 8pt;margin:0 0 4pt}
+  body.fitxa blockquote.idea p{font-size:9pt}
+  body.fitxa p,body.fitxa ul,body.fitxa ol{margin:0 0 4pt}
+  body.fitxa li{margin:0 0 1pt}
+}
+</style>
+</head>
+<body class="">
+<header class="topbar">
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · EOI</a>
+  <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
+</header>
+<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html" aria-current="page">Sessió 2</a><a href="formules.html">Guia de fórmules</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
+<main>
+<header class="hero">
+  <p class="kicker">Setmana 2 · Sessió síncrona</p>
+  <h1>Automatització, anàlisi i fórmules</h1>
+  <p class="lead">Partim de decisions pedagògiques explícites i construïm el sistema que les aplica. Després aprenem a llegir el que el qualificador ens diu de l&#x27;alumnat.</p>
+</header>
+<section class="card" id="1-automatitzar-es-fer-explicites-les-decisions"><h2><span class="num">1</span>Automatitzar és fer explícites les decisions</h2>
+<p>En Carles, alumne de B1 d'anglés, ha fet tres tasques de producció escrita:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tasca</th>
+<th>Contingut</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PCTE_T1</code></td>
+<td>Carta de presentació (setmana 2)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>PCTE_T2</code></td>
+<td>Ressenya d'un film (setmana 6)</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>PCTE_T3</code></td>
+<td>Tasca integradora final (setmana 11)</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="activitat">
+<p>✋ <strong>Quina nota li donaríeu en producció escrita, i per què?</strong> No cal una xifra exacta: doneu una lògica.</p>
+</blockquote>
+<p>Hi ha tres respostes defensables:</p>
+<ul>
+<li><strong>«Un 8, és el seu nivell actual»</strong>: l'última evidència és la més representativa.</li>
+<li><strong>«Un 6, la mitjana»</strong>: totes les evidències compten igual i es premia la constància.</li>
+<li><strong>«Depén de com ho hages dissenyat»</strong>: sense un model triat, no es pot respondre.</li>
+</ul>
+<blockquote class="idea">
+<p>💡 <strong>Si no decidim, el sistema decideix per nosaltres.</strong> Aules, per defecte, fa la mitjana. Fer la mitjana també és una decisió: no és neutre. En Carles tindria un 6, encara que el seu nivell actual siga un 8.</p>
+</blockquote>
+<p><strong>Automatitzar</strong> vol dir prendre la decisió una sola vegada, en dissenyar el qualificador, i escriure-la com una regla que s'aplica a tot l'alumnat. Té tres virtuts:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Virtut</th>
+<th>Què vol dir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coherència</strong></td>
+<td>La mateixa regla per a tothom</td>
+</tr>
+<tr>
+<td><strong>Equitat</strong></td>
+<td>La regla és visible i justificable davant una reclamació</td>
+</tr>
+<tr>
+<td><strong>Transparència</strong></td>
+<td>Es documenta a la guia docent i l'alumnat la coneix des del principi</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="frase">
+<p>«Automatitzar no elimina el judici docent: el fa explícit.»</p>
+</blockquote>
+</section>
+<section class="card" id="2-tres-models-de-calcul"><h2><span class="num">2</span>Tres models de càlcul</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Lògica</th>
+<th>En Carles (4 · 6 · 8)</th>
+<th>Risc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acumulatiu</strong></td>
+<td>Totes les evidències valen igual</td>
+<td>6</td>
+<td>Amaga el progrés</td>
+</tr>
+<tr>
+<td><strong>Evolutiu</strong></td>
+<td>L'última evidència és el nivell actual</td>
+<td>8</td>
+<td>Premia qui només treballa al final</td>
+</tr>
+<tr>
+<td><strong>Suficiència</strong></td>
+<td>La tasca final, si abans hi ha un mínim</td>
+<td>8</td>
+<td>Cal fixar bé el mínim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Acumulatiu</strong></p>
+<pre><code>=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])
+</code></pre>
+<p><strong>Evolutiu</strong>: si la tasca final té nota, val la final; si no, la anterior.</p>
+<pre><code>=if([[PCTE_T3]]&gt;0;[[PCTE_T3]];[[PCTE_T2]])
+</code></pre>
+<p><strong>Suficiència</strong>: la final, però només si la mitjana de les anteriors arriba a 5.</p>
+<pre><code>=if(average([[PCTE_T1]];[[PCTE_T2]])&gt;=5;[[PCTE_T3]];[[PCTE_T2]])
+</code></pre>
+<blockquote class="idea">
+<p>💡 La pregunta no és quina fórmula és millor, sinó <strong>quin model reflecteix la vostra concepció de l'avaluació</strong>. Un cop decidit, comuniqueu-lo a l'alumnat abans de començar el curs.</p>
+</blockquote>
+<h3>Un exemple complet: «prioritza l'última evidència»</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ID a Aules</th>
+<th>Tasca</th>
+<th>Quan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PCTE_T1</code></td>
+<td>Carta de presentació personal</td>
+<td>Setmana 3</td>
+</tr>
+<tr>
+<td><code>PCTE_T2</code></td>
+<td>Ressenya d'un esdeveniment cultural</td>
+<td>Setmana 7</td>
+</tr>
+<tr>
+<td><code>PCTE_FINAL</code></td>
+<td>Dossier integrador (3 textos)</td>
+<td>Setmana 12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>En llengua natural:</strong> si ha presentat la tasca final, és la que representa el seu nivell; si no, fem la mitjana de les dues primeres.</p>
+<pre><code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))
+</code></pre>
+</section>
+<section class="card" id="3-els-numeros-id"><h2><span class="num">3</span>Els Números ID</h2>
+<p>Cada ítem que apareix en una fórmula necessita un <strong>Número ID</strong>, que s'escriu entre claudàtors dobles: <code>[[PCTE_T1]]</code>. Sense ID, la fórmula no funciona.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>❌ Eviteu</th>
+<th>✓ Recomanat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tarea 1</code> (espais, minúscules, accents)</td>
+<td><code>PCTE_T1</code></td>
+</tr>
+<tr>
+<td><code>PCTE Tarea 1</code> (espai al mig)</td>
+<td><code>PCTE_T1</code></td>
+</tr>
+<tr>
+<td><code>T1</code> i <code>TAREA2</code> (abreviatures mixtes)</td>
+<td><code>T1</code> i <code>T2</code></td>
+</tr>
+<tr>
+<td><code>[PCTE_T1]</code> (claudàtors a l'ID)</td>
+<td><code>PCTE_T1</code> (claudàtors només a la fórmula)</td>
+</tr>
+<tr>
+<td><code>PCTE-T1</code> (guió normal)</td>
+<td><code>PCTE_T1</code> (guió baix)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="atencio">
+<p>⚠ <strong>Dissenyeu la nomenclatura en paper abans de crear els ítems.</strong> Patró recomanat: <code>COMPETENCIA_TASCA</code> (<code>CTO_T1</code>, <code>PCTE_FINAL</code>, <code>MED_T2</code>). Quan una fórmula té cinc o sis referències, llegir-la depén d'això.</p>
+</blockquote>
+</section>
+<section class="card" id="4-items-manuals"><h2><span class="num">4</span>Ítems manuals</h2>
+<p>Un <strong>ítem manual</strong> és una columna del qualificador que no està vinculada a cap activitat. La creeu directament, amb nom, Número ID i qualificació màxima, i la ompliu a mà o amb una fórmula. Resolen un problema real: <strong>una activitat pot avaluar diverses competències</strong>, però Aules només li dona una nota.</p>
+<h3>Ús 1 · Descompondre una rúbrica</h3>
+<p>En lloc d'una nota global per a una redacció, tres ítems: <code>PCTE_COHERENCIA</code>, <code>PCTE_CORRECCIO</code> i <code>PCTE_ADEQUACIO</code>. El feedback és més precís i podeu seguir l'evolució de cada criteri al llarg del curs.</p>
+<h3>Ús 2 · Registrar el progrés</h3>
+<pre><code>=if(and([[PCTE_T1]]&gt;0;[[PCTE_FINAL]]&gt;0);round([[PCTE_FINAL]]-[[PCTE_T1]];1);0)
+</code></pre>
+<p>De 4 a 7 dona 3; de 6 a 6 dona 0. Tingueu en compte que no és just amb qui ja partia d'una nota alta, i que un progrés negatiu queda en 0 si la qualificació mínima de l'ítem és 0.</p>
+<h3>Ús 3 · Ajust professional justificat</h3>
+<p>Un ítem <code>AJUST_DOCENT</code> que permet sumar fins a un punt en casos excepcionals.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Risc</th>
+<th>Com gestionar-lo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subjectivitat</td>
+<td>Criteris d'ús escrits</td>
+</tr>
+<tr>
+<td>Inconsistència dins del grup</td>
+<td>Els mateixos criteris per a tothom</td>
+</tr>
+<tr>
+<td>Difícil de justificar</td>
+<td>Només en casos excepcionals</td>
+</tr>
+<tr>
+<td>Tracte desigual</td>
+<td>Visible al qualificador, no amagat</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="card" id="5-condicions-compensacio-i-minims"><h2><span class="num">5</span>Condicions: compensació i mínims</h2>
+<h3>Compensació amb llindar</h3>
+<blockquote>
+<p><strong>Criteri:</strong> si té almenys un 4 en CTO i en CTE, la nota de comprensió és la mitjana. Si alguna és inferior a 4, la nota és la més baixa.</p>
+</blockquote>
+<pre><code>=if(and([[CTO]]&gt;=4;[[CTE]]&gt;=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Alumne</th>
+<th>CTO</th>
+<th>CTE</th>
+<th>Resultat</th>
+<th>Per què</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anna</td>
+<td>7</td>
+<td>6</td>
+<td>6,5</td>
+<td>Totes dues ≥ 4 → mitjana</td>
+</tr>
+<tr>
+<td>Berta</td>
+<td>8</td>
+<td>3</td>
+<td>3</td>
+<td>CTE &lt; 4 → la més baixa</td>
+</tr>
+<tr>
+<td>Carla</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>Totes dues ≥ 4 → mitjana</td>
+</tr>
+<tr>
+<td>David</td>
+<td>9</td>
+<td>2</td>
+<td>2</td>
+<td>Amb la mitjana tindria un 5,5 i aprovaria</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Requisit mínim</h3>
+<blockquote>
+<p><strong>Criteri:</strong> si no arriba al 5 en producció escrita, la nota de PCTE és 0.</p>
+</blockquote>
+<pre><code>=if([[PCTE]]&gt;=5;[[PCTE]];0)
+</code></pre>
+<p>Versió més suau, que divideix la nota entre dos:</p>
+<pre><code>=if([[PCTE]]&gt;=5;[[PCTE]];[[PCTE]]/2)
+</code></pre>
+<blockquote class="idea">
+<p>💡 <strong>Primer en llengua natural, després en fórmula.</strong> Si no sabeu explicar en un paràgraf què fa la vostra fórmula, probablement no reflecteix cap decisió real.</p>
+</blockquote>
+</section>
+<section class="card" id="6-llegir-el-qualificador-com-a-docent"><h2><span class="num">6</span>Llegir el qualificador com a docent</h2>
+<p>La qualitat pedagògica no la donen les fórmules sofisticades, sinó <strong>la vostra capacitat d'interpretar les dades</strong>.</p>
+<h3>El cas de la Sara (febrer)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>CTO</th>
+<th>CTE</th>
+<th>PCTE</th>
+<th>MED</th>
+<th>Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>3</td>
+<td>7</td>
+<td>6</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lectura superficial</th>
+<th>Lectura pedagògica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mitjana de 6: va bé</td>
+<td>Dèficit molt marcat en CTE</td>
+</tr>
+<tr>
+<td>No cal intervenir</td>
+<td>La diferència CTO 8 / CTE 3 és anòmala</td>
+</tr>
+<tr>
+<td>Següent alumne</td>
+<td>Problema específic: tipus de text, velocitat lectora, vocabulari, estratègies</td>
+</tr>
+</tbody>
+</table></div>
+<p>Intervenir al febrer és molt més eficaç que al maig.</p>
+<h3>Dos informes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Informe</th>
+<th>Qui el veu</th>
+<th>Per a què serveix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Informe d'usuari</strong></td>
+<td>L'alumne</td>
+<td>Veure en quina competència està fort o fluix: autoregulació</td>
+</tr>
+<tr>
+<td><strong>Informe de l'avaluador</strong></td>
+<td>Vosaltres</td>
+<td>Veure tot el grup i detectar tendències: si tot el grup falla en mediació, cal revisar el disseny del curs</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tres patrons d'alarma</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Patró</th>
+<th>Exemple</th>
+<th>Què indica</th>
+<th>Què fer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estable sense millora</strong></td>
+<td>6 · 6 · 6 (tot lliurat)</td>
+<td>Les tasques no li suposen un repte</td>
+<td>Proposar un repte addicional</td>
+</tr>
+<tr>
+<td><strong>Descens i abandó</strong></td>
+<td>7 · 4 · —</td>
+<td>S'està desconnectant del curs</td>
+<td>Missatge personal i immediat</td>
+</tr>
+<tr>
+<td><strong>Descompensat amb bona mitjana</strong></td>
+<td>CTO 6 → 8, CTE 5 → 4</td>
+<td>Tendències oposades que es cancel·len</td>
+<td>Investigar la divergència i intervenir</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="atencio">
+<p>⚠ A distància, l'alumnat desapareix sense avís. Revisar l'informe una vegada a la setmana buscant el patró «descens i abandó» és el que més alumnat recupera.</p>
+</blockquote>
+</section>
+<section class="card" id="7-que-mostrar-i-que-amagar"><h2><span class="num">7</span>Què mostrar i què amagar</h2>
+<p>Un qualificador competencial pot tindre 20 o 30 columnes. Mostrar-les totes no és transparència: és sobrecàrrega.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>✓ Mostrar a l'alumnat</th>
+<th>⊘ Amagar (només docent)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notes finals per competència</td>
+<td>Ítems intermedis de càlcul</td>
+</tr>
+<tr>
+<td>Nota de cada activitat</td>
+<td>Fórmules i variables tècniques</td>
+</tr>
+<tr>
+<td>Criteris i ponderacions, en text</td>
+<td>Desglossament de rúbrica (fins al feedback)</td>
+</tr>
+<tr>
+<td>Feedback i comentaris</td>
+<td>Notes fins acabar de corregir el grup</td>
+</tr>
+<tr>
+<td>Nota global final</td>
+<td>Ítems d'ajust professional</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="idea">
+<p>💡 <strong>Amagar un ítem no trenca la fórmula</strong> que el fa servir. I amagar la nota fins haver pujat el feedback fa que l'alumnat llija primer el feedback.</p>
+<p>⚠ Amagar no és opacitat: la <strong>lògica del càlcul</strong> ha d'estar escrita a la guia docent des del principi.</p>
+</blockquote>
+</section>
+<section class="card" id="8-la-ruta-a-aules-pas-a-pas"><h2><span class="num">8</span>La ruta a Aules, pas a pas</h2>
+<ol>
+<li>Al curs, obriu <strong>Qualificacions → Configuració del butlletí d'avaluació</strong>.</li>
+<li>Comproveu que tots els ítems que usarà la fórmula tenen <strong>Número ID</strong>. En una activitat: <em>Paràmetres → Paràmetres comuns del mòdul → Número ID</em>. En un element manual: menú ⋯ → <em>Edita</em>.</li>
+<li>Creeu l'element que calcularà la nota: <strong>Afig → Afig un element de qualificació</strong>, amb un nom descriptiu («Nota final PCTE»), la qualificació màxima i el seu Número ID.</li>
+<li>Al menú ⋯ de l'element, trieu <strong>Edita el càlcul</strong> i escriviu la fórmula començant per <code>=</code>.</li>
+<li>Deseu i comproveu el resultat a l'<strong>Informe de l'avaluador</strong> amb un estudiant de prova.</li>
+</ol>
+<blockquote class="atencio">
+<p>⚠ <strong>Si dona error:</strong> copieu l'ID del camp <em>Número ID</em> en lloc d'escriure'l a mà, comproveu que la fórmula comença per <code>=</code>, que els claudàtors són dobles i que separeu els arguments amb <code>;</code>. Teniu tots els detalls a la <a href="formules.html">guia de fórmules</a>.</p>
+</blockquote>
+</section>
+<section class="card" id="9-tres-idees-per-a-emportar-vos"><h2><span class="num">9</span>Tres idees per a emportar-vos</h2>
+<ol>
+<li><strong>Automatitzar és fer explícites les decisions pedagògiques</strong>, en nom del judici docent i no en lloc d'ell.</li>
+<li><strong>El qualificador és una eina d'anàlisi</strong>: vos diu on cal suport, quan intervenir i on ajustar la vostra pràctica.</li>
+<li><strong>La visibilitat és una decisió pedagògica</strong>: mostreu el que ajuda a aprendre i documenteu sempre la lògica.</li>
+</ol>
+<blockquote class="activitat">
+<p>✋ <strong>Per a la sessió de tancament</strong> presentareu el qualificador que heu dissenyat. No cal que siga perfecte: ha de ser coherent, reflectir una decisió pedagògica clara i que sapigueu explicar per què heu triat cada opció. Vegeu el <a href="treball-en-linia.html#treball-en-linia-2-dissenyar-el-vostre-qualificador">treball en línia 2</a>.</p>
+</blockquote>
+</section>
+</main>
+<nav class="pager" aria-label="Material anterior i següent"><a href="sessio-1.html"><small>← Anterior</small><b>Sessió 1</b></a><a class="next" href="formules.html"><small>Següent →</small><b>Guia de fórmules</b></a></nav>
+<footer class="end">Taller «Qualificador avançat en les EOI» · CEFIRE de Llengües i Internacionalització · curs 2025-2026.</footer>
+<script>
+(function(){
+  // Botó «Copia» a les fórmules
+  document.querySelectorAll('pre').forEach(function(pre){
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copia';
+    b.addEventListener('click',function(){
+      var t=pre.querySelector('code').innerText;
+      var ok=function(){b.textContent='Copiat';setTimeout(function(){b.textContent='Copia'},1500)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+  // En imprimir, obri els plegables
+  var oberts=[];
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;oberts.push(d)})});
+  window.addEventListener('afterprint',function(){oberts.forEach(function(d){d.open=false});oberts=[]});
+  var pb=document.getElementById('print');if(pb)pb.addEventListener('click',function(){window.print()});
+  // Formularis: esborrany en este navegador + descàrrega de les respostes
+  document.querySelectorAll('form[data-save]').forEach(function(f){
+    var key='qa-aula-'+f.getAttribute('data-save');
+    var st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+    var els=f.querySelectorAll('textarea,input');
+    els.forEach(function(el){
+      var k=el.name||el.id;
+      if(el.type==='radio'||el.type==='checkbox'){if(st[k+'='+el.value])el.checked=true}
+      else if(st[k]!=null){el.value=st[k]}
+      el.addEventListener('input',save);el.addEventListener('change',save);
+    });
+    var msg=f.querySelector('.saved');
+    function save(){
+      var o={};
+      els.forEach(function(el){var k=el.name||el.id;
+        if(el.type==='radio'||el.type==='checkbox'){if(el.checked)o[k+'='+el.value]=true}else{o[k]=el.value}});
+      try{localStorage.setItem(key,JSON.stringify(o));if(msg)msg.textContent='Esborrany guardat en este navegador.'}catch(e){if(msg)msg.textContent='No es pot guardar l’esborrany en este navegador: descarregueu les respostes abans d’eixir.'}
+    }
+    var dl=f.querySelector('[data-download]');
+    if(dl)dl.addEventListener('click',function(){
+      var out=[document.title,''];
+      f.querySelectorAll('[data-q]').forEach(function(q){
+        out.push('## '+q.getAttribute('data-q'));
+        q.querySelectorAll('textarea').forEach(function(t){out.push(t.value||'(sense resposta)')});
+        var ch=[];q.querySelectorAll('input:checked').forEach(function(i){ch.push(i.value)});
+        if(ch.length)out.push(ch.join(', '));
+        out.push('');
+      });
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));
+      a.download=f.getAttribute('data-save')+'.txt';document.body.appendChild(a);a.click();a.remove();
+    });
+    var clr=f.querySelector('[data-clear]');
+    if(clr)clr.addEventListener('click',function(){
+      if(!confirm('Voleu esborrar totes les respostes d’este formulari?'))return;
+      try{localStorage.removeItem(key)}catch(e){}
+      els.forEach(function(el){if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value=''});
+    });
+  });
+})();
+</script>
+</body>
+</html>

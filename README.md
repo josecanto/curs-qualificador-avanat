@@ -47,7 +47,9 @@ En acabar el taller, les persones participants sabran:
 | [`fitxa-resum.md`](fitxa-resum.md) | Fitxa d'una pàgina per a repartir en acabar (fórmules, IDs, patrons) |
 | [`bibliografia.md`](bibliografia.md) | Dossier bibliogràfic «Formació a distància del professorat d'idiomes» (CEFIRE, 23/09/2025) |
 | `captures/` | Imatges del taller (noms fixats a `captures.md`) |
+| [`aula/`](aula/index.html) | **Materials HTML per a l'alumnat**: portada, Sessió 1, Sessió 2, guia de fórmules, quadern de pràctiques, casos pràctics, treball en línia (plantilles per a omplir) i fitxa resum. Cada pàgina és autònoma i es pot pujar a Aules |
 | `eines/md2html.py` | Regenera `text-formador.html` a partir de `text-formador.md` |
+| `eines/genera-aula.py` | Regenera `aula/*.html` a partir de `aula/src/*.md` (cal `pip install markdown`) |
 | `eines/prova-formules/` | Executa les fórmules de l'Annex A amb el motor de càlcul de Moodle i valors de prova |
 
 ## Abans de començar: coses que cal fer i verificar

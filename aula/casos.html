@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinc casos pràctics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Materials de l'alumnat · mateix sistema visual que text-formador.html */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --fg:#1B2438; --muted:#55607A; --line:#D8DEE5;
+  --accent:#17706B; --accent-soft:#E1F0EE; --warn:#A5461A; --warn-soft:#FBEBE2;
+  --info:#0F5A8A; --info-soft:#E3EEF7; --act:#7A4EA3; --act-soft:#F0E9F7;
+  --say-bg:#F0F6F5; --chip:#E7EBF1;
+  --head:'DM Sans',Arial,sans-serif; --body:'Nunito Sans',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--head);text-wrap:balance;line-height:1.15;margin:0}
+img{max-width:100%;height:auto}
+
+/* Capçalera i navegació entre materials */
+.topbar{max-width:1080px;margin:0 auto;padding:18px 0 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-right:auto}
+.brand b{color:var(--accent)}
+nav.mats{max-width:1080px;margin:0 auto 8px;display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+nav.mats a{flex:none;font-size:15px;font-weight:700;text-decoration:none;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav.mats a:hover{border-color:var(--accent)}
+nav.mats a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,.btn{font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{max-width:1080px;margin:0 auto;min-width:0}
+.hero{padding:22px 0 18px}
+.hero .kicker{font-family:var(--head);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.hero .lead{font-size:20px;max-width:64ch;color:var(--muted);margin:0}
+.banner{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;margin:0 0 22px}
+
+/* Seccions com a targetes */
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,3vw,32px);margin:0 0 22px;scroll-margin-top:12px}
+section.card>h2{font-size:clamp(23px,2.8vw,29px);margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+section.card>h2 .num{flex:none;font-size:15px;color:var(--accent);letter-spacing:.06em}
+section.card h3{font-size:20px;margin:22px 0 8px}
+section.card h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+section.card>:last-child{margin-bottom:0}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 5px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+/* Requadres */
+blockquote{margin:0 0 14px;border-radius:10px;padding:14px 18px;background:var(--chip);border-left:5px solid var(--muted)}
+blockquote p:last-child{margin-bottom:0}
+blockquote.idea{background:var(--say-bg);border-left-color:var(--accent)}
+blockquote.idea p{font-size:19px}
+blockquote.atencio{background:var(--warn-soft);border-left-color:var(--warn)}
+blockquote.activitat{background:var(--act-soft);border-left-color:var(--act)}
+blockquote.debat{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.debat strong:first-child{color:var(--info)}
+blockquote.dada{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.frase{background:transparent;border-left-color:var(--accent);font-family:var(--head);font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.3}
+
+/* Taules i codi */
+.tw{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td{font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--chip);border-radius:10px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;font-size:15px;white-space:pre-wrap;word-break:break-word}
+pre .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+/* Plegables (solucions, lectura pedagògica) */
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:0 0 14px;background:var(--surface)}
+details>summary{cursor:pointer;font-family:var(--head);font-weight:700;padding:12px 0;color:var(--accent);list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>:last-child{margin-bottom:14px}
+
+/* Graella de materials a la portada */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0 0 6px}
+.grid a{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid a:hover{border-color:var(--accent)}
+.grid a b{display:block;font-family:var(--head);font-size:19px;color:var(--accent);margin-bottom:4px}
+.grid a span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+
+/* Formulari del treball en línia */
+p.q{margin:16px 0 6px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:16px}
+.opts input{accent-color:var(--accent);width:18px;height:18px}
+.saved{font-size:14px;color:var(--muted)}
+
+/* Peu i navegació anterior/següent */
+.pager{max-width:1080px;margin:28px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--fg)}
+.pager a small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.pager a b{font-family:var(--head);color:var(--accent)}
+.pager a.next{text-align:right}
+footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px}
+
+@media (max-width:640px){body{font-size:17px}.hero .lead{font-size:18px}}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt;padding:0}
+  .topbar,nav.mats,.tools,.pager,pre .copy,.noprint{display:none!important}
+  section.card{border:0;padding:0;margin:0 0 14pt;break-inside:auto}
+  section.card>h2{break-after:avoid}
+  blockquote,table,pre,details{break-inside:avoid}
+  details{border:0;padding:0}
+  details>summary{color:#000}
+  a{color:#000;text-decoration:none}
+  textarea{border:1px solid #999;min-height:120px;background:#fff}
+  /* Fitxa resum: dues columnes, compacta */
+  body.fitxa{font-size:8.6pt;line-height:1.35}
+  body.fitxa .hero{padding:0 0 4pt}
+  body.fitxa .hero h1{font-size:18pt;margin:0 0 2pt}
+  body.fitxa .hero .lead,body.fitxa .hero .kicker,body.fitxa footer.end{display:none}
+  body.fitxa main{columns:2;column-gap:8mm}
+  body.fitxa section.card{break-inside:avoid;margin:0 0 7pt}
+  body.fitxa section.card>h2{font-size:11.5pt;margin:0 0 3pt}
+  body.fitxa table{font-size:8pt;min-width:0}
+  body.fitxa th,body.fitxa td{padding:2pt 4pt}
+  body.fitxa th{font-size:7pt}
+  body.fitxa code{font-size:7.6pt;padding:0 2pt}
+  body.fitxa blockquote{padding:5pt 8pt;margin:0 0 4pt}
+  body.fitxa blockquote.idea p{font-size:9pt}
+  body.fitxa p,body.fitxa ul,body.fitxa ol{margin:0 0 4pt}
+  body.fitxa li{margin:0 0 1pt}
+}
+</style>
+</head>
+<body class="">
+<header class="topbar">
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · EOI</a>
+  <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
+</header>
+<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html">Guia de fórmules</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html" aria-current="page">Casos pràctics</a><a href="treball-en-linia.html">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
+<main>
+<header class="hero">
+  <p class="kicker">Sessió 2 · Bloc D</p>
+  <h1>Cinc casos pràctics</h1>
+  <p class="lead">Cinc situacions reals de grups d&#x27;EOI. Mireu les dades, feu la vostra lectura i, després del debat, obriu l&#x27;anàlisi.</p>
+</header>
+<section class="card" id="com-treballar-cada-cas"><h2>Com treballar cada cas</h2>
+<ol>
+<li><strong>Mireu les dades</strong> i feu una primera lectura: què vos diuen?</li>
+<li><strong>Escriviu-la al xat</strong> en una o dues frases.</li>
+<li>Després del debat, obriu <strong>la lectura pedagògica</strong> i la <strong>fórmula</strong> proposada.</li>
+<li>Responeu la <strong>pregunta de debat</strong>: no hi ha una única resposta correcta.</li>
+</ol>
+<blockquote class="idea">
+<p>💡 En cada cas hi ha dos nivells de lectura: el <strong>superficial</strong> (la nota global) i el <strong>pedagògic</strong> (el que hi ha darrere). La diferència entre els dos és el que aprenem a veure.</p>
+</blockquote>
+</section>
+<section class="card" id="1-millora-real-o-efecte-esprint"><h2><span class="num">1</span>Millora real o efecte esprint?</h2>
+<p>L'Aigerim és una alumna adulta d'anglés B2 que treballa a temps complet. Ha lliurat amb irregularitat, però les notes mostren una tendència aparentment positiva.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Competència / tasca</th>
+<th>S3</th>
+<th>S6</th>
+<th>S9</th>
+<th>S12 (final)</th>
+<th>Càlcul actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCTE · Carta formal</td>
+<td>4</td>
+<td>—</td>
+<td>6</td>
+<td>8</td>
+<td>Evolutiu: la final</td>
+</tr>
+<tr>
+<td>CTO · Pòdcast</td>
+<td>5</td>
+<td>6</td>
+<td>—</td>
+<td>7</td>
+<td>Mitjana</td>
+</tr>
+<tr>
+<td>CTE · Informe</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>Mitjana</td>
+</tr>
+<tr>
+<td>Mediació</td>
+<td>—</td>
+<td>4</td>
+<td>—</td>
+<td>6</td>
+<td>Evolutiu: l'última</td>
+</tr>
+<tr>
+<td>EC · Participació al fòrum</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>Manual</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="activitat">
+<p>✋ <strong>La vostra lectura.</strong> La nota global és aproximadament 6,4 i la PCTE passa de 4 a 8. Com valoreu la seua evolució?</p>
+</blockquote>
+<details>
+<summary>Lectura pedagògica</summary>
+<ul>
+<li><strong>Efecte esprint en PCTE.</strong> De S9 a S12 puja 2 punts en una sola tasca; de S3 a S9 havia pujat 2 punts en sis setmanes. Pot ser perquè sap que la final compta més, perquè ha tingut més temps o perquè ha usat recursos externs.</li>
+<li><strong>CTE en descens.</strong> 6 → 5 → 4 i rebot a 5. Típic de qui dedica el temps a la tasca que «compta» i descuida les receptives.</li>
+<li><strong>No-lliuraments selectius.</strong> CTO de S9 i mediació de S3 i S9 buides: no lliura quan la nota no compta directament.</li>
+</ul>
+<p><strong>La pregunta clau:</strong> el 8 final és fruit de l'aprenentatge del curs o d'un esforç concentrat al final? I, si és el segon, el nostre disseny l'incentiva sense voler?</p>
+<p><strong>Fórmula alternativa:</strong> 70 % nivell final + 30 % procés.</p>
+<pre><code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))
+</code></pre>
+<p>Amb 4, 6 i 8: 8 × 0,7 + 5 × 0,3 = <strong>7,1</strong>. La nota canvia poc, però el sistema ja no incentiva l'esprint final.</p>
+</details>
+<blockquote class="debat">
+<p>💬 <strong>Debat.</strong> El model 70/30 és més just que el 100 % evolutiu? Quin missatge dona cada model a l'alumnat? I a una alumna adulta que treballa i no pot ser constant?</p>
+</blockquote>
+</section>
+<section class="card" id="2-la-paradoxa-de-l-alumne-constant"><h2><span class="num">2</span>La paradoxa de l&#x27;alumne constant</h2>
+<p>En Marc, francés C1, lliura totes les tasques a temps, no falta mai i participa als fòrums. Les notes quasi no canvien. Rep un apte, però el docent té la sensació que hauria pogut arribar molt més lluny.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Competència</th>
+<th>S2</th>
+<th>S4</th>
+<th>S6</th>
+<th>S8</th>
+<th>S10</th>
+<th>S12</th>
+<th>Lliurat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTO</td>
+<td>6</td>
+<td>7</td>
+<td>6</td>
+<td>7</td>
+<td>6</td>
+<td>7</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>CTE</td>
+<td>7</td>
+<td>6</td>
+<td>7</td>
+<td>6</td>
+<td>7</td>
+<td>6</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>PCTO</td>
+<td>—</td>
+<td>—</td>
+<td>6</td>
+<td>—</td>
+<td>—</td>
+<td>7</td>
+<td>40 %</td>
+</tr>
+<tr>
+<td>PCTE</td>
+<td>6</td>
+<td>6</td>
+<td>7</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+<td>100 %</td>
+</tr>
+<tr>
+<td>Mediació</td>
+<td>—</td>
+<td>6</td>
+<td>—</td>
+<td>6</td>
+<td>—</td>
+<td>6</td>
+<td>50 %</td>
+</tr>
+<tr>
+<td>EC</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>100 %</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="activitat">
+<p>✋ <strong>La vostra lectura.</strong> Nota global ≈ 6,7, alumne constant i sense incidències. Tot correcte?</p>
+</blockquote>
+<details>
+<summary>Lectura pedagògica</summary>
+<ul>
+<li><strong>Oscil·lació perfecta</strong> entre 6 i 7 en CTO i CTE, mai un 5 ni un 8: les tasques no discriminen prou als extrems.</li>
+<li><strong>PCTO subrepresentada</strong> (40 %), però quan la fa trau 6–7: potser evita l'oral per inseguretat.</li>
+<li><strong>EC alta i competències estables:</strong> sap maximitzar la participació, però les competències no avancen.</li>
+<li><strong>Cap variació des de la primera setmana:</strong> les tasques no li suposen un repte.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hipòtesi A · disseny</th>
+<th>Hipòtesi B · motivació</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Les tasques no discriminen prou nivells</td>
+<td>Sap el mínim per a traure un 6–7</td>
+</tr>
+<tr>
+<td>No hi ha tasques de dificultat alta</td>
+<td>Evita la dificultat per no baixar notes</td>
+</tr>
+<tr>
+<td><strong>Intervenció:</strong> tasques de nivell alt</td>
+<td><strong>Intervenció:</strong> parlar dels seus objectius</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fórmula:</strong> un ítem de progrés que fa visible la falta de progressió.</p>
+<pre><code>=if(and([[PCTE_T1]]&gt;0;[[PCTE_FINAL]]&gt;0);round([[PCTE_FINAL]]-[[PCTE_T1]];1);0)
+</code></pre>
+<p>En Marc: de 6 a 6, progrés 0. Versió normalitzada, que no perjudica qui ja partia d'alt:</p>
+<pre><code>=if(and([[PCTE_T1]]&gt;0;[[PCTE_FINAL]]&gt;0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)
+</code></pre>
+</details>
+<blockquote class="debat">
+<p>💬 <strong>Debat.</strong> Com interpretaríeu un 0 al camp «Progrés» a final de curs? És un problema del disseny del curs o de l'actitud de l'alumne?</p>
+</blockquote>
+</section>
+<section class="card" id="3-el-grup-que-fa-be-la-tasca-per-la-rao-equivocada"><h2><span class="num">3</span>El grup que fa bé la tasca per la raó equivocada</h2>
+<p>Vint alumnes d'alemany B1 a distància. La PCTE ha millorat entre la primera i la darrera tasca. Però el desglossament per criteris de rúbrica, creat amb ítems manuals, mostra un patró inesperat.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criteri de rúbrica</th>
+<th>T1</th>
+<th>T2</th>
+<th>T3</th>
+<th>Tendència</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adequació al context</td>
+<td>4,2</td>
+<td>5,8</td>
+<td>7,1</td>
+<td>↑ +2,9</td>
+</tr>
+<tr>
+<td>Coherència i cohesió</td>
+<td>5,1</td>
+<td>5,3</td>
+<td>5,4</td>
+<td>→ +0,3</td>
+</tr>
+<tr>
+<td>Correcció lingüística</td>
+<td>4,8</td>
+<td>4,5</td>
+<td>4,2</td>
+<td>↓ −0,6</td>
+</tr>
+<tr>
+<td>Riquesa lèxica</td>
+<td>4,1</td>
+<td>4,0</td>
+<td>3,8</td>
+<td>↓ −0,3</td>
+</tr>
+<tr>
+<td><strong>Nota global PCTE</strong></td>
+<td>4,6</td>
+<td>5,0</td>
+<td>5,7</td>
+<td>↑ +1,1</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="activitat">
+<p>✋ <strong>La vostra lectura.</strong> La nota global millora 1,1 punts. Ha funcionat el curs?</p>
+</blockquote>
+<details>
+<summary>Lectura pedagògica</summary>
+<ul>
+<li><strong>Adequació +2,9:</strong> el grup ha après el que s'ha treballat explícitament i el que la rúbrica premia.</li>
+<li><strong>Coherència +0,3:</strong> l'organització del discurs quasi no millora.</li>
+<li><strong>Correcció −0,6:</strong> efecte col·lateral; menys atenció als errors.</li>
+<li><strong>Riquesa −0,3:</strong> quan les tasques es compliquen, tornen al vocabulari segur.</li>
+</ul>
+<p><strong>Diagnosi:</strong> el grup ha après a superar el sistema, no a escriure millor. Sense el desglossament per criteris, això és invisible.</p>
+<p><strong>Fórmula:</strong> pesos diferenciats per a cada criteri.</p>
+<pre><code>=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criteri</th>
+<th>Nota T3</th>
+<th>Pes</th>
+<th>Contribució</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adequació</td>
+<td>7,1</td>
+<td>20 %</td>
+<td>1,42</td>
+</tr>
+<tr>
+<td>Coherència</td>
+<td>5,4</td>
+<td>35 %</td>
+<td>1,89</td>
+</tr>
+<tr>
+<td>Correcció</td>
+<td>4,2</td>
+<td>30 %</td>
+<td>1,26</td>
+</tr>
+<tr>
+<td>Riquesa</td>
+<td>3,8</td>
+<td>15 %</td>
+<td>0,57</td>
+</tr>
+<tr>
+<td><strong>PCTE</strong></td>
+<td></td>
+<td></td>
+<td><strong>5,1</strong> (abans 5,7)</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<blockquote class="debat">
+<p>💬 <strong>Debat.</strong> Si l'alumnat sap que la coherència i la correcció pesen més, canviarà d'estratègia? Seria bo o dolent que estudiara «per al qualificador»?</p>
+</blockquote>
+</section>
+<section class="card" id="4-la-competencia-que-el-grup-no-veia"><h2><span class="num">4</span>La competència que el grup no veia</h2>
+<p>Una EOI usa per primera vegada un qualificador competencial en tots els grups d'un nivell. Al final del primer semestre, la coordinadora compara les mitjanes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Competència</th>
+<th>Grup A</th>
+<th>Grup B</th>
+<th>Grup C</th>
+<th>Grup D</th>
+<th>Mitjana</th>
+<th>Desviació típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTO</td>
+<td>7,2</td>
+<td>6,8</td>
+<td>7,1</td>
+<td>7,0</td>
+<td>7,0</td>
+<td>0,17</td>
+</tr>
+<tr>
+<td>CTE</td>
+<td>6,1</td>
+<td>5,9</td>
+<td>6,3</td>
+<td>6,0</td>
+<td>6,1</td>
+<td>0,17</td>
+</tr>
+<tr>
+<td>PCTO</td>
+<td>6,8</td>
+<td>7,2</td>
+<td>6,5</td>
+<td>7,1</td>
+<td>6,9</td>
+<td>0,29</td>
+</tr>
+<tr>
+<td>PCTE</td>
+<td>6,3</td>
+<td>6,1</td>
+<td>6,4</td>
+<td>6,2</td>
+<td>6,3</td>
+<td>0,12</td>
+</tr>
+<tr>
+<td><strong>Mediació</strong></td>
+<td>5,8</td>
+<td>4,1</td>
+<td>7,2</td>
+<td>3,9</td>
+<td>5,3</td>
+<td><strong>1,55</strong></td>
+</tr>
+<tr>
+<td>EC</td>
+<td>7,8</td>
+<td>7,6</td>
+<td>7,9</td>
+<td>7,7</td>
+<td>7,8</td>
+<td>0,12</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="activitat">
+<p>✋ <strong>La vostra lectura.</strong> La mediació té la mitjana més baixa. Què en concloeu?</p>
+</blockquote>
+<details>
+<summary>Lectura pedagògica</summary>
+<p>La clau no és la mitjana de mediació, sinó la <strong>desviació típica</strong>: 1,55 davant de 0,12–0,29 a la resta. Una diferència de 3,3 punts entre grups del mateix nivell no s'explica per l'alumnat. Pot haver-hi:</p>
+<ul>
+<li><strong>criteris d'avaluació diferents</strong> entre docents;</li>
+<li><strong>instrucció diferent</strong>: cada grup ha treballat la mediació d'una manera;</li>
+<li><strong>concepcions diferents</strong> de què és la mediació.</li>
+</ul>
+<p><strong>Conclusió:</strong> les notes de mediació no són fiables fins que no hi haja un acord docent sobre què, com i amb quines tasques s'avalua. El qualificador ha revelat un problema de coordinació.</p>
+<p><strong>Fórmula:</strong> un ítem de control, ocult a l'alumnat, que val 1 si la diferència entre grups supera 2 punts.</p>
+<pre><code>=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))&gt;2;1;0)
+</code></pre>
+<p>Fixeu-vos en els parèntesis al voltant de la resta: sense ells, Aules faria primer la comparació.</p>
+</details>
+<blockquote class="debat">
+<p>💬 <strong>Debat.</strong> Si féssem ara un acord de claustre sobre els criteris de mediació, quin seria el primer punt?</p>
+</blockquote>
+</section>
+<section class="card" id="5-quan-el-qualificador-i-la-docent-no-coincideixen"><h2><span class="num">5</span>Quan el qualificador i la docent no coincideixen</h2>
+<p>La Joana fa setze anys que és professora d'anglés B2. Enguany usa per primera vegada el qualificador competencial. Al final del curs, la nota de la Valentina no coincideix amb la seua percepció.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Competència</th>
+<th>S2</th>
+<th>S4</th>
+<th>S7</th>
+<th>S10</th>
+<th>S12</th>
+<th>Càlcul</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTO</td>
+<td>8</td>
+<td>9</td>
+<td>8</td>
+<td>9</td>
+<td>8</td>
+<td>Mitjana</td>
+<td>8,4</td>
+</tr>
+<tr>
+<td>CTE</td>
+<td>7</td>
+<td>8</td>
+<td>7</td>
+<td>8</td>
+<td>7</td>
+<td>Mitjana</td>
+<td>7,4</td>
+</tr>
+<tr>
+<td>PCTE</td>
+<td>6</td>
+<td>6</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>Evolutiu</td>
+<td>4,0</td>
+</tr>
+<tr>
+<td>Mediació</td>
+<td>7</td>
+<td>8</td>
+<td>—</td>
+<td>7</td>
+<td>7</td>
+<td>Evolutiu</td>
+<td>7,0</td>
+</tr>
+<tr>
+<td>EC</td>
+<td>9</td>
+<td>9</td>
+<td>9</td>
+<td>9</td>
+<td>9</td>
+<td>Manual</td>
+<td>9,0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nota global ponderada: <strong>5,56</strong>. Però el centre té un requisit mínim: una competència per davall de 5 no es pot compensar. <strong>La Valentina no aprova.</strong></p>
+<blockquote class="dada">
+<p>📊 <strong>El que sap la Joana.</strong> La Valentina ha tingut una situació familiar molt difícil al segon semestre. Participa molt a les sessions i als fòrums i ajuda les companyes. El descens de PCTE és sobretot en correcció lingüística (de 6 a 4); l'adequació i la coherència aguanten.</p>
+<p>✋ <strong>Què faríeu?</strong> Penseu-ho abans d'obrir les opcions.</p>
+</blockquote>
+<details>
+<summary>Les quatre opcions de la Joana</summary>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Opció</th>
+<th>Acció</th>
+<th>Avantatge</th>
+<th>Risc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Aplicar la regla. No apta</td>
+<td>Coherència total</td>
+<td>Una alumna mereixedora suspén per circumstàncies externes</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ajust professional de +1 en PCTE</td>
+<td>El judici docent complementa el sistema</td>
+<td>Cal documentar-ho molt bé</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Baixar el mínim a 4 per a tothom</td>
+<td>Equitatiu si hi ha més casos</td>
+<td>Canvia les regles a final de curs</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Proposar a coordinació una revisió per a casos excepcionals</td>
+<td>Solució col·legiada</td>
+<td>No resol el cas ara</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fórmula amb ajust limitat:</strong> <code>PCTE_AJUST</code> val normalment 0; en casos documentats, 1. Mai pot sumar més d'un punt.</p>
+<pre><code>=if([[PCTE_NOTA]]&gt;=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])
+</code></pre>
+</details>
+<blockquote class="debat">
+<p>💬 <strong>Debat.</strong> El qualificador hauria de permetre sempre un marge de judici professional, o hauria de ser completament automàtic?</p>
+<p>💡 <strong>El qualificador competencial no substitueix el judici docent: el fa explícit, el complementa i li dona suport.</strong> Quan divergeixen, és una oportunitat per a revisar si el disseny reflecteix les decisions que volem prendre.</p>
+</blockquote>
+</section>
+</main>
+<nav class="pager" aria-label="Material anterior i següent"><a href="practiques.html"><small>← Anterior</small><b>Quadern de pràctiques</b></a><a class="next" href="treball-en-linia.html"><small>Següent →</small><b>Treball en línia</b></a></nav>
+<footer class="end">Taller «Qualificador avançat en les EOI» · CEFIRE de Llengües i Internacionalització · curs 2025-2026.</footer>
+<script>
+(function(){
+  // Botó «Copia» a les fórmules
+  document.querySelectorAll('pre').forEach(function(pre){
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copia';
+    b.addEventListener('click',function(){
+      var t=pre.querySelector('code').innerText;
+      var ok=function(){b.textContent='Copiat';setTimeout(function(){b.textContent='Copia'},1500)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+  // En imprimir, obri els plegables
+  var oberts=[];
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;oberts.push(d)})});
+  window.addEventListener('afterprint',function(){oberts.forEach(function(d){d.open=false});oberts=[]});
+  var pb=document.getElementById('print');if(pb)pb.addEventListener('click',function(){window.print()});
+  // Formularis: esborrany en este navegador + descàrrega de les respostes
+  document.querySelectorAll('form[data-save]').forEach(function(f){
+    var key='qa-aula-'+f.getAttribute('data-save');
+    var st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+    var els=f.querySelectorAll('textarea,input');
+    els.forEach(function(el){
+      var k=el.name||el.id;
+      if(el.type==='radio'||el.type==='checkbox'){if(st[k+'='+el.value])el.checked=true}
+      else if(st[k]!=null){el.value=st[k]}
+      el.addEventListener('input',save);el.addEventListener('change',save);
+    });
+    var msg=f.querySelector('.saved');
+    function save(){
+      var o={};
+      els.forEach(function(el){var k=el.name||el.id;
+        if(el.type==='radio'||el.type==='checkbox'){if(el.checked)o[k+'='+el.value]=true}else{o[k]=el.value}});
+      try{localStorage.setItem(key,JSON.stringify(o));if(msg)msg.textContent='Esborrany guardat en este navegador.'}catch(e){if(msg)msg.textContent='No es pot guardar l’esborrany en este navegador: descarregueu les respostes abans d’eixir.'}
+    }
+    var dl=f.querySelector('[data-download]');
+    if(dl)dl.addEventListener('click',function(){
+      var out=[document.title,''];
+      f.querySelectorAll('[data-q]').forEach(function(q){
+        out.push('## '+q.getAttribute('data-q'));
+        q.querySelectorAll('textarea').forEach(function(t){out.push(t.value||'(sense resposta)')});
+        var ch=[];q.querySelectorAll('input:checked').forEach(function(i){ch.push(i.value)});
+        if(ch.length)out.push(ch.join(', '));
+        out.push('');
+      });
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));
+      a.download=f.getAttribute('data-save')+'.txt';document.body.appendChild(a);a.click();a.remove();
+    });
+    var clr=f.querySelector('[data-clear]');
+    if(clr)clr.addEventListener('click',function(){
+      if(!confirm('Voleu esborrar totes les respostes d’este formulari?'))return;
+      try{localStorage.removeItem(key)}catch(e){}
+      els.forEach(function(el){if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value=''});
+    });
+  });
+})();
+</script>
+</body>
+</html>

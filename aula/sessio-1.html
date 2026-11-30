@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repensar el qualificador</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Materials de l'alumnat · mateix sistema visual que text-formador.html */
+:root{
+  --bg:#F3F5F6; --surface:#FFFFFF; --fg:#1B2438; --muted:#55607A; --line:#D8DEE5;
+  --accent:#17706B; --accent-soft:#E1F0EE; --warn:#A5461A; --warn-soft:#FBEBE2;
+  --info:#0F5A8A; --info-soft:#E3EEF7; --act:#7A4EA3; --act-soft:#F0E9F7;
+  --say-bg:#F0F6F5; --chip:#E7EBF1;
+  --head:'DM Sans',Arial,sans-serif; --body:'Nunito Sans',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10172A; --surface:#182036; --fg:#E7EBF4; --muted:#A3AEC6; --line:#2B3552;
+  --accent:#5FC5BC; --accent-soft:#17313A; --warn:#F0A074; --warn-soft:#3A2619;
+  --info:#7DB8E8; --info-soft:#16283D; --act:#C4A3E6; --act-soft:#2A2140;
+  --say-bg:#15292F; --chip:#26304D; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--head);text-wrap:balance;line-height:1.15;margin:0}
+img{max-width:100%;height:auto}
+
+/* Capçalera i navegació entre materials */
+.topbar{max-width:1080px;margin:0 auto;padding:18px 0 10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-right:auto}
+.brand b{color:var(--accent)}
+nav.mats{max-width:1080px;margin:0 auto 8px;display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+nav.mats a{flex:none;font-size:15px;font-weight:700;text-decoration:none;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav.mats a:hover{border-color:var(--accent)}
+nav.mats a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button,.btn{font:inherit;font-size:15px;font-weight:700;color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+main{max-width:1080px;margin:0 auto;min-width:0}
+.hero{padding:22px 0 18px}
+.hero .kicker{font-family:var(--head);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.hero .lead{font-size:20px;max-width:64ch;color:var(--muted);margin:0}
+.banner{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#fff;margin:0 0 22px}
+
+/* Seccions com a targetes */
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px clamp(16px,3vw,32px);margin:0 0 22px;scroll-margin-top:12px}
+section.card>h2{font-size:clamp(23px,2.8vw,29px);margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+section.card>h2 .num{flex:none;font-size:15px;color:var(--accent);letter-spacing:.06em}
+section.card h3{font-size:20px;margin:22px 0 8px}
+section.card h4{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+section.card>:last-child{margin-bottom:0}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 5px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+
+/* Requadres */
+blockquote{margin:0 0 14px;border-radius:10px;padding:14px 18px;background:var(--chip);border-left:5px solid var(--muted)}
+blockquote p:last-child{margin-bottom:0}
+blockquote.idea{background:var(--say-bg);border-left-color:var(--accent)}
+blockquote.idea p{font-size:19px}
+blockquote.atencio{background:var(--warn-soft);border-left-color:var(--warn)}
+blockquote.activitat{background:var(--act-soft);border-left-color:var(--act)}
+blockquote.debat{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.debat strong:first-child{color:var(--info)}
+blockquote.dada{background:var(--info-soft);border-left-color:var(--info)}
+blockquote.frase{background:transparent;border-left-color:var(--accent);font-family:var(--head);font-size:clamp(20px,2.4vw,24px);font-weight:700;line-height:1.3}
+
+/* Taules i codi */
+.tw{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td{font-variant-numeric:tabular-nums}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--chip);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--chip);border-radius:10px;padding:12px 16px;margin:0 0 14px;overflow-x:auto;position:relative}
+pre code{background:none;padding:0;font-size:15px;white-space:pre-wrap;word-break:break-word}
+pre .copy{position:absolute;top:8px;right:8px;font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:2px 10px;cursor:pointer}
+
+/* Plegables (solucions, lectura pedagògica) */
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:0 0 14px;background:var(--surface)}
+details>summary{cursor:pointer;font-family:var(--head);font-weight:700;padding:12px 0;color:var(--accent);list-style-position:inside}
+details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+details>:last-child{margin-bottom:14px}
+
+/* Graella de materials a la portada */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:0 0 6px}
+.grid a{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid a:hover{border-color:var(--accent)}
+.grid a b{display:block;font-family:var(--head);font-size:19px;color:var(--accent);margin-bottom:4px}
+.grid a span{font-size:15px;color:var(--muted);line-height:1.45;display:block}
+
+/* Formulari del treball en línia */
+p.q{margin:16px 0 6px}
+label.q{display:block;font-weight:700;margin:16px 0 6px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 6px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:16px}
+.opts input{accent-color:var(--accent);width:18px;height:18px}
+.saved{font-size:14px;color:var(--muted)}
+
+/* Peu i navegació anterior/següent */
+.pager{max-width:1080px;margin:28px auto 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager a{flex:1 1 240px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--fg)}
+.pager a small{display:block;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.pager a b{font-family:var(--head);color:var(--accent)}
+.pager a.next{text-align:right}
+footer.end{max-width:1080px;margin:30px auto 0;color:var(--muted);font-size:14px}
+
+@media (max-width:640px){body{font-size:17px}.hero .lead{font-size:18px}}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt;padding:0}
+  .topbar,nav.mats,.tools,.pager,pre .copy,.noprint{display:none!important}
+  section.card{border:0;padding:0;margin:0 0 14pt;break-inside:auto}
+  section.card>h2{break-after:avoid}
+  blockquote,table,pre,details{break-inside:avoid}
+  details{border:0;padding:0}
+  details>summary{color:#000}
+  a{color:#000;text-decoration:none}
+  textarea{border:1px solid #999;min-height:120px;background:#fff}
+  /* Fitxa resum: dues columnes, compacta */
+  body.fitxa{font-size:8.6pt;line-height:1.35}
+  body.fitxa .hero{padding:0 0 4pt}
+  body.fitxa .hero h1{font-size:18pt;margin:0 0 2pt}
+  body.fitxa .hero .lead,body.fitxa .hero .kicker,body.fitxa footer.end{display:none}
+  body.fitxa main{columns:2;column-gap:8mm}
+  body.fitxa section.card{break-inside:avoid;margin:0 0 7pt}
+  body.fitxa section.card>h2{font-size:11.5pt;margin:0 0 3pt}
+  body.fitxa table{font-size:8pt;min-width:0}
+  body.fitxa th,body.fitxa td{padding:2pt 4pt}
+  body.fitxa th{font-size:7pt}
+  body.fitxa code{font-size:7.6pt;padding:0 2pt}
+  body.fitxa blockquote{padding:5pt 8pt;margin:0 0 4pt}
+  body.fitxa blockquote.idea p{font-size:9pt}
+  body.fitxa p,body.fitxa ul,body.fitxa ol{margin:0 0 4pt}
+  body.fitxa li{margin:0 0 1pt}
+}
+</style>
+</head>
+<body class="">
+<header class="topbar">
+  <a class="brand" href="index.html">Qualificador <b>avançat</b> · EOI</a>
+  <div class="tools"><button type="button" id="print">Imprimeix o desa en PDF</button></div>
+</header>
+<nav class="mats" aria-label="Materials del taller"><a href="index.html">Inici</a><a href="sessio-1.html" aria-current="page">Sessió 1</a><a href="sessio-2.html">Sessió 2</a><a href="formules.html">Guia de fórmules</a><a href="practiques.html">Quadern de pràctiques</a><a href="casos.html">Casos pràctics</a><a href="treball-en-linia.html">Treball en línia</a><a href="fitxa-resum.html">Fitxa resum</a></nav>
+<main>
+<header class="hero">
+  <p class="kicker">Setmana 1 · Sessió síncrona</p>
+  <h1>Repensar el qualificador</h1>
+  <p class="lead">Abans de tocar cap botó, ens preguntem si el nostre qualificador reflecteix el que l&#x27;alumnat sap fer amb la llengua.</p>
+</header>
+<section class="card" id="1-el-punt-de-partida"><h2><span class="num">1</span>El punt de partida</h2>
+<p>Moltes vegades pensem que ja sabem usar el qualificador. Però si el mirem amb deteniment, sovint l'usem com un <strong>registre de notes</strong> i no com una <strong>eina pedagògica</strong>. És el model que hem heretat: activitats, notes i mitjanes.</p>
+<blockquote class="activitat">
+<p>✋ <strong>Per a pensar.</strong> Imagineu una alumna que entra a Aules i consulta les seues qualificacions. És capaç d'entendre <strong>què</strong> se li avalua, <strong>com</strong> es calcula la nota final, <strong>en què</strong> falla i <strong>què</strong> ha de millorar?</p>
+</blockquote>
+<p>En molts casos la resposta és «no del tot». I no és un problema tècnic, és un problema de concepció de l'avaluació.</p>
+<blockquote class="frase">
+<p>«El problema no és el qualificador: és com l'estem utilitzant.»</p>
+</blockquote>
+</section>
+<section class="card" id="2-la-mitjana-no-reflecteix-l-aprenentatge"><h2><span class="num">2</span>La mitjana no reflecteix l&#x27;aprenentatge</h2>
+<p>Mireu les notes d'un alumne en tres tasques d'expressió escrita:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Activitat</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing 1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Writing 2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Writing 3</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<p>La <strong>mitjana</strong> és 4,33: el sistema diu que està suspés. Però l'alumne ha passat d'un 2 a un 8. Ha aprés, i el seu nivell actual està molt més a prop del 8 que del 4.</p>
+<blockquote class="idea">
+<p>💡 <strong>La mitjana és correcta matemàticament, però no pedagògicament.</strong> Dona el mateix pes als errors del principi que a l'evidència final. Mesura el passat, no el progrés.</p>
+</blockquote>
+<h3>Tres conseqüències</h3>
+<ol>
+<li><strong>Penalitzem l'alumnat que millora.</strong></li>
+<li><strong>No avaluem el nivell actual.</strong></li>
+<li><strong>Donem informació incorrecta</strong> a l'alumne i al docent.</li>
+</ol>
+<h3>I quan es compensen les competències</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Destresa</th>
+<th>Nota</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speaking</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Writing</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Reading</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Listening</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Amb una mitjana, aquest alumne pot aprovar. Però té una competència clarament deficient: la comprensió escrita. La mitjana <strong>compensa, dilueix i amaga</strong> el problema. A les EOI avaluem competències comunicatives: no té sentit que una compense l'altra.</p>
+<blockquote class="frase">
+<p>«Les evidències no es sumen: s'interpreten.»</p>
+</blockquote>
+</section>
+<section class="card" id="3-del-model-tradicional-al-model-competencial"><h2><span class="num">3</span>Del model tradicional al model competencial</h2>
+<p>El Marc Europeu Comú de Referència entén l'alumnat com un <strong>agent social</strong> que usa la llengua per a fer coses en contextos reals. Les unitats d'avaluació no són les tasques, sinó les <strong>activitats de llengua</strong>:</p>
+<ul>
+<li>comprensió de textos orals (<strong>CTO</strong>)</li>
+<li>comprensió de textos escrits (<strong>CTE</strong>)</li>
+<li>producció i coproducció oral (<strong>PCTO</strong>)</li>
+<li>producció i coproducció escrita (<strong>PCTE</strong>)</li>
+<li>mediació (<strong>MED</strong>)</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model tradicional</th>
+<th>Model competencial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llista de tasques amb percentatges</td>
+<td>Categories per competència</td>
+</tr>
+<tr>
+<td>Una nota per tasca i una mitjana final</td>
+<td>Les tasques són <strong>evidències</strong> d'una competència</td>
+</tr>
+<tr>
+<td>Fragmenta l'aprenentatge i penalitza el progrés</td>
+<td>Interpreta les evidències i mostra on cal millorar</td>
+</tr>
+<tr>
+<td>L'alumnat no entén d'on ix la nota</td>
+<td>L'alumnat veu en quina competència està fluix</td>
+</tr>
+</tbody>
+</table></div>
+<h3>L'avaluació contínua, ben entesa</h3>
+<blockquote class="idea">
+<p>💡 L'avaluació contínua <strong>no</strong> és fer moltes activitats, ni fer la mitjana de totes. És <strong>valorar la millor evidència disponible del nivell actual</strong> de l'alumne.</p>
+</blockquote>
+<p>Si les notes són 2 → 4 → 8, el nivell actual és el 8, perquè és la millor evidència del que sap fer ara.</p>
+<p>A més, <strong>una activitat pot evidenciar diverses competències</strong>. Un correu formal que respon a una sol·licitud a partir d'un document és producció escrita, però també comprensió escrita i mediació.</p>
+<h3>Un bon qualificador és…</h3>
+<ul>
+<li><strong>clar</strong>: l'alumnat entén què s'avalua;</li>
+<li><strong>coherent</strong>: la regla és la mateixa per a tothom;</li>
+<li><strong>alineat amb competències</strong>;</li>
+<li><strong>útil per a prendre decisions</strong>.</li>
+</ul>
+<blockquote class="frase">
+<p>«No es tracta de calcular millor les notes, sinó de representar millor l'aprenentatge.»</p>
+</blockquote>
+</section>
+<section class="card" id="4-analisi-d-un-qualificador-real"><h2><span class="num">4</span>Anàlisi d&#x27;un qualificador real</h2>
+<p>Este qualificador d'Aules funciona tècnicament. Està ben dissenyat pedagògicament?</p>
+<p><img alt="Configuració del butlletí d'avaluació d'un curs de prova: categoria «Qualificador no competencial» amb les unitats UD1 a UD4 i, dins de cadascuna, Writing, Speaking, Reading i Listening" src="img/s1-01-qualificador-mal-dissenyat.png" /></p>
+<blockquote class="activitat">
+<p>✋ <strong>Activitat.</strong> Abans d'obrir la solució, busqueu dos o tres problemes amb aquestes preguntes: Com està organitzat? Què s'avalua realment? Competències o activitats? Té en compte el progrés? És clar per a l'alumnat?</p>
+</blockquote>
+<details>
+<summary>Els problemes que vam detectar</summary>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Què es veu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Organització per unitats</strong></td>
+<td>Categories UD1–UD4 en lloc de competències</td>
+</tr>
+<tr>
+<td><strong>2. Fragmentació</strong></td>
+<td>Writing, Speaking, Reading i Listening repetits a cada unitat: no hi ha una visió global de cada destresa</td>
+</tr>
+<tr>
+<td><strong>3. Mitjana</strong></td>
+<td>Totes les activitats pesen igual; es penalitza el progrés</td>
+</tr>
+<tr>
+<td><strong>4. Compensació</strong></td>
+<td>Un Reading baix es compensa amb un Speaking alt</td>
+</tr>
+<tr>
+<td><strong>5. No interpretable</strong></td>
+<td>L'alumne veu «Unitat 1: 6» i no sap en què falla</td>
+</tr>
+<tr>
+<td><strong>6. Agregacions incoherents</strong></td>
+<td>UD1–UD2 fan la mitjana, UD3–UD4 sumen amb pesos del 25 % i totals sobre 400; el total del curs barreja escales</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h3>Un cas per a debatre</h3>
+<p>Un alumne té: Unitat 1, 6 · Unitat 2, 5 · Unitat 3, 7 · Unitat 4, 7 · Examen final, 5. <strong>Aprova.</strong>
+Però si mirem en detall: producció escrita, bé; producció oral, bé; <strong>comprensió escrita, malament</strong>.</p>
+<p>L'aprovaríeu? El sistema diu una cosa i la realitat n'és una altra.</p>
+<blockquote class="frase">
+<p>«Un qualificador pot estar ben fet tècnicament i mal plantejat pedagògicament.»</p>
+</blockquote>
+</section>
+<section class="card" id="5-que-ens-emportem"><h2><span class="num">5</span>Què ens emportem</h2>
+<ol>
+<li><strong>El qualificador no és un registre de notes</strong>: és una eina pedagògica per a interpretar l'aprenentatge.</li>
+<li><strong>La mitjana no reflecteix l'aprenentatge</strong>: pot ser correcta matemàticament i incorrecta pedagògicament.</li>
+<li><strong>No avaluem tasques, avaluem competències</strong>: i això canvia com organitzem el qualificador.</li>
+</ol>
+<blockquote class="activitat">
+<p>✋ <strong>Esta setmana.</strong> Analitzeu el vostre qualificador amb la plantilla del <a href="treball-en-linia.html">treball en línia</a>. No cal canviar-lo encara: es tracta d'entendre'l.</p>
+<p>«El problema no és Moodle: és el model d'avaluació que hi ha darrere. I això es pot canviar.»</p>
+</blockquote>
+</section>
+</main>
+<nav class="pager" aria-label="Material anterior i següent"><a href="index.html"><small>← Anterior</small><b>Inici</b></a><a class="next" href="sessio-2.html"><small>Següent →</small><b>Sessió 2</b></a></nav>
+<footer class="end">Taller «Qualificador avançat en les EOI» · CEFIRE de Llengües i Internacionalització · curs 2025-2026.</footer>
+<script>
+(function(){
+  // Botó «Copia» a les fórmules
+  document.querySelectorAll('pre').forEach(function(pre){
+    var b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copia';
+    b.addEventListener('click',function(){
+      var t=pre.querySelector('code').innerText;
+      var ok=function(){b.textContent='Copiat';setTimeout(function(){b.textContent='Copia'},1500)};
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+  // En imprimir, obri els plegables
+  var oberts=[];
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;oberts.push(d)})});
+  window.addEventListener('afterprint',function(){oberts.forEach(function(d){d.open=false});oberts=[]});
+  var pb=document.getElementById('print');if(pb)pb.addEventListener('click',function(){window.print()});
+  // Formularis: esborrany en este navegador + descàrrega de les respostes
+  document.querySelectorAll('form[data-save]').forEach(function(f){
+    var key='qa-aula-'+f.getAttribute('data-save');
+    var st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+    var els=f.querySelectorAll('textarea,input');
+    els.forEach(function(el){
+      var k=el.name||el.id;
+      if(el.type==='radio'||el.type==='checkbox'){if(st[k+'='+el.value])el.checked=true}
+      else if(st[k]!=null){el.value=st[k]}
+      el.addEventListener('input',save);el.addEventListener('change',save);
+    });
+    var msg=f.querySelector('.saved');
+    function save(){
+      var o={};
+      els.forEach(function(el){var k=el.name||el.id;
+        if(el.type==='radio'||el.type==='checkbox'){if(el.checked)o[k+'='+el.value]=true}else{o[k]=el.value}});
+      try{localStorage.setItem(key,JSON.stringify(o));if(msg)msg.textContent='Esborrany guardat en este navegador.'}catch(e){if(msg)msg.textContent='No es pot guardar l’esborrany en este navegador: descarregueu les respostes abans d’eixir.'}
+    }
+    var dl=f.querySelector('[data-download]');
+    if(dl)dl.addEventListener('click',function(){
+      var out=[document.title,''];
+      f.querySelectorAll('[data-q]').forEach(function(q){
+        out.push('## '+q.getAttribute('data-q'));
+        q.querySelectorAll('textarea').forEach(function(t){out.push(t.value||'(sense resposta)')});
+        var ch=[];q.querySelectorAll('input:checked').forEach(function(i){ch.push(i.value)});
+        if(ch.length)out.push(ch.join(', '));
+        out.push('');
+      });
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([out.join('\n')],{type:'text/plain;charset=utf-8'}));
+      a.download=f.getAttribute('data-save')+'.txt';document.body.appendChild(a);a.click();a.remove();
+    });
+    var clr=f.querySelector('[data-clear]');
+    if(clr)clr.addEventListener('click',function(){
+      if(!confirm('Voleu esborrar totes les respostes d’este formulari?'))return;
+      try{localStorage.removeItem(key)}catch(e){}
+      els.forEach(function(el){if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value=''});
+    });
+  });
+})();
+</script>
+</body>
+</html>

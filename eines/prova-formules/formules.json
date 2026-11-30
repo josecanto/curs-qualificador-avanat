@@ -320,5 +320,44 @@
     "esperat": 6
    }
   ]
+ },
+ {
+  "nom": "Progrés simple (cas 2)",
+  "f": "=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round([[PCTE_FINAL]]-[[PCTE_T1]];1);0)",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 6,
+     "PCTE_FINAL": 6
+    },
+    "esperat": 0
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_FINAL": 7
+    },
+    "esperat": 3
+   },
+   {
+    "notes": {
+     "PCTE_FINAL": 7
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Comprensió amb pes (exercici 3)",
+  "f": "=[[CTO]]*0,7+[[CTE]]*0,3",
+  "proves": [
+   {
+    "notes": {
+     "CTO": 6,
+     "CTE": 9
+    },
+    "esperat": 6.9
+   }
+  ]
  }
 ]
