@@ -1,0 +1,590 @@
+[
+ {
+  "nom": "Acumulatiu · sense condicionals",
+  "f": "=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_T3": 8
+    },
+    "esperat": 6
+   }
+  ]
+ },
+ {
+  "nom": "Evolutiu · amb condicional",
+  "f": "=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_T3": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6
+    },
+    "esperat": 6
+   }
+  ]
+ },
+ {
+  "nom": "Evolutiu · sense condicionals",
+  "f": "=[[PCTE_T3]]+[[PCTE_T2]]*(1-min(1;ceil([[PCTE_T3]])))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_T3": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6
+    },
+    "esperat": 6
+   }
+  ]
+ },
+ {
+  "nom": "Suficiència · amb condicional",
+  "f": "=if(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_T3": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "PCTE_T1": 3,
+     "PCTE_T2": 4,
+     "PCTE_T3": 8
+    },
+    "esperat": 4
+   },
+   {
+    "notes": {
+     "PCTE_T1": 5,
+     "PCTE_T2": 5,
+     "PCTE_T3": 9
+    },
+    "esperat": 9
+   }
+  ]
+ },
+ {
+  "nom": "Suficiència · sense condicionals",
+  "f": "=[[PCTE_T2]]+([[PCTE_T3]]-[[PCTE_T2]])*min(1;floor(average([[PCTE_T1]];[[PCTE_T2]])/5))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_T3": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "PCTE_T1": 3,
+     "PCTE_T2": 4,
+     "PCTE_T3": 8
+    },
+    "esperat": 4
+   },
+   {
+    "notes": {
+     "PCTE_T1": 5,
+     "PCTE_T2": 5,
+     "PCTE_T3": 9
+    },
+    "esperat": 9
+   }
+  ]
+ },
+ {
+  "nom": "Última evidència · amb condicional",
+  "f": "=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_FINAL": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6
+    },
+    "esperat": 5
+   }
+  ]
+ },
+ {
+  "nom": "Última evidència · sense condicionals",
+  "f": "=[[PCTE_FINAL]]+average([[PCTE_T1]];[[PCTE_T2]])*(1-min(1;ceil([[PCTE_FINAL]])))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_FINAL": 8
+    },
+    "esperat": 8
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6
+    },
+    "esperat": 5
+   }
+  ]
+ },
+ {
+  "nom": "Compensació (llindar 4) · amb condicional",
+  "f": "=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))",
+  "proves": [
+   {
+    "notes": {
+     "CTO": 7,
+     "CTE": 6
+    },
+    "esperat": 6.5
+   },
+   {
+    "notes": {
+     "CTO": 8,
+     "CTE": 3
+    },
+    "esperat": 3
+   },
+   {
+    "notes": {
+     "CTO": 4,
+     "CTE": 4
+    },
+    "esperat": 4
+   },
+   {
+    "notes": {
+     "CTO": 9,
+     "CTE": 2
+    },
+    "esperat": 2
+   },
+   {
+    "notes": {
+     "CTO": 3.9,
+     "CTE": 9
+    },
+    "esperat": 3.9
+   }
+  ]
+ },
+ {
+  "nom": "Compensació (llindar 4) · sense condicionals",
+  "f": "=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))",
+  "proves": [
+   {
+    "notes": {
+     "CTO": 7,
+     "CTE": 6
+    },
+    "esperat": 6.5
+   },
+   {
+    "notes": {
+     "CTO": 8,
+     "CTE": 3
+    },
+    "esperat": 3
+   },
+   {
+    "notes": {
+     "CTO": 4,
+     "CTE": 4
+    },
+    "esperat": 4
+   },
+   {
+    "notes": {
+     "CTO": 9,
+     "CTE": 2
+    },
+    "esperat": 2
+   },
+   {
+    "notes": {
+     "CTO": 3.9,
+     "CTE": 9
+    },
+    "esperat": 3.9
+   }
+  ]
+ },
+ {
+  "nom": "Requisit mínim · amb condicional",
+  "f": "=if([[PCTE]]>=5;[[PCTE]];0)",
+  "proves": [
+   {
+    "notes": {
+     "PCTE": 7
+    },
+    "esperat": 7
+   },
+   {
+    "notes": {
+     "PCTE": 5
+    },
+    "esperat": 5
+   },
+   {
+    "notes": {
+     "PCTE": 4.9
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Requisit mínim · sense condicionals",
+  "f": "=[[PCTE]]*min(1;floor([[PCTE]]/5))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE": 7
+    },
+    "esperat": 7
+   },
+   {
+    "notes": {
+     "PCTE": 5
+    },
+    "esperat": 5
+   },
+   {
+    "notes": {
+     "PCTE": 4.9
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Mínim suau · amb condicional",
+  "f": "=if([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)",
+  "proves": [
+   {
+    "notes": {
+     "PCTE": 7
+    },
+    "esperat": 7
+   },
+   {
+    "notes": {
+     "PCTE": 4
+    },
+    "esperat": 2
+   },
+   {
+    "notes": {
+     "PCTE": 5
+    },
+    "esperat": 5
+   }
+  ]
+ },
+ {
+  "nom": "Mínim suau · sense condicionals",
+  "f": "=[[PCTE]]/2*(1+min(1;floor([[PCTE]]/5)))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE": 7
+    },
+    "esperat": 7
+   },
+   {
+    "notes": {
+     "PCTE": 4
+    },
+    "esperat": 2
+   },
+   {
+    "notes": {
+     "PCTE": 5
+    },
+    "esperat": 5
+   }
+  ]
+ },
+ {
+  "nom": "Millor de tres · sense condicionals",
+  "f": "=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 8,
+     "PCTE_T3": 6
+    },
+    "esperat": 8
+   }
+  ]
+ },
+ {
+  "nom": "Ponderada 70/30 · sense condicionals",
+  "f": "=[[CTO]]*0,7+[[CTE]]*0,3",
+  "proves": [
+   {
+    "notes": {
+     "CTO": 8,
+     "CTE": 5
+    },
+    "esperat": 7.1
+   }
+  ]
+ },
+ {
+  "nom": "70 % final + 30 % procés (cas 1) · amb condicional",
+  "f": "=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_FINAL": 8
+    },
+    "esperat": 7.1
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6
+    },
+    "esperat": 5
+   }
+  ]
+ },
+ {
+  "nom": "70 % final + 30 % procés (cas 1) · sense condicionals",
+  "f": "=average([[PCTE_T1]];[[PCTE_T2]])+0,7*([[PCTE_FINAL]]-min(1;ceil([[PCTE_FINAL]]))*average([[PCTE_T1]];[[PCTE_T2]]))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6,
+     "PCTE_FINAL": 8
+    },
+    "esperat": 7.1
+   },
+   {
+    "notes": {
+     "PCTE_T1": 4,
+     "PCTE_T2": 6
+    },
+    "esperat": 5
+   }
+  ]
+ },
+ {
+  "nom": "Progrés normalitzat (cas 2) · amb condicional",
+  "f": "=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 3,
+     "PCTE_FINAL": 7
+    },
+    "esperat": 5.7
+   },
+   {
+    "notes": {
+     "PCTE_T1": 7,
+     "PCTE_FINAL": 8
+    },
+    "esperat": 3.3
+   },
+   {
+    "notes": {
+     "PCTE_FINAL": 7
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Progrés normalitzat (cas 2) · sense condicionals",
+  "f": "=round(min(1;ceil([[PCTE_T1]]))*min(1;ceil([[PCTE_FINAL]]))*([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1)",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_T1": 3,
+     "PCTE_FINAL": 7
+    },
+    "esperat": 5.7
+   },
+   {
+    "notes": {
+     "PCTE_T1": 7,
+     "PCTE_FINAL": 8
+    },
+    "esperat": 3.3
+   },
+   {
+    "notes": {
+     "PCTE_FINAL": 7
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Rúbrica ponderada (cas 3) · sense condicionals",
+  "f": "=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_ADEQUACIO": 7.1,
+     "PCTE_COHERENCIA": 5.4,
+     "PCTE_CORRECCIO": 4.2,
+     "PCTE_RIQU": 3.8
+    },
+    "esperat": 5.1
+   }
+  ]
+ },
+ {
+  "nom": "Alerta de dispersió (cas 4) · amb condicional",
+  "f": "=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))>2;1;0)",
+  "proves": [
+   {
+    "notes": {
+     "MED_GA": 5.8,
+     "MED_GB": 4.1,
+     "MED_GC": 7.2,
+     "MED_GD": 3.9
+    },
+    "esperat": 1
+   },
+   {
+    "notes": {
+     "MED_GA": 7.2,
+     "MED_GB": 6.8,
+     "MED_GC": 7.1,
+     "MED_GD": 7
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Alerta de dispersió (cas 4) · sense condicionals",
+  "f": "=min(1;floor((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))/2))",
+  "proves": [
+   {
+    "notes": {
+     "MED_GA": 5.8,
+     "MED_GB": 4.1,
+     "MED_GC": 7.2,
+     "MED_GD": 3.9
+    },
+    "esperat": 1
+   },
+   {
+    "notes": {
+     "MED_GA": 7.2,
+     "MED_GB": 6.8,
+     "MED_GC": 7.1,
+     "MED_GD": 7
+    },
+    "esperat": 0
+   }
+  ]
+ },
+ {
+  "nom": "Ajust limitat (cas 5) · amb condicional",
+  "f": "=if([[PCTE_NOTA]]>=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_NOTA": 4,
+     "PCTE_AJUST": 1
+    },
+    "esperat": 5
+   },
+   {
+    "notes": {
+     "PCTE_NOTA": 4,
+     "PCTE_AJUST": 3
+    },
+    "esperat": 5
+   },
+   {
+    "notes": {
+     "PCTE_NOTA": 3,
+     "PCTE_AJUST": 1
+    },
+    "esperat": 3
+   },
+   {
+    "notes": {
+     "PCTE_NOTA": 6,
+     "PCTE_AJUST": 0
+    },
+    "esperat": 6
+   }
+  ]
+ },
+ {
+  "nom": "Ajust limitat (cas 5) · sense condicionals",
+  "f": "=[[PCTE_NOTA]]+min([[PCTE_AJUST]];1)*min(1;floor([[PCTE_NOTA]]/4))",
+  "proves": [
+   {
+    "notes": {
+     "PCTE_NOTA": 4,
+     "PCTE_AJUST": 1
+    },
+    "esperat": 5
+   },
+   {
+    "notes": {
+     "PCTE_NOTA": 4,
+     "PCTE_AJUST": 3
+    },
+    "esperat": 5
+   },
+   {
+    "notes": {
+     "PCTE_NOTA": 3,
+     "PCTE_AJUST": 1
+    },
+    "esperat": 3
+   },
+   {
+    "notes": {
+     "PCTE_NOTA": 6,
+     "PCTE_AJUST": 0
+    },
+    "esperat": 6
+   }
+  ]
+ }
+]

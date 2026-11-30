@@ -693,7 +693,7 @@ body.only-say .data{display:none}
     <section class="blk data"><h4>A pantalla</h4>
 <pre class="code">=IF([[PCTE_T3]]&lt;&gt;&quot;&quot;, [[PCTE_T3]], [[PCTE_T2]])</pre>
     </section>
-    <section class="blk watch"><h4>Atenció</h4><p>A Aules la sintaxi és diferent i no hi ha manera directa de detectar «buit». Vegeu l'Annex A de <code>guio-formador.md</code>.</p></section>
+    <section class="blk watch"><h4>Atenció</h4><p>A Aules la nota buida compta com a 0 i no existeix <code>&lt;&gt;</code>. Fórmula per a Aules: <code>=[[PCTE_T3]]+[[PCTE_T2]]*(1-min(1;ceil([[PCTE_T3]])))</code> o, si la vostra instància accepta el condicional, <code>=if([[PCTE_T3]]&gt;0;[[PCTE_T3]];[[PCTE_T2]])</code>.</p></section>
   </div>
   </div>
 </article>
@@ -733,7 +733,7 @@ body.only-say .data{display:none}
 <pre class="code">=IF(NOT(ISBLANK([[PCTE_FINAL]])), [[PCTE_FINAL]], AVERAGE([[PCTE_T1]],[[PCTE_T2]]))</pre>
     </section>
     <section class="blk do"><h4>Què fer</h4><ol><li>Si pots, escriu la fórmula en directe en un document compartit. To tranquil: «no és tan complicat com sembla la primera vegada».</li></ol></section>
-    <section class="blk watch"><h4>Atenció</h4><p><code>ISBLANK</code> i <code>NOT</code> no existeixen al qualificador de Moodle. A Aules: <code>=ifthenelse([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))</code> (verifica-ho abans).</p></section>
+    <section class="blk watch"><h4>Atenció</h4><p><code>ISBLANK</code> i <code>NOT</code> no existeixen al qualificador de Moodle. Fórmula per a Aules: <code>=[[PCTE_FINAL]]+average([[PCTE_T1]];[[PCTE_T2]])*(1-min(1;ceil([[PCTE_FINAL]])))</code> (o <code>=if([[PCTE_FINAL]]&gt;0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))</code> si s'accepta el condicional). Separeu sempre amb <code>;</code>: amb comes dona un error de «multiplicació implícita».</p></section>
   </div>
   </div>
 </article>
@@ -842,7 +842,7 @@ body.only-say .data{display:none}
 <tr><td>David</td><td>9</td><td>2</td><td>CTE &lt; 4 → MIN(9,2)</td><td>2</td></tr>
 </table></div>
     </section>
-    <section class="blk watch"><h4>Atenció</h4><p>A Aules: <code>=ifthenelse(cond_and([[CTO]]&gt;=4;[[CTE]]&gt;=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))</code> (verifica-ho).</p></section>
+    <section class="blk watch"><h4>Atenció</h4><p>Fórmula per a Aules: <code>=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))</code> (o <code>=if(and([[CTO]]&gt;=4;[[CTE]]&gt;=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))</code>). Comprovada amb els quatre alumnes de la taula.</p></section>
   </div>
   </div>
 </article>

@@ -26,15 +26,19 @@ Les tasques són **evidències** d'una competència. La mitjana **mesura el pass
 - Majúscules i guió baix. Sense espais, accents ni guions normals.
 - Claudàtors **dobles** només dins de la fórmula: `[[PCTE_T1]]`.
 
-## 4. Fórmules de referència ⚠ verifiqueu-les a la vostra instància
-| Decisió | Aules (proposta) |
+## 4. Fórmules de referència (comprovades amb el motor de Moodle)
+**Separeu amb `;`, decimals amb coma, parèntesis a les comparacions. Nota buida = 0.**
+
+| Decisió | Fórmula per a Aules |
 |---|---|
 | Mitjana | `=average([[A]];[[B]])` |
-| Última evidència | `=ifthenelse([[FINAL]]>0;[[FINAL]];average([[T1]];[[T2]]))` |
+| Última evidència | `=[[FINAL]]+average([[T1]];[[T2]])*(1-min(1;ceil([[FINAL]])))` |
 | Millor de tres | `=max([[T1]];[[T2]];[[T3]])` |
-| Compensació amb llindar 4 | `=ifthenelse(cond_and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` |
-| Requisit mínim | `=ifthenelse([[PCTE]]>=5;[[PCTE]];0)` |
+| Compensació amb llindar 4 | `=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))` |
+| Requisit mínim | `=[[PCTE]]*min(1;floor([[PCTE]]/5))` |
 | Ponderada 70/30 | `=[[CTO]]*0,7+[[CTE]]*0,3` |
+
+*Interruptors:* `min(1;floor(x/5))` = 1 si x ≥ 5 · `min(1;ceil(x))` = 1 si x té nota. Si la vostra Aules accepta `if(cond;a;b)`, també podeu usar-lo. Més fórmules: Annex A de `guio-formador.md`.
 
 *Ruta:* Qualificacions → Configuració del butlletí d'avaluació → **Afig un element de qualificació** → ⋯ → **Edita el càlcul**.
 
@@ -64,6 +68,7 @@ Amagar un ítem **no** trenca la fórmula.
 | Problema | Solució |
 |---|---|
 | La fórmula dona error | Copieu l'ID del camp *Número ID*; reviseu `=` i `[[ ]]` |
-| La fórmula no s'accepta | Funcions de full de càlcul (`IF`, `AND`) → `ifthenelse`, `cond_and` |
-| Resultat estrany amb no-lliuraments | Comproveu com es tracta la nota buida |
+| Error de «multiplicació implícita» | Heu separat amb comes: useu `;` |
+| La condició dona un resultat absurd | Poseu parèntesis: `([[A]]-[[B]])>2` |
+| Resultat estrany amb no-lliuraments | La nota buida compta com a 0 |
 | L'alumnat no entén la nota | Expliqueu la lògica (no la fórmula) a la guia docent |

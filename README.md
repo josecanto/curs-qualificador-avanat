@@ -48,11 +48,12 @@ En acabar el taller, les persones participants sabran:
 | [`bibliografia.md`](bibliografia.md) | Dossier bibliogràfic «Formació a distància del professorat d'idiomes» (CEFIRE, 23/09/2025) |
 | `captures/` | Imatges del taller (noms fixats a `captures.md`) |
 | `eines/md2html.py` | Regenera `text-formador.html` a partir de `text-formador.md` |
+| `eines/prova-formules/` | Executa les fórmules de l'Annex A amb el motor de càlcul de Moodle i valors de prova |
 
 ## Abans de començar: coses que cal fer i verificar
 
 1. **Prepara un curs de proves** a Aules EaD amb el qualificador «mal dissenyat» de la Sessió 1 i una còpia de seguretat per a restaurar-lo (vegeu `guio-formador.md`, secció 2).
-2. **Verifica la sintaxi de les fórmules a la teua instància d'Aules.** Els guions originals escriuen les fórmules amb funcions de full de càlcul (`IF`, `AND`, `ISBLANK`, `NOT`) i amb coma com a separador. El qualificador de Moodle usa una altra sintaxi (`ifthenelse`, `cond_and`…, i en valencià probablement `;` com a separador i `,` decimal). Vegeu l'**Annex A de `guio-formador.md`** i prova cada fórmula abans de la sessió.
+2. **Fórmules per a Aules.** Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes), i això no funciona tal qual al qualificador de Moodle. L'**Annex A de `guio-formador.md`** dona cada fórmula en sintaxi d'Aules (separador `;`, coma decimal), també en una versió **sense condicionals** que només usa funcions bàsiques. Totes s'han executat amb el motor real de Moodle 3.9, 4.1 i 4.5 (`eines/prova-formules/`). Proveu-ne almenys una a la vostra instància d'Aules.
 3. **Fes les captures pendents** seguint `captures.md` i marca-les amb ✅.
 4. Contrasta els noms de menús amb la terminologia d'Aules EaD fixada al curs bàsic: *Configuració del butlletí d'avaluació*, *Informe de l'avaluador*, *Informe d'usuari*, *Afig*, *Mode d'edició*.
 

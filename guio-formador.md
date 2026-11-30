@@ -246,8 +246,9 @@ El guió de la Sessió 2 anuncia una sessió final on cada participant presenta 
 | Símptoma | Causa probable | Solució |
 |---|---|---|
 | La fórmula dona error | ID diferent (majúscula, espai, guió), `=` oblidat, claudàtors simples | Copiar l'ID del camp *Número ID* i enganxar-la |
-| La fórmula no s'accepta | Funció de full de càlcul que Moodle no té (`IF`, `AND`, `ISBLANK`) o separador incorrecte | Traduir-la amb l'Annex A |
-| Resultat estrany amb tasques no lliurades | Moodle tracta la nota buida de manera diferent a un full de càlcul | Comprovar-ho al curs de proves; usar `[[X]]>0` com a condició |
+| La fórmula no s'accepta (error de «multiplicació implícita») | Arguments separats amb comes; o funcions inexistents (`ISBLANK`, `NOT`, `<>`, textos) | Separar amb `;` i usar l'Annex A.3 |
+| La condició dona un resultat absurd | Comparació sense parèntesis (`[[A]]-[[B]]>2`) | Escriure `([[A]]-[[B]])>2` |
+| Resultat estrany amb tasques no lliurades | Moodle compta la nota buida com a 0 | Usar `[[X]]>0` (o `min(1;ceil([[X]]))`) per a saber si té nota |
 | El total no quadra | Agregacions diferents entre categories, escales barrejades | Revisar *Configuració del butlletí d'avaluació* |
 | L'alumnat veu massa columnes | Ítems intermedis visibles | Amagar-los (la fórmula continua funcionant) |
 | L'alumnat veu la nota abans que el feedback | Ítem visible abans d'acabar de corregir | Amagar l'ítem o usar «Amagat fins a» |
@@ -260,39 +261,56 @@ El guió de la Sessió 2 anuncia una sessió final on cada participant presenta 
 
 ---
 
-## Annex A · De la sintaxi del guió a la sintaxi d'Aules ⚠ Verifica
+## Annex A · De la sintaxi del guió a la sintaxi d'Aules
 
-Els guions escriuen les fórmules com en un full de càlcul. El qualificador de Moodle (i, per tant, d'Aules) té un conjunt de funcions més reduït. **Tot aquest annex s'ha de comprovar a la instància d'Aules EaD abans de la Sessió 2.**
+Els guions escriuen les fórmules com en un full de càlcul (`IF`, `AND`, `ISBLANK`, comes). El qualificador d'Aules és el de Moodle, que té un motor propi i més limitat. Aquest annex s'ha revisat amb el **codi font de Moodle** (`lib/evalmath/evalmath.class.php`, `lib/mathslib.php`, `lib/grade/grade_item.php`) i **totes les fórmules s'han executat amb el motor real de Moodle** (versions 3.9, 4.1 i 4.5) amb valors de prova. Vegeu `eines/prova-formules/`.
 
-### A.1 Equivalències
+> ⚠ **Allò que no s'ha pogut comprovar:** la instància concreta d'Aules EaD (versió i possibles personalitzacions) i els separadors del paquet d'idioma valencià. Proveu almenys una fórmula de cada tipus al curs de proves abans de la Sessió 2.
 
-| Al guió | A Aules (Moodle) | Observacions |
+### A.1 Què accepta el motor de Moodle
+
+| Element | Accepta? | Detall |
 |---|---|---|
-| `AVERAGE(a, b)` | `average(a; b)` | |
-| `MAX(…)`, `MIN(…)`, `SUM(…)` | `max(…)`, `min(…)`, `sum(…)` | |
-| `ROUND(x, 1)` | `round(x; 1)` | |
-| `IF(cond, a, b)` | `ifthenelse(cond; a; b)` | Disponible en versions recents de Moodle |
-| `AND(c1, c2)` / `OR(…)` | `cond_and(c1; c2)` / `cond_or(…)` | |
-| `ISBLANK(x)`, `x<>""` | — no existeix — | Comproveu com es tracta una nota buida (probablement com a 0) i useu `[[X]]>0` |
-| `NOT(…)` | — no existeix — | Invertiu la condició |
-| `"REVISAR"`, `"OK"` | — només números — | Retorneu 1 / 0 i expliqueu-ho al nom de l'ítem |
-| `0.7` i separador `,` | probablement `0,7` i separador `;` | Depén de l'idioma de la interfície: en valencià la coma és decimal |
+| `average`, `max`, `min`, `sum`, `round(x; d)`, `mod`, `power` | ✅ | Funcions del motor des de sempre |
+| `floor`, `ceil`, `abs`, `sqrt` | ✅ | Funcions bàsiques |
+| `+ - * /` i parèntesis | ✅ | |
+| Comparadors `>`, `<`, `>=`, `<=`, `==` | ✅ | Retornen 1 (cert) o 0 (fals). **No hi ha `<>` ni `!=`** |
+| Condicional `if(cond; a; b)` (sinònim `ifthenelse`) | ✅ al nucli de Moodle 3.9–5.0 (MDL-14274) | **Si la vostra Aules el rebutja, useu la columna «Sense condicionals» de l'A.3**, que només usa funcions bàsiques |
+| `and(…)` / `or(…)` (sinònims `cond_and`, `cond_or`) | ✅ igual que `if` | |
+| `ISBLANK`, `NOT`, textos entre cometes (`"OK"`) | ❌ | Error de fórmula. Només es poden retornar números |
+| Majúscules (`IF`, `MAX`) | ✅ | La fórmula es passa a minúscules abans de calcular |
 
-### A.2 Fórmules principals traduïdes
+### A.2 Tres regles que expliquen quasi tots els errors
 
-| Fórmula | Proposta per a Aules |
-|---|---|
-| Acumulatiu | `=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` |
-| Evolutiu | `=ifthenelse([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])` |
-| Suficiència | `=ifthenelse(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])` |
-| Última evidència | `=ifthenelse([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` |
-| Compensació | `=ifthenelse(cond_and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` |
-| Requisit mínim | `=ifthenelse([[PCTE]]>=5;[[PCTE]];0)` |
-| Mínim suau | `=ifthenelse([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)` |
-| Millor de tres | `=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` |
-| Ponderada 70/30 | `=[[CTO]]*0,7+[[CTE]]*0,3` |
-| Progrés | `=[[PCTE_FINAL]]-[[PCTE_T1]]` *(un ítem no pot tindre nota negativa: fixeu el mínim de l'ítem o sumeu 10)* |
-| Alerta de dispersió (cas 4) | `=ifthenelse(max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])>2;1;0)` |
+1. **Separador `;` i coma decimal.** El formulari *Edita el càlcul* tradueix la fórmula segons l'idioma: la **coma decimal** del valencià es converteix en punt. Si separeu els arguments amb comes, `if([[T3]]>0,[[T3]],[[T2]])` es llig com `if(gi1>0.gi1.gi2)` i dona un error de «multiplicació implícita» (clau interna `implicitmultiplicationnotallowed`). **Separeu sempre amb `;`** i escriviu els decimals amb coma (`0,7`).
+2. **La nota buida val 0.** Moodle compta una tasca no qualificada com a 0 dins de la fórmula («a la manera del full de càlcul»); si *totes* les notes de la fórmula estan buides, el resultat queda buit. Per a preguntar «té nota?» useu `[[X]]>0`.
+3. **Poseu parèntesis a les comparacions.** En el motor de Moodle els comparadors tenen **més prioritat que la suma i la resta**: `[[A]]-[[B]]>2` es calcula com `[[A]]-([[B]]>2)`. Comprovat: amb A = 7 i B = 6 dona 1 en lloc de 0. Escriviu sempre `([[A]]-[[B]])>2`.
+
+### A.3 Fórmules del taller per a Aules (totes comprovades)
+
+La columna **Sense condicionals** dona el mateix resultat només amb `min`, `max`, `floor`, `ceil`, `average` i `round`. És la versió recomanada per a enganxar a Aules si no teniu confirmat que `if` funciona. El truc és un «interruptor» que val 1 o 0: `min(1;floor(x/5))` val 1 si x ≥ 5, i `min(1;ceil(x))` val 1 si x té nota (> 0).
+
+| Fórmula | Amb condicional | Sense condicionals (recomanada) | Proves superades |
+|---|---|---|---|
+| Acumulatiu | — | `=average([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | |
+| Evolutiu | `=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])` | `=[[PCTE_T3]]+[[PCTE_T2]]*(1-min(1;ceil([[PCTE_T3]])))` | 4/6/8 → 8 · 4/6/buida → 6 |
+| Suficiència | `=if(average([[PCTE_T1]];[[PCTE_T2]])>=5;[[PCTE_T3]];[[PCTE_T2]])` | `=[[PCTE_T2]]+([[PCTE_T3]]-[[PCTE_T2]])*min(1;floor(average([[PCTE_T1]];[[PCTE_T2]])/5))` | 4/6/8 → 8 · 3/4/8 → 4 · 5/5/9 → 9 |
+| Última evidència | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` | `=[[PCTE_FINAL]]+average([[PCTE_T1]];[[PCTE_T2]])*(1-min(1;ceil([[PCTE_FINAL]])))` | 4/6/8 → 8 · 4/6/buida → 5 |
+| Compensació (llindar 4) | `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` | `=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))` | Anna 6,5 · Berta 3 · Carla 4 · David 2 |
+| Requisit mínim | `=if([[PCTE]]>=5;[[PCTE]];0)` | `=[[PCTE]]*min(1;floor([[PCTE]]/5))` | 7 → 7 · 5 → 5 · 4,9 → 0 |
+| Mínim suau | `=if([[PCTE]]>=5;[[PCTE]];[[PCTE]]/2)` | `=[[PCTE]]/2*(1+min(1;floor([[PCTE]]/5)))` | 7 → 7 · 4 → 2 |
+| Millor de tres | — | `=max([[PCTE_T1]];[[PCTE_T2]];[[PCTE_T3]])` | 4/8/6 → 8 |
+| Ponderada 70/30 | — | `=[[CTO]]*0,7+[[CTE]]*0,3` | 8/5 → 7,1 |
+| 70 % final + 30 % procés (cas 1) | `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]]*0,7+average([[PCTE_T1]];[[PCTE_T2]])*0,3;average([[PCTE_T1]];[[PCTE_T2]]))` | `=average([[PCTE_T1]];[[PCTE_T2]])+0,7*([[PCTE_FINAL]]-min(1;ceil([[PCTE_FINAL]]))*average([[PCTE_T1]];[[PCTE_T2]]))` | 4/6/8 → 7,1 · 4/6/buida → 5 |
+| Progrés normalitzat (cas 2) | `=if(and([[PCTE_T1]]>0;[[PCTE_FINAL]]>0);round(([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1);0)` | `=round(min(1;ceil([[PCTE_T1]]))*min(1;ceil([[PCTE_FINAL]]))*([[PCTE_FINAL]]-[[PCTE_T1]])/(10-[[PCTE_T1]])*10;1)` | 3→7: 5,7 · 7→8: 3,3 |
+| Rúbrica ponderada (cas 3) | — | `=round([[PCTE_ADEQUACIO]]*0,2+[[PCTE_COHERENCIA]]*0,35+[[PCTE_CORRECCIO]]*0,3+[[PCTE_RIQU]]*0,15;1)` | |
+| Alerta de dispersió (cas 4) | `=if((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))>2;1;0)` | `=min(1;floor((max([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]])-min([[MED_GA]];[[MED_GB]];[[MED_GC]];[[MED_GD]]))/2))` *(avisa a partir de 2, no de «més de 2»)* | grups del cas 4 → 1 · grups de CTO → 0 |
+| Ajust limitat (cas 5) | `=if([[PCTE_NOTA]]>=4;[[PCTE_NOTA]]+min([[PCTE_AJUST]];1);[[PCTE_NOTA]])` | `=[[PCTE_NOTA]]+min([[PCTE_AJUST]];1)*min(1;floor([[PCTE_NOTA]]/4))` | 4+1 → 5 · 4+3 → 5 · 3+1 → 3 |
+
+**Límits que cal conéixer:**
+- El resultat d'un element calculat es retalla entre la seua qualificació mínima i màxima. Un **progrés negatiu** (o la diferència simple `=[[PCTE_FINAL]]-[[PCTE_T1]]`) queda en 0 si el mínim de l'element és 0.
+- Al **progrés normalitzat**, si la primera nota és un 10 hi ha una divisió entre zero i la fórmula dona error per a eixe alumne.
+- Les versions «sense condicionals» suposen notes sobre 10 i llindars positius. Si canvieu l'escala (p. ex. sobre 100), cal adaptar els divisors (`/5` → `/50`).
 
 ### A.3 Altres afirmacions dels guions per verificar
 - **Canviar el Número ID d'un ítem.** El guió diu que no es pot sense esborrar l'ítem. A Moodle el Número ID normalment **sí** es pot editar i les fórmules es guarden internament amb l'identificador de l'ítem. Comproveu-ho abans de dir-ho en veu alta; el consell de dissenyar la nomenclatura abans continua sent bo.

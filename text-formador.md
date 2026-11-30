@@ -4,7 +4,7 @@
 
 Aquest document és el text que cal dir, diapositiva per diapositiva, amb el temps de cada tram, per a les dues sessions síncrones. Les frases en cita (`>`) són per a dir en veu alta. El text en *cursiva i claudàtors* són accions teues: què cliques, què mostres, què demanes al xat. Les línies que comencen per ⚠ són avisos per a tu. Les diapositives es numeren per sessió: **1.4** és la diapositiva 4 de la Sessió 1.
 
-Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un full de càlcul. **Abans de la Sessió 2, prova-les a Aules amb l'Annex A de `guio-formador.md`**: el qualificador de Moodle usa `ifthenelse`, `cond_and` i probablement `;` com a separador.
+Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un full de càlcul. **Per a escriure-les a Aules, useu l'Annex A de `guio-formador.md`**: s'hi separa amb `;`, els decimals van amb coma, no hi ha `ISBLANK` ni textos, i hi ha una versió de cada fórmula sense condicionals, comprovada amb el motor de Moodle.
 
 ## Resum de temps
 
@@ -476,7 +476,7 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 > El risc: premia un mal planificador. Qui no ha treballat en tot el curs però fa una bona tasca final pot obtindre una nota alta.
 
-⚠ A Aules la sintaxi és diferent i no hi ha manera directa de detectar «buit». Vegeu l'Annex A de `guio-formador.md`.
+⚠ A Aules la nota buida compta com a 0 i no existeix `<>`. Fórmula per a Aules: `=[[PCTE_T3]]+[[PCTE_T2]]*(1-min(1;ceil([[PCTE_T3]])))` o, si la vostra instància accepta el condicional, `=if([[PCTE_T3]]>0;[[PCTE_T3]];[[PCTE_T2]])`.
 
 ## Diapositiva 2.9 · Model 3: suficiència (0:28 – 0:32 · 4 min)
 
@@ -518,7 +518,7 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 *[Si pots, escriu la fórmula en directe en un document compartit. To tranquil: «no és tan complicat com sembla la primera vegada».]*
 
-⚠ `ISBLANK` i `NOT` no existeixen al qualificador de Moodle. A Aules: `=ifthenelse([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` (verifica-ho abans).
+⚠ `ISBLANK` i `NOT` no existeixen al qualificador de Moodle. Fórmula per a Aules: `=[[PCTE_FINAL]]+average([[PCTE_T1]];[[PCTE_T2]])*(1-min(1;ceil([[PCTE_FINAL]])))` (o `=if([[PCTE_FINAL]]>0;[[PCTE_FINAL]];average([[PCTE_T1]];[[PCTE_T2]]))` si s'accepta el condicional). Separeu sempre amb `;`: amb comes dona un error de «multiplicació implícita».
 
 ## Diapositiva 2.11 · La nomenclatura dels IDs (0:37 – 0:40 · 3 min)
 
@@ -616,7 +616,7 @@ Les fórmules s'escriuen amb la sintaxi dels guions originals, que és la d'un f
 
 > En David té un 9 en CTO i un 2 en CTE. Amb la mitjana tindria un 5,5 i aprovaria. Amb esta fórmula té un 2: el domini de la llengua requereix un mínim en totes dues competències.
 
-⚠ A Aules: `=ifthenelse(cond_and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))` (verifica-ho).
+⚠ Fórmula per a Aules: `=min([[CTO]];[[CTE]])+abs([[CTO]]-[[CTE]])/2*min(1;floor([[CTO]]/4))*min(1;floor([[CTE]]/4))` (o `=if(and([[CTO]]>=4;[[CTE]]>=4);([[CTO]]+[[CTE]])/2;min([[CTO]];[[CTE]]))`). Comprovada amb els quatre alumnes de la taula.
 
 ## Diapositiva 2.17 · Requisit mínim (1:01 – 1:05 · 4 min)
 
