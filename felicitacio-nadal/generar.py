@@ -1,15 +1,8 @@
 # Genera index.html: felicitació animada (SVG estàtic + animació CSS).
 # Ús: python3 generar.py index.html
-import sys, random, base64, io, os
-from PIL import Image
+import sys, random, math
 OUT = sys.argv[1]
-FACES = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cares')
-HW, HH = 76, 86      # mida del cap (foto) dins la figura
-def face_uri(i):
-    im = Image.open(os.path.join(FACES, f'h{i}.png')); b = io.BytesIO()
-    im.save(b, 'WEBP', quality=88, method=6)
-    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
-HEADS = ''.join(f'<image id="hd{i}" width="{HW}" height="{HH}" x="{-HW/2}" y="{-272-HH}" href="{face_uri(i)}"/>' for i in range(8))
+HEADS = ''
 
 G = 548                      # línia de terra (peus)
 
@@ -149,7 +142,7 @@ def f_torso(p):
     s += f'<path d="{TORSO}" fill="url(#sh)"/>'
     return s
 
-HAT = ('<g transform="translate(0,-15) scale(1.35) translate(0,82)"><g class="hat"><path d="M-25,-322 C-20,-352 6,-366 30,-350 C24,-346 20,-342 22,-330Z" fill="#d1232f"/>'
+HAT = ('<g transform="translate(0,-22) scale(1.12) translate(0,40)"><g class="hat"><path d="M-25,-322 C-20,-352 6,-366 30,-350 C24,-346 20,-342 22,-330Z" fill="#d1232f"/>'
        '<path d="M-25,-322 C-20,-352 6,-366 30,-350" fill="none" stroke="#a5141f" stroke-width="2" opacity=".5"/>'
        '<circle cx="32" cy="-349" r="7" fill="#fff"/><rect x="-28" y="-332" width="56" height="13" rx="6.5" fill="#fff"/></g></g>')
 
@@ -245,6 +238,112 @@ def side(i, p):
         inner = f'<g transform="scale(-1,1)">{inner}</g>'
     return f'<g class="sidev">{inner}</g>'
 
+
+# ================= ESTIL CARTOON (cara groga, ulls grans, traç gruixut) =================
+YEL, MUZ, INK = '#ffd521', '#d9b35c', '#2a1d16'
+SKIN = [YEL]*8; SKIN_D = [YEL]*8
+LOOK = [dict(h='side', beard=True), dict(h='bun', lash=True), dict(h='curly', lash=True),
+        dict(h='short', muzzle=True), dict(h='long', lash=True), dict(h='mid', lash=True),
+        dict(h='neat', muzzle=True), dict(h='long', lash=True)]
+
+def scallop(cx, cy, rx, ry, a0, a1, n, closed=True):
+    pts = [(cx + rx*math.cos(math.radians(a0 + (a1-a0)*k/n)), cy + ry*math.sin(math.radians(a0 + (a1-a0)*k/n))) for k in range(n+1)]
+    dpath = f'M{pts[0][0]:.1f},{pts[0][1]:.1f}'
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        r = math.hypot(x1-x0, y1-y0) * .62
+        dpath += f' A{r:.1f},{r:.1f} 0 0 1 {x1:.1f},{y1:.1f}'
+    return dpath + ('Z' if closed else '')
+
+def P_(d, c, extra=''): return f'<path d="{d}" fill="{c}"{extra}/>'
+
+HEAD_F = 'M-20,-280 C-23,-296 -23,-322 -19,-331 C-12,-339 12,-339 19,-331 C23,-322 23,-296 20,-280 C13,-273 -13,-273 -20,-280Z'
+LONG_B = 'M-23,-318 C-30,-286 -30,-256 -35,-230 C-20,-225 20,-225 35,-230 C30,-256 30,-286 23,-318Z'
+MID_B  = 'M-23,-318 C-29,-292 -30,-270 -34,-254 C-20,-249 20,-249 34,-254 C30,-270 29,-292 23,-318Z'
+
+def cf_back(i, p):
+    L, c = LOOK[i], p['hc']; h = L['h']
+    s = ''
+    if h == 'long':  s += P_(LONG_B, c)
+    if h == 'mid':   s += P_(MID_B, c)
+    if h == 'bun':   s += f'<circle cx="0" cy="-344" r="10" fill="{c}"/>'
+    if h == 'curly': s += P_(scallop(0, -292, 40, 50, 0, 360, 18), c)
+    return s
+
+def cf_head(i, p):
+    L, c = LOOK[i], p['hc']; h = L['h']
+    s = ''
+    s += f'<rect x="-8" y="-286" width="16" height="18" fill="{YEL}"/>'
+    s += f'<ellipse cx="-21" cy="-303" rx="4.5" ry="6.5" fill="{YEL}"/><ellipse cx="21" cy="-303" rx="4.5" ry="6.5" fill="{YEL}"/>'
+    s += P_(HEAD_F, YEL)
+    if L.get('muzzle'):
+        s += P_('M-17,-300 C-22,-283 -12,-274 0,-274 C12,-274 22,-283 17,-300 C10,-295 -10,-295 -17,-300Z', MUZ, ' class="ns"')
+    if L.get('beard'):
+        s += P_('M-21,-306 C-22,-284 -12,-270 0,-269 C12,-270 22,-284 21,-306 C17,-296 12,-292 7,-295 C3,-291 -3,-291 -7,-295 C-12,-292 -17,-296 -21,-306Z', c)
+    # boca, nas, ulls
+    s += P_('M-10,-291 Q0,-279 10,-291 Q0,-287 -10,-291Z', '#7b2020')
+    s += P_('M-6.5,-289.6 Q0,-287.6 6.5,-289.6 L6,-288 Q0,-286.6 -6,-288Z', '#fff', ' class="ns"')
+    s += f'<circle cx="-8.5" cy="-311" r="8" fill="#fff"/><circle cx="8.5" cy="-311" r="8" fill="#fff"/>'
+    s += f'<circle cx="-7" cy="-310" r="2" fill="{INK}" class="ns"/><circle cx="7" cy="-310" r="2" fill="{INK}" class="ns"/>'
+    s += P_('M-3.5,-306 C-5,-297 5,-297 3.5,-306', YEL)
+    if L.get('lash'):
+        s += f'<path d="M-15,-317 L-19,-320 M-13,-319 L-16,-323 M15,-317 L19,-320 M13,-319 L16,-323" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>'
+    if p.get('glasses'):
+        s += (f'<g stroke="#111" stroke-width="4.2"><rect x="-21" y="-319" width="20" height="15" rx="3.5" fill="#9fc7e8" fill-opacity=".35"/>'
+              f'<rect x="1" y="-319" width="20" height="15" rx="3.5" fill="#9fc7e8" fill-opacity=".35"/><path d="M-1,-314 L1,-314 M-21,-314 L-25,-312 M21,-314 L25,-312" fill="none"/></g>')
+    # cabell davant
+    if h == 'side':  s += P_('M-21,-310 C-23,-332 -12,-342 4,-341 C17,-340 24,-331 21,-310 C19,-322 13,-326 6,-326 C-4,-330 -15,-324 -21,-310Z', c)
+    if h == 'neat':  s += P_('M-21,-310 C-23,-336 -8,-347 8,-344 C19,-342 24,-332 21,-310 C18,-325 12,-329 4,-328 C-6,-332 -16,-325 -21,-310Z', c)
+    if h == 'short': s += P_('M-21,-310 L-22,-330 L-16,-338 L-10,-334 L-4,-342 L3,-336 L10,-342 L14,-335 L21,-333 L21,-310 C16,-324 -16,-324 -21,-310Z', c)
+    if h == 'bun':   s += P_('M-21,-310 C-22,-334 -8,-340 0,-340 C8,-340 22,-334 21,-310 C18,-326 8,-330 0,-330 C-8,-330 -18,-326 -21,-310Z', c)
+    if h == 'curly': s += P_(scallop(0, -326, 25, 13, 180, 360, 7, False) + ' C14,-322 -14,-322 -25,-326Z', c)
+    if h == 'long':  s += P_('M-22,-304 C-24,-332 -10,-342 0,-338 C10,-342 24,-332 22,-304 C20,-322 10,-330 2,-332 C-6,-330 -18,-322 -22,-304Z', c)
+    if h == 'mid':   s += P_('M-22,-304 C-24,-334 -4,-344 10,-338 C20,-334 24,-322 22,-304 C16,-320 6,-326 -6,-326 C-14,-324 -20,-316 -22,-304Z', c)
+    return s
+
+HEAD_S = 'M-18,-282 C-22,-296 -22,-326 -14,-334 C-4,-340 14,-338 19,-328 C23,-318 22,-292 16,-280 C6,-274 -10,-276 -18,-282Z'
+
+def cs_head(i, p):
+    L, c = LOOK[i], p['hc']; h = L['h']
+    s = ''
+    if h in ('long', 'mid'):
+        end = -232 if h == 'long' else -256
+        s += P_(f'M-4,-336 C14,-342 26,-326 27,-306 C29,-286 29,-262 28,{end} L6,{end-4} C10,-262 10,-292 6,-304Z', c)
+    if h == 'bun':   s += f'<circle cx="16" cy="-334" r="9.5" fill="{c}"/>'
+    if h == 'curly': s += P_(scallop(8, -296, 26, 44, 0, 360, 15), c)
+    s += f'<rect x="-6" y="-286" width="14" height="18" fill="{YEL}"/>'
+    s += P_(HEAD_S, YEL)
+    if L.get('muzzle'): s += P_('M-20,-300 C-27,-292 -24,-278 -10,-276 C2,-276 8,-284 8,-292 C0,-290 -10,-292 -20,-300Z', MUZ, ' class="ns"')
+    else:               s += P_('M-19,-300 C-26,-294 -24,-280 -12,-277', YEL)
+    if L.get('beard'):  s += P_('M-23,-298 C-24,-282 -14,-272 -2,-272 C10,-272 16,-282 17,-296 L10,-300 C6,-290 -4,-288 -12,-292 L-18,-297Z', c)
+    s += f'<ellipse cx="6" cy="-305" rx="4.5" ry="6.5" fill="{YEL}"/><path d="M7,-308 C4,-306 4,-303 7,-301" fill="none" stroke="{INK}" stroke-width="1.6"/>'
+    s += f'<path d="M-22,-289 Q-17,-284 -11,-288" fill="none" stroke="{INK}" stroke-width="2.2" stroke-linecap="round"/>'
+    s += P_('M-20,-306 C-28,-306 -33,-303 -31,-298.5 C-29,-296 -22,-297 -19,-299Z', YEL)
+    s += f'<circle cx="-17" cy="-314" r="8" fill="#fff"/><circle cx="-21" cy="-313" r="2" fill="{INK}" class="ns"/>'
+    if L.get('lash'): s += f'<path d="M-21,-321 L-24,-325 M-17,-322 L-18,-326" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>'
+    if p.get('glasses'):
+        s += f'<g stroke="#111" stroke-width="4.2"><rect x="-29" y="-321" width="20" height="15" rx="3.5" fill="#9fc7e8" fill-opacity=".35"/><path d="M-9,-315 L6,-311"/></g>'
+    if h in ('side', 'neat', 'bun'):
+        s += P_('M-18,-326 C-14,-343 10,-345 19,-330 C23,-320 22,-306 19,-296 L12,-300 C12,-314 0,-324 -18,-326Z', c)
+    if h == 'short':
+        s += P_('M-16,-330 L-12,-340 L-4,-336 L2,-344 L8,-337 L16,-340 L18,-330 C23,-320 22,-306 19,-296 L12,-298 C12,-310 4,-322 -16,-330Z', c)
+    if h in ('long', 'mid'):
+        s += P_('M-20,-322 C-14,-342 12,-344 20,-328 L12,-306 C10,-318 0,-326 -20,-322Z', c)
+    if h == 'curly':
+        s += P_(scallop(-4, -328, 20, 10, 180, 360, 6, False) + ' C6,-322 -10,-322 -24,-328Z', c)
+    return s
+
+def front(i, p):
+    return (f'<g class="front">{cf_back(i,p)}{f_leg(p,-1)}{f_leg(p,1)}'
+            f'{f_arm(i,p,-1, p.get("wave"))}{f_arm(i,p,1)}{f_torso(p)}{cf_head(i,p)}{HAT}</g>')
+
+def side(i, p):
+    face_right = (p['side'] == 'L') != (p['mode'] == 'moon')
+    inner = (f'<g class="bob">{s_arm(i,p,True)}{s_leg(p,True)}{s_leg(p,False)}'
+             f'{s_torso(p)}{cs_head(i,p)}{s_arm(i,p,False)}</g>')
+    if face_right:
+        inner = f'<g transform="scale(-1,1)">{inner}</g>'
+    return f'<g class="sidev">{inner}</g>'
+
 # ---------- PERSONA ----------
 def person(i, p, k):
     sx = -130 if p['side'] == 'L' else 1130
@@ -256,7 +355,7 @@ def person(i, p, k):
     st = (f'--x:{p["x"]}px;--sx:{sx}px;--dur:{dur:.2f}s;--d:{dl:.2f}s;--a:{arr:.2f}s;'
           f'--T:{T}s;--T2:{T/2}s;--h:{-T/2:.2f}s;--hd:{FIRST + 7*GAP + .45 + k*.09:.2f}s')
     return (f'<g class="p {mode}" style="{st}">'
-            f'<ellipse cx="0" cy="0" rx="{40*p["s"]:.0f}" ry="7" fill="#3a2510" opacity=".18"/>'
+            f'<ellipse class="ns" cx="0" cy="0" rx="{40*p["s"]:.0f}" ry="7" fill="#3a2510" opacity=".22"/>'
             f'<g transform="scale({p["s"]})"><g class="trip">{side(i,p)}</g>'
             f'<g class="hop">{front(i,p)}</g></g></g>')
 
@@ -305,7 +404,10 @@ svg{display:block;width:100%;height:auto}
 .bob{animation:bob var(--T2) ease-in-out var(--d) infinite}
 @keyframes bob{0%,100%{transform:translateY(10px)}50%{transform:translateY(0)}}
 .th,.kn,.ft{animation:th var(--T) linear var(--d) infinite}
-.far{filter:brightness(.72)}
+.far{filter:brightness(.78)}
+.p :is(path,rect,ellipse,circle):not([stroke]):not(.ns){stroke:#2a1d16;stroke-width:2.6;stroke-linejoin:round}
+.boil{animation:boil .36s steps(1) infinite}
+@keyframes boil{0%{filter:url(#r1)}33%{filter:url(#r2)}66%{filter:url(#r3)}}
 .kn{animation-name:kn}.ft{animation-name:ft}
 .far .th,.far .kn,.far .ft{animation-delay:calc(var(--d) + var(--h))}
 @keyframes th{0%,100%{transform:rotate(24deg)}15%{transform:rotate(16deg)}35%{transform:rotate(-6deg)}50%{transform:rotate(-22deg)}65%{transform:rotate(-10deg)}82%{transform:rotate(18deg)}}
@@ -348,7 +450,7 @@ svg{display:block;width:100%;height:auto}
 @keyframes fall{to{transform:translate(var(--fx),640px)}}
 .b{animation:tw 1.6s ease-in-out var(--bd) infinite alternate}
 @keyframes tw{to{opacity:.35}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.f{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.boil{filter:url(#r1)}.f{display:none}}
 '''
 CSS = (CSS.replace('GG', str(G)).replace('HOP2', f'{HOP+.12:.2f}').replace('HOP', f'{HOP:.2f}')
           .replace('FLASH', f'{FLASH:.2f}').replace('TXT2', f'{TXT+.5:.2f}').replace('TXT', f'{TXT:.2f}'))
@@ -361,7 +463,7 @@ html = f'''<!DOCTYPE html>
 <title>Bon Nadal! Bones festes!</title>
 <meta name="claude:search" content="Felicitació de Nadal animada feta amb HTML, SVG i CSS. Vuit personatges il·lustrats entren caminant de perfil pels dos costats, cadascun amb la seva gràcia (un corre i frena, una salta, un fa el moonwalk, una ensopega), es giren cap a la càmera, els cauen barrets de Pare Noel, salten, hi ha un flaix de foto i apareix Bon Nadal! Bones festes! mentre neva. Postal nadalenca, christmas card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
@@ -385,6 +487,12 @@ html = f'''<!DOCTYPE html>
  <pattern id="knit" width="10" height="10" patternUnits="userSpaceOnUse">
   <rect width="10" height="10" fill="#a8c3dc"/><path d="M0,0 L5,6 L10,0" fill="none" stroke="#8eaecb" stroke-width="2"/>
  </pattern>
+
+ <filter id="r1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+ <filter id="r2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+ <filter id="r3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .55 0"/></filter>
+ <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .35 0"/></filter>
  <linearGradient id="sh" x1="0" x2="1">
   <stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#000" stop-opacity="0"/>
   <stop offset=".62" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".26"/>
@@ -397,23 +505,23 @@ html = f'''<!DOCTYPE html>
 </defs>
 
 <rect width="1000" height="620" fill="url(#wallG)"/>
-<g stroke="#c9ad93" stroke-width="3" opacity=".7">{wall}</g>
+<g stroke="#a98b6e" stroke-width="3" stroke-linecap="round" filter="url(#r2)">{wall}</g>
 <rect y="330" width="1000" height="218" fill="#dcc4a2"/>
-<rect y="330" width="1000" height="10" fill="#cdb18d"/>
+<rect y="330" width="1000" height="10" fill="#cdb18d"/><path d="M0,330 H1000 M0,340 H1000 M0,548 H1000" stroke="#2a1d16" stroke-width="3" filter="url(#r1)"/>
 <g fill="#b89a72" opacity=".35"><circle cx="90" cy="420" r="3"/><circle cx="300" cy="470" r="2"/><circle cx="640" cy="400" r="3"/><circle cx="880" cy="490" r="2"/><circle cx="470" cy="510" r="2"/><circle cx="760" cy="440" r="2.5"/></g>
 <rect y="548" width="1000" height="72" fill="#d8ccb6"/>
-<g stroke="#bfb29a" stroke-width="2">{tiles}</g>
+<g stroke="#a99c84" stroke-width="2.2" filter="url(#r3)">{tiles}</g>
 <path d="M0,22 Q125,52 250,24 T500,24 T750,24 T1000,24" fill="none" stroke="#3b3b3b" stroke-width="2"/>
 {bulbs}
 
-<g transform="translate(50,55) scale(.9)">{people}</g>
+<g class="boil"><g transform="translate(50,55) scale(.9)">{people}</g></g>
 
-<rect width="1000" height="620" fill="url(#vig)" pointer-events="none"/>
-<g class="msg" font-family="Pacifico, 'Brush Script MT', cursive" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
- <text x="500" y="104" font-size="76" fill="#b3122e" stroke-width="12">Bon Nadal!</text>
+<rect width="1000" height="620" filter="url(#paper)" opacity=".5"/><rect width="1000" height="620" filter="url(#grain)" opacity=".28"/>
+<g class="msg" font-family="'Luckiest Guy', Impact, sans-serif" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
+ <text x="500" y="106" font-size="80" fill="#ffd521" stroke="#2a1d16" stroke-width="14">Bon Nadal!</text>
 </g>
-<g class="msg msg2" font-family="Pacifico, 'Brush Script MT', cursive" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
- <text x="500" y="164" font-size="44" fill="#1f6b45" stroke-width="10">Bones festes!</text>
+<g class="msg msg2 boil2" font-family="'Luckiest Guy', Impact, sans-serif" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
+ <text x="500" y="164" font-size="46" fill="#fff" stroke="#c3202f" stroke-width="11">Bones festes!</text>
 </g>
 <g>{snow}</g>
 <rect class="flash" width="1000" height="620" fill="#fff"/>
@@ -427,5 +535,7 @@ html = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
+import re
+html = re.sub(r'<(path|ellipse)[^>]*fill="url\(#(sh|faceSh)\)"/>', '', html)
 open(OUT, 'w').write(html)
 print('ok', round(ALL,2), round(TXT,2))
