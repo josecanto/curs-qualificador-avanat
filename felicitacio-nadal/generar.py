@@ -1,7 +1,16 @@
 # Genera index.html: felicitació animada (SVG estàtic + animació CSS).
 # Ús: python3 generar.py index.html
-import sys, random
+import sys, random, base64, io, os
+from PIL import Image
 OUT = sys.argv[1]
+FACES = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cares')
+HW, HH = 76, 86      # mida del cap (foto) dins la figura
+def face_uri(i):
+    im = Image.open(os.path.join(FACES, f'h{i}.png')); b = io.BytesIO()
+    im.save(b, 'WEBP', quality=88, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+HEADS = ''.join(f'<image id="hd{i}" width="{HW}" height="{HH}" x="{-HW/2}" y="{-272-HH}" href="{face_uri(i)}"/>' for i in range(8))
+
 G = 548                      # línia de terra (peus)
 
 SKIN = ['#eec3a1', '#f2cbb0', '#edc09d', '#e4b391', '#f0c6a6', '#f3ceb4', '#ecc1a0', '#f0c9aa']
@@ -38,7 +47,6 @@ def f_hair_back(p):
     c = p['hc']; h = p['hair']
     if h == 'long':  return f'<path d="M-23,-312 C-29,-270 -31,-250 -33,-226 L33,-226 C31,-250 29,-270 23,-312Z" fill="{c}"/>'
     if h == 'mid':   return f'<path d="M-23,-312 C-28,-282 -30,-266 -33,-254 L33,-254 C30,-266 28,-282 23,-312Z" fill="{c}"/>'
-    if h == 'bun':   return f'<circle cx="9" cy="-336" r="9.5" fill="{c}"/>'
     if h == 'curly':
         return ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in
             [(-26,-304,11),(-30,-286,11),(-31,-266,11),(-27,-248,10),(26,-304,11),(30,-286,11),(31,-266,11),(27,-248,10),(0,-322,16)])
@@ -141,13 +149,14 @@ def f_torso(p):
     s += f'<path d="{TORSO}" fill="url(#sh)"/>'
     return s
 
-HAT = ('<g class="hat"><path d="M-25,-322 C-20,-352 6,-366 30,-350 C24,-346 20,-342 22,-330Z" fill="#d1232f"/>'
+HAT = ('<g transform="translate(0,-15) scale(1.35) translate(0,82)"><g class="hat"><path d="M-25,-322 C-20,-352 6,-366 30,-350 C24,-346 20,-342 22,-330Z" fill="#d1232f"/>'
        '<path d="M-25,-322 C-20,-352 6,-366 30,-350" fill="none" stroke="#a5141f" stroke-width="2" opacity=".5"/>'
-       '<circle cx="32" cy="-349" r="7" fill="#fff"/><rect x="-28" y="-332" width="56" height="13" rx="6.5" fill="#fff"/></g>')
+       '<circle cx="32" cy="-349" r="7" fill="#fff"/><rect x="-28" y="-332" width="56" height="13" rx="6.5" fill="#fff"/></g></g>')
 
 def front(i, p):
     return (f'<g class="front">{f_hair_back(p)}{f_leg(p,-1)}{f_leg(p,1)}'
-            f'{f_arm(i,p,-1, p.get("wave"))}{f_arm(i,p,1)}{f_torso(p)}{f_face(i,p)}{f_hair_front(p)}{HAT}</g>')
+            f'{f_arm(i,p,-1, p.get("wave"))}{f_arm(i,p,1)}{f_torso(p)}'
+            f'<rect x="-8" y="-292" width="16" height="24" fill="{SKIN_D[i]}"/><use href="#hd{i}"/>{HAT}</g>')
 
 # ---------- SIDE (de perfil, mirant a l'esquerra) ----------
 def s_leg(p, far):
@@ -176,7 +185,16 @@ def s_arm(i, p, far):
             f'<path d="M-8.5,-4 Q0,-9 8.5,-4 L6.5,100 L-6.5,100Z" fill="{p["arm"]}"/>'
             f'<ellipse cx="-1" cy="108" rx="6.5" ry="10" fill="{SKIN[i]}"/>{dark}</g></g>')
 
-def s_head(i, p):
+def s_head(i, p, flip=False):
+    fl = ' transform="scale(-1,1)"' if flip else ''
+    c = p['hc']
+    back = ''
+    if p['hair'] in ('long','mid','curly'):
+        L = -232 if p['hair'] != 'mid' else -256
+        back = f'<path d="M-4,-330 C22,-326 30,-300 28,-262 L26,{L} L4,{L+4} C10,-270 10,-300 -4,-306Z" fill="{c}"/>'
+    return back + f'<rect x="-7" y="-292" width="15" height="24" fill="{SKIN_D[i]}"/><g{fl}><use href="#hd{i}"/></g>'
+
+def s_head_old(i, p):
     c, sk, skd = p['hc'], SKIN[i], SKIN_D[i]
     h = p['hair']
     back = ''
@@ -220,9 +238,9 @@ def s_torso(p):
     return s
 
 def side(i, p):
-    inner = (f'<g class="bob">{s_arm(i,p,True)}{s_leg(p,True)}{s_leg(p,False)}'
-             f'{s_torso(p)}{s_head(i,p)}{s_arm(i,p,False)}</g>')
     face_right = (p['side'] == 'L') != (p['mode'] == 'moon')
+    inner = (f'<g class="bob">{s_arm(i,p,True)}{s_leg(p,True)}{s_leg(p,False)}'
+             f'{s_torso(p)}{s_head(i,p,face_right)}{s_arm(i,p,False)}</g>')
     if face_right:
         inner = f'<g transform="scale(-1,1)">{inner}</g>'
     return f'<g class="sidev">{inner}</g>'
@@ -323,7 +341,7 @@ svg{display:block;width:100%;height:auto}
 @keyframes hop{45%{transform:translateY(-24px)}}
 .flash{opacity:0;animation:flash .7s ease-out FLASHs backwards}
 @keyframes flash{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
-.msg{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) TXTs both;transform-origin:500px 120px}
+.msg{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) TXTs both;transform-origin:500px 110px}
 .msg2{animation-delay:TXT2s}
 @keyframes pop{from{opacity:0;transform:scale(.4) translateY(30px)}}
 .f{fill:#fff;opacity:.85;animation:fall var(--fd) linear var(--fdl) infinite}
@@ -352,6 +370,7 @@ html = f'''<!DOCTYPE html>
 <svg viewBox="0 0 1000 620" role="img" aria-labelledby="t">
 <title id="t">Vuit persones arriben caminant, es giren cap a la càmera, es posen barrets de Pare Noel i apareix: Bon Nadal! Bones festes!</title>
 <defs>
+ {HEADS}
  <pattern id="plaid" width="16" height="16" patternUnits="userSpaceOnUse">
   <rect width="16" height="16" fill="#2c3a55"/><rect width="16" height="5" y="5" fill="#8a7a62" opacity=".8"/>
   <rect width="5" height="16" x="5" fill="#8a7a62" opacity=".6"/><rect width="16" height="1.5" y="12" fill="#d9d2c3" opacity=".7"/>
@@ -387,14 +406,14 @@ html = f'''<!DOCTYPE html>
 <path d="M0,22 Q125,52 250,24 T500,24 T750,24 T1000,24" fill="none" stroke="#3b3b3b" stroke-width="2"/>
 {bulbs}
 
-{people}
+<g transform="translate(50,55) scale(.9)">{people}</g>
 
 <rect width="1000" height="620" fill="url(#vig)" pointer-events="none"/>
 <g class="msg" font-family="Pacifico, 'Brush Script MT', cursive" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
- <text x="500" y="126" font-size="84" fill="#b3122e" stroke-width="12">Bon Nadal!</text>
+ <text x="500" y="104" font-size="76" fill="#b3122e" stroke-width="12">Bon Nadal!</text>
 </g>
 <g class="msg msg2" font-family="Pacifico, 'Brush Script MT', cursive" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
- <text x="500" y="194" font-size="50" fill="#1f6b45" stroke-width="10">Bones festes!</text>
+ <text x="500" y="164" font-size="44" fill="#1f6b45" stroke-width="10">Bones festes!</text>
 </g>
 <g>{snow}</g>
 <rect class="flash" width="1000" height="620" fill="#fff"/>
