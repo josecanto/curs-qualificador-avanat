@@ -1,153 +1,339 @@
-# Genera index.html (SVG estàtic + animació CSS). Ús: python3 generar.py index.html
-import sys
+# Genera index.html: felicitació animada (SVG estàtic + animació CSS).
+# Ús: python3 generar.py index.html
+import sys, random
 OUT = sys.argv[1]
-GROUND = 545
-START_X = 1120
-SPEED = 380        # unitats/s
-STEP = 0.5         # durada d'un pas (s)
-FIRST_ARRIVAL, GAP = 2.6, 1.0
+G = 548                      # línia de terra (peus)
 
-SKIN = ['#f1c7a5', '#f3cdb0', '#efc2a0', '#e8b896', '#f2c9a8', '#f4cfb3', '#efc4a3', '#f2cbab']
+SKIN = ['#eec3a1', '#f2cbb0', '#edc09d', '#e4b391', '#f0c6a6', '#f3ceb4', '#ecc1a0', '#f0c9aa']
+SKIN_D = ['#cf9a78', '#d7a387', '#cf9876', '#c48c6a', '#d29d7d', '#d8a78c', '#cd9878', '#d3a083']
 
-# x final, escala, roba
+# Ordre a la foto (esquerra → dreta). side: per on entren. mode: personalitat en caminar.
 P = [
- dict(x=165, s=1.00, hair='short', hc='#3a2a20', beard=True, glasses=True,
-      top='#1f8a55', jacket='url(#plaid)', arm='url(#plaid)', legs='#a8977f', shoes='#2a2a2a'),
- dict(x=270, s=.88, hair='bun', hc='#6b4a32',
-      top='#7a1f3a', arm='#7a1f3a', legs='#a9c3dc', wide=True, shoes='#e9e9e9'),
- dict(x=368, s=.935, hair='curly', hc='#7a4e2d',
-      top='url(#stripes)', arm='url(#stripes)', legs='#26262a', shoes='#f2f2f2'),
- dict(x=452, s=.967, hair='short', hc='#2b2420',
-      top='#1b1b1d', arm='#1b1b1d', legs='#23314a', shoes='#5b5f5c', hood=True),
- dict(x=530, s=.952, hair='long', hc='#5a3a28',
-      top='#f3efe6', arm='#f3efe6', legs='#2f4a73', shoes='#b08a6a', boots=True),
- dict(x=610, s=.946, hair='mid', hc='#d8b56a', glasses=True,
-      top='#1f2740', arm='#1f2740', legs='#1f2740', wide=True, shoes='#f2f2f2'),
- dict(x=710, s=1.00, hair='short', hc='#2a211c', glasses=True,
-      top='url(#shirt)', arm='url(#shirt)', legs='#9a6a45', shoes='#1d1d1d', belt=True),
- dict(x=820, s=.97, hair='long', hc='#cdbf9f', glasses=True,
-      top='#f7f7f7', arm='#f7f7f7', vest=True, legs='#6f93bd', wide=True, shoes='#7a1e2a'),
+ dict(x=162, s=1.00, side='L', mode='walk', hair='short', hc='#3a2a20', beard=True, glasses=True,
+      top='#1f8a55', shirt='url(#plaid)', arm='url(#plaid)', legs='#a8977f', shoes='#262626', shoe='sneak'),
+ dict(x=268, s=.885, side='L', mode='skip', hair='bun', hc='#6b4a32',
+      top='#7a1f3a', arm='#7a1f3a', legs='#b3cbe2', wide=True, shoes='#ececec', shoe='sneak', neck='round'),
+ dict(x=366, s=.935, side='L', mode='skip', hair='curly', hc='#7a4e2d',
+      top='url(#stripes)', arm='url(#stripes)', legs='#26262a', shoes='#f4f4f4', shoe='sneak', neck='round'),
+ dict(x=452, s=.965, side='L', mode='walk', hair='short', hc='#2b2420', wave=True,
+      top='#1c1c1e', arm='#1c1c1e', legs='#26344d', shoes='#5d625e', shoe='sneak', hood=True),
+ dict(x=532, s=.95, side='R', mode='run', hair='long', hc='#5a3a28',
+      top='#f4f0e7', arm='#f4f0e7', legs='#2f4a73', shoes='#b58e6c', shoe='boot', collar=True),
+ dict(x=612, s=.945, side='R', mode='walk', hair='mid', hc='#d6b066', glasses=True,
+      top='#1f2740', arm='#1f2740', legs='#1f2740', wide=True, shoes='#f4f4f4', shoe='sneak', bow=True),
+ dict(x=712, s=1.00, side='R', mode='moon', hair='short', hc='#2a211c', glasses=True,
+      top='url(#shirt)', arm='url(#shirt)', legs='#9a6a45', shoes='#161616', shoe='dress', belt=True, collar=True),
+ dict(x=822, s=.97, side='R', mode='trip', hair='long', hc='#cdbf9f', glasses=True,
+      top='#f7f7f7', arm='#f7f7f7', vest=True, legs='#7296bf', wide=True, shoes='#7a1e2a', shoe='dress'),
 ]
+ORDER = [3, 4, 2, 5, 1, 6, 0, 7]          # qui entra primer
+SPEED = dict(walk=255, skip=255, run=560, moon=175, trip=255)
+PERIOD = dict(walk=.9, skip=.9, run=.5, moon=1.1, trip=.9)
+FIRST, GAP = 2.7, .95
 
-def hair_back(p):
-    c = p['hc']
-    if p['hair'] == 'long':
-        return f'<path d="M-29,-312 Q-31,-250 -36,-238 L36,-238 Q31,-250 29,-312 Z" fill="{c}"/>'
-    if p['hair'] == 'mid':
-        return f'<path d="M-29,-312 Q-31,-268 -34,-258 L34,-258 Q31,-268 29,-312 Z" fill="{c}"/>'
-    if p['hair'] == 'curly':
-        cs = [(-30,-300,12),(-33,-280,12),(-34,-260,12),(30,-300,12),(33,-280,12),(34,-260,12),(-25,-245,10),(25,-245,10)]
-        return ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x,y,r in cs)
-    if p['hair'] == 'bun':
-        return f'<circle cx="14" cy="-336" r="10" fill="{c}"/>'
+def d(*a): return ' '.join(str(x) for x in a)
+
+# ---------- FRONT (de cara) ----------
+def f_hair_back(p):
+    c = p['hc']; h = p['hair']
+    if h == 'long':  return f'<path d="M-23,-312 C-29,-270 -31,-250 -33,-226 L33,-226 C31,-250 29,-270 23,-312Z" fill="{c}"/>'
+    if h == 'mid':   return f'<path d="M-23,-312 C-28,-282 -30,-266 -33,-254 L33,-254 C30,-266 28,-282 23,-312Z" fill="{c}"/>'
+    if h == 'bun':   return f'<circle cx="9" cy="-336" r="9.5" fill="{c}"/>'
+    if h == 'curly':
+        return ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in
+            [(-26,-304,11),(-30,-286,11),(-31,-266,11),(-27,-248,10),(26,-304,11),(30,-286,11),(31,-266,11),(27,-248,10),(0,-322,16)])
     return ''
 
-def hair_front(p):
-    c = p['hc']
-    cap = f'<path d="M-27,-303 Q-28,-334 0,-335 Q28,-334 27,-303 Q24,-320 6,-322 Q-14,-318 -27,-303 Z" fill="{c}"/>'
-    if p['hair'] == 'curly':
-        cs = [(-18,-328,10),(-4,-333,10),(10,-331,10),(22,-322,9),(-26,-316,8)]
-        cap += ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x,y,r in cs)
+def f_hair_front(p):
+    c = p['hc']; h = p['hair']
+    if h == 'short':
+        s = f'<path d="M-22,-298 C-25,-327 -12,-337 2,-336 C17,-336 25,-326 22,-298 C21,-311 15,-318 7,-318 C-3,-323 -15,-317 -22,-298Z" fill="{c}"/>'
+    elif h == 'bun':
+        s = f'<path d="M-22,-302 C-24,-328 -10,-334 0,-334 C10,-334 24,-328 22,-302 C19,-317 10,-324 0,-324 C-10,-324 -19,-317 -22,-302Z" fill="{c}"/>'
+    elif h == 'curly':
+        s = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in
+            [(-17,-326,10),(-4,-332,10),(9,-331,10),(20,-322,9),(-23,-314,8),(23,-310,7)])
+    else:   # long / mid: ratlla
+        s = (f'<path d="M-23,-296 C-25,-326 -10,-336 0,-334 C10,-336 25,-326 23,-296 C21,-313 10,-322 3,-327 C-6,-320 -19,-314 -23,-296Z" fill="{c}"/>'
+             f'<path d="M-22,-300 C-26,-284 -25,-270 -28,-258 L-21,-262 C-20,-276 -20,-290 -19,-300Z" fill="{c}"/>'
+             f'<path d="M22,-300 C26,-284 25,-270 28,-258 L21,-262 C20,-276 20,-290 19,-300Z" fill="{c}"/>')
+    s += f'<ellipse cx="-6" cy="-326" rx="9" ry="3.5" fill="#fff" opacity=".13"/>'
     if p.get('beard'):
-        cap += f'<path d="M-24,-304 Q-24,-278 0,-276 Q24,-278 24,-304 Q18,-290 0,-291 Q-18,-290 -24,-304 Z" fill="{c}"/>'
-    return cap
+        s += (f'<path d="M-21,-306 C-21,-281 -12,-272 0,-271 C12,-272 21,-281 21,-306 C18,-294 13,-292 8,-295 '
+              f'C4,-290 -4,-290 -8,-295 C-13,-292 -18,-294 -21,-306Z" fill="{c}"/>'
+              f'<path d="M-9,-294 Q0,-299 9,-294 Q0,-296 -9,-294Z" fill="{c}"/>')
+    return s
 
-def face(p):
-    f = ('<circle cx="-9" cy="-307" r="2.6" fill="#2a1d17"/><circle cx="9" cy="-307" r="2.6" fill="#2a1d17"/>'
-         '<circle cx="-15" cy="-297" r="4" fill="#e89a8c" opacity=".45"/><circle cx="15" cy="-297" r="4" fill="#e89a8c" opacity=".45"/>'
-         '<path d="M-8,-294 Q0,-287 8,-294" fill="none" stroke="#7a3328" stroke-width="2.4" stroke-linecap="round"/>')
-    if p.get('beard'):
-        f = f.replace('#7a3328', '#f5e6dc')
+def f_face(i, p):
+    hc, sk, skd = p['hc'], SKIN[i], SKIN_D[i]
+    s = (f'<ellipse cx="-21" cy="-304" rx="4" ry="7" fill="{sk}"/><ellipse cx="21" cy="-304" rx="4" ry="7" fill="{sk}"/>'
+         f'<rect x="-8" y="-286" width="16" height="18" fill="{skd}"/>'
+         f'<ellipse cx="0" cy="-305" rx="21" ry="25" fill="{sk}"/>'
+         f'<ellipse cx="0" cy="-305" rx="21" ry="25" fill="url(#faceSh)"/>'
+         f'<ellipse cx="-8" cy="-307" rx="2.2" ry="2.8" fill="#2a1d17"/><ellipse cx="8" cy="-307" rx="2.2" ry="2.8" fill="#2a1d17"/>'
+         f'<circle cx="-7.3" cy="-308" r=".8" fill="#fff"/><circle cx="8.7" cy="-308" r=".8" fill="#fff"/>'
+         f'<path d="M-12,-314 Q-8,-316.5 -4,-314.5 M4,-314.5 Q8,-316.5 12,-314" stroke="{hc}" stroke-width="2" fill="none" stroke-linecap="round"/>'
+         f'<path d="M-1,-306 Q-3.5,-299 -1,-297.5 Q1.5,-296.5 3,-298" stroke="{skd}" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+         f'<ellipse cx="-13" cy="-298" rx="4.5" ry="2.6" fill="#e58c86" opacity=".3"/><ellipse cx="13" cy="-298" rx="4.5" ry="2.6" fill="#e58c86" opacity=".3"/>'
+         f'<path d="M-8,-292 Q0,-283 8,-292 Q0,-289.5 -8,-292Z" fill="#8a2f2f"/><path d="M-6.5,-291.3 Q0,-289.4 6.5,-291.3 L6,-289.8 Q0,-288.2 -6,-289.8Z" fill="#fff"/>')
     if p.get('glasses'):
-        f += ('<g fill="none" stroke="#2b2b2b" stroke-width="2"><circle cx="-10" cy="-307" r="7"/>'
-              '<circle cx="10" cy="-307" r="7"/><path d="M-3,-308 L3,-308"/></g>')
-    return f
+        s += ('<g fill="none" stroke="#262626" stroke-width="1.8"><rect x="-15.5" y="-313" width="12" height="10" rx="4"/>'
+              '<rect x="3.5" y="-313" width="12" height="10" rx="4"/><path d="M-3.5,-309 Q0,-311 3.5,-309 M-15.5,-310 L-20,-311 M15.5,-310 L20,-311"/></g>')
+    return s
 
-def leg(p, side):
-    x = -17 if side < 0 else 17
-    w = 30 if p.get('wide') else 25
-    f = 3 if p.get('wide') else 0
-    shoe = (f'<rect x="-13" y="92" width="26" height="58" rx="6" fill="{p["shoes"]}"/>' if p.get('boots')
-            else f'<ellipse cx="{side*3}" cy="148" rx="17" ry="8" fill="{p["shoes"]}"/>')
-    cls = 'l1' if side < 0 else 'l2'
-    return (f'<g transform="translate({x},-150)"><g class="{cls}">'
-            f'<path d="M{-w/2},0 L{-w/2 - f},144 L{w/2 + f},144 L{w/2},0 Z" fill="{p["legs"]}"/>'
-            f'{shoe}</g></g>')
+def f_leg(p, sd):
+    w = 15 if not p.get('wide') else 16
+    fl = 4 if p.get('wide') else 0
+    x = 16 * sd
+    s = f'<path d="M{x-w},-152 L{x-w+2-fl},-12 L{x+w-2+fl},-12 L{x+w},-152Z" fill="{p["legs"]}"/>'
+    s += f'<path d="M{x-w},-152 L{x-w+2-fl},-12 L{x+w-2+fl},-12 L{x+w},-152Z" fill="url(#sh)"/>'
+    sh = p['shoes']
+    if p['shoe'] == 'boot':
+        s += f'<path d="M{x-12},-66 L{x+12},-66 L{x+12},-8 Q{x+13},2 {x+sd*4+14},2 L{x+sd*4-14},2 Q{x-13},2 {x-12},-8Z" fill="{sh}"/>'
+        s += f'<path d="M{x-12},-66 L{x+12},-66 L{x+12},-8 L{x-12},-8Z" fill="url(#sh)"/>'
+    else:
+        s += f'<path d="M{x-12},-13 L{x+12},-13 Q{x+16+sd*2},-6 {x+15+sd*2},1 L{x-15+sd*2},1 Q{x-16+sd*2},-6 {x-12},-13Z" fill="{sh}"/>'
+        if p['shoe'] == 'sneak':
+            s += f'<rect x="{x-15+sd*2}" y="-2" width="30" height="3.5" rx="1.5" fill="#fff" opacity=".85"/>'
+        else:
+            s += f'<ellipse cx="{x+sd*2}" cy="-9" rx="6" ry="2" fill="#fff" opacity=".25"/>'
+    return s
 
-def arm(p, side, skin):
-    cls = 'a1' if side < 0 else 'a2'
-    return (f'<g transform="translate({side*44},-266) rotate({-side*7})"><g class="{cls}">'
-            f'<rect x="-8" y="-4" width="16" height="108" rx="8" fill="{p["arm"]}"/>'
-            f'<circle cx="0" cy="108" r="8.5" fill="{skin}"/></g></g>')
+def f_arm(i, p, sd, wave=False):
+    cls = ' class="wave"' if wave else ''
+    return (f'<g transform="translate({43*sd},-262) rotate({-7*sd})"><g{cls}>'
+            f'<path d="M-8,-3 Q0,-7 8,-3 L6.5,100 L-6.5,100Z" fill="{p["arm"]}"/>'
+            f'<path d="M-8,-3 Q0,-7 8,-3 L6.5,100 L-6.5,100Z" fill="url(#sh)"/>'
+            f'<ellipse cx="0" cy="108" rx="7" ry="10" fill="{SKIN[i]}"/></g></g>')
 
-def person(i, p):
-    skin = SKIN[i]
-    dist = START_X - p['x']
-    dur = dist / SPEED
-    arrive = FIRST_ARRIVAL + i * GAP
-    delay = arrive - dur
-    steps = dur / STEP
-    torso = 'M-36,-274 Q-46,-270 -46,-252 L-40,-146 L40,-146 L46,-252 Q46,-270 36,-274 Z'
-    extra = ''
-    if p.get('jacket'):
-        extra += (f'<path d="M-36,-274 Q-46,-270 -46,-252 L-40,-146 L-16,-146 L-14,-274 Z" fill="{p["jacket"]}"/>'
-                  f'<path d="M36,-274 Q46,-270 46,-252 L40,-146 L16,-146 L14,-274 Z" fill="{p["jacket"]}"/>')
+TORSO = 'M-26,-274 C-38,-273 -45,-268 -45,-252 L-40,-200 L-39,-148 L39,-148 L40,-200 L45,-252 C45,-268 38,-273 26,-274Z'
+
+def f_torso(p):
+    s = f'<path d="{TORSO}" fill="{p["top"]}"/>'
+    if p.get('shirt'):   # camisa oberta de quadres
+        s += (f'<path d="M-26,-274 C-38,-273 -45,-268 -45,-252 L-40,-200 L-39,-148 L-15,-148 L-12,-262 L-20,-274Z" fill="{p["shirt"]}"/>'
+              f'<path d="M26,-274 C38,-273 45,-268 45,-252 L40,-200 L39,-148 L15,-148 L12,-262 L20,-274Z" fill="{p["shirt"]}"/>'
+              '<path d="M-20,-274 L-8,-262 L-14,-250Z M20,-274 L8,-262 L14,-250Z" fill="#2c3a55"/>')
+    if p.get('neck') == 'round':
+        s += '<path d="M-13,-273 Q0,-262 13,-273" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="4"/>'
     if p.get('hood'):
-        extra += ('<path d="M-22,-274 Q0,-258 22,-274" fill="none" stroke="#333" stroke-width="6"/>'
-                  '<text x="0" y="-232" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#fff">UTRECHT</text>'
-                  '<text x="0" y="-219" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#fff">UNIVERSITY</text>'
-                  '<circle cx="0" cy="-203" r="5" fill="#fff"/>'
-                  '<rect x="-24" y="-186" width="48" height="26" rx="5" fill="#111"/>')
+        s += ('<path d="M-24,-274 Q0,-254 24,-274" fill="none" stroke="#2c2c2e" stroke-width="7"/>'
+              '<path d="M-6,-266 L-7,-236 M6,-266 L7,-236" stroke="#d8d8d8" stroke-width="1.6"/>'
+              '<text x="0" y="-222" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="11" fill="#fff">UTRECHT</text>'
+              '<text x="0" y="-210" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="#fff">UNIVERSITY</text>'
+              '<circle cx="0" cy="-197" r="4.5" fill="#fff"/>'
+              '<path d="M-26,-182 L26,-182 L30,-158 L-30,-158Z" fill="#111"/>')
+    if p.get('collar'):
+        s += ('<path d="M-12,-275 L0,-258 L-3,-252 L-16,-266Z M12,-275 L0,-258 L3,-252 L16,-266Z" fill="#fff" opacity=".9"/>'
+              '<path d="M0,-256 L0,-150" stroke="#000" stroke-opacity=".12" stroke-width="1.4"/>'
+              '<circle cx="0" cy="-236" r="1.6" fill="#bbb"/><circle cx="0" cy="-214" r="1.6" fill="#bbb"/><circle cx="0" cy="-192" r="1.6" fill="#bbb"/>')
+    if p.get('bow'):
+        s += '<path d="M-14,-275 Q0,-262 14,-275" fill="none" stroke="#2b3550" stroke-width="5"/><path d="M-1,-266 L-6,-236 M1,-266 L5,-238" stroke="#2b3550" stroke-width="3.5" stroke-linecap="round"/>'
     if p.get('vest'):
-        extra += ('<path d="M-36,-270 Q-44,-266 -44,-250 L-40,-176 L40,-176 L44,-250 Q44,-266 36,-270 L6,-212 L0,-206 L-6,-212 Z" fill="url(#knit)"/>'
-                  '<path d="M-28,-268 L-2,-210 M28,-268 L2,-210" stroke="#c9343c" stroke-width="5"/>'
-                  '<path d="M-40,-178 L40,-178" stroke="#c9343c" stroke-width="5"/>'
-                  '<circle cx="-4" cy="-196" r="3" fill="#c9343c"/><circle cx="-4" cy="-186" r="3" fill="#c9343c"/>'
-                  '<path d="M-10,-280 L10,-280 L10,-268 L-10,-268 Z" fill="#f7f7f7"/>')
+        s += ('<path d="M-9,-282 L9,-282 L11,-268 L-11,-268Z" fill="#f7f7f7"/>'
+              '<path d="M-26,-272 C-38,-271 -43,-266 -43,-250 L-40,-172 L40,-172 L43,-250 C43,-266 38,-271 26,-272 L5,-214 L0,-208 L-5,-214Z" fill="url(#knit)"/>'
+              '<path d="M-24,-270 L-3,-212 M24,-270 L3,-212" stroke="#c9343c" stroke-width="5"/>'
+              '<path d="M-21,-270 L-1,-215" stroke="#fff" stroke-width="1.5"/>'
+              '<path d="M-40,-175 L40,-175" stroke="#c9343c" stroke-width="5"/>'
+              '<circle cx="-3" cy="-198" r="2.6" fill="#c9343c"/><circle cx="-3" cy="-186" r="2.6" fill="#c9343c"/>')
     if p.get('belt'):
-        extra += '<rect x="-40" y="-156" width="80" height="9" fill="#1c1c1c"/><rect x="-5" y="-157" width="10" height="11" fill="#9a9a9a"/>'
-    return f'''
-<g class="p" style="--x:{p["x"]}px;--dur:{dur:.2f}s;--d:{delay:.2f}s;--n:{steps:.2f}">
- <ellipse class="sh" cx="0" cy="0" rx="{38*p["s"]:.0f}" ry="7" fill="#000" opacity=".16"/>
- <g class="hop"><g transform="scale({p["s"]})"><g class="bob">
-  {leg(p,-1)}{leg(p,1)}
-  {hair_back(p)}
-  {arm(p,-1,skin)}{arm(p,1,skin)}
-  <path d="{torso}" fill="{p["top"]}"/>{extra}
-  <rect x="-8" y="-286" width="16" height="16" fill="{skin}"/>
-  <circle cx="0" cy="-305" r="25" fill="{skin}"/>
-  {hair_front(p)}{face(p)}
- </g></g></g>
-</g>'''
+        s += '<rect x="-39" y="-158" width="78" height="9" fill="#1c1c1c"/><rect x="-5" y="-159" width="10" height="11" rx="1" fill="none" stroke="#a8a8a8" stroke-width="2"/>'
+    s += f'<path d="{TORSO}" fill="url(#sh)"/>'
+    return s
 
-people = ''.join(person(i, p) for i, p in enumerate(P))
-ALL = FIRST_ARRIVAL + 7 * GAP
-HOP = ALL + 0.4
-TXT = ALL + 1.0
+HAT = ('<g class="hat"><path d="M-25,-322 C-20,-352 6,-366 30,-350 C24,-346 20,-342 22,-330Z" fill="#d1232f"/>'
+       '<path d="M-25,-322 C-20,-352 6,-366 30,-350" fill="none" stroke="#a5141f" stroke-width="2" opacity=".5"/>'
+       '<circle cx="32" cy="-349" r="7" fill="#fff"/><rect x="-28" y="-332" width="56" height="13" rx="6.5" fill="#fff"/></g>')
 
-# Neu: flocs amb posicions i retards fixos
-import random
+def front(i, p):
+    return (f'<g class="front">{f_hair_back(p)}{f_leg(p,-1)}{f_leg(p,1)}'
+            f'{f_arm(i,p,-1, p.get("wave"))}{f_arm(i,p,1)}{f_torso(p)}{f_face(i,p)}{f_hair_front(p)}{HAT}</g>')
+
+# ---------- SIDE (de perfil, mirant a l'esquerra) ----------
+def s_leg(p, far):
+    dark = ''
+    w = 14 if not p.get('wide') else 15
+    sh = p['shoes']
+    if p['shoe'] == 'boot':
+        foot = f'<path d="M-11,-62 L11,-62 L11,2 L-24,2 Q-26,-6 -14,-10Z" fill="{sh}" transform="translate(0,0)"/>'
+        shinpants = ''
+    else:
+        foot = f'<path d="M-11,-8 L11,-8 L12,2 L-22,2 Q-25,-6 -14,-9Z" fill="{sh}"/>'
+        if p['shoe'] == 'sneak':
+            foot += '<rect x="-23" y="0" width="35" height="3" rx="1.5" fill="#fff" opacity=".85"/>'
+    cls = 'far' if far else 'near'
+    return (f'<g transform="translate(0,-152)" class="{cls}"><g class="th">'
+            f'<path d="M-{w},-4 L{w},-4 L{w-1},78 L-{w-1},78Z" fill="{p["legs"]}"/>'
+            f'<g transform="translate(0,76)"><g class="kn">'
+            f'<path d="M-{w-1},-2 L{w-1},-2 L{w-3+(3 if p.get("wide") else 0)},66 L-{w-3+(3 if p.get("wide") else 0)},66Z" fill="{p["legs"]}"/>'
+            f'<g transform="translate(0,68)"><g class="ft">{foot}</g></g>'
+            f'</g></g>{dark}</g></g>')
+
+def s_arm(i, p, far):
+    dark = ''
+    cls = 'far' if far else 'near'
+    return (f'<g transform="translate(0,-264)" class="{cls}"><g class="ar">'
+            f'<path d="M-8.5,-4 Q0,-9 8.5,-4 L6.5,100 L-6.5,100Z" fill="{p["arm"]}"/>'
+            f'<ellipse cx="-1" cy="108" rx="6.5" ry="10" fill="{SKIN[i]}"/>{dark}</g></g>')
+
+def s_head(i, p):
+    c, sk, skd = p['hc'], SKIN[i], SKIN_D[i]
+    h = p['hair']
+    back = ''
+    if h == 'long':  back = f'<path d="M4,-326 C24,-322 30,-300 28,-262 L26,-228 L8,-232 C12,-260 12,-290 4,-300Z" fill="{c}"/>'
+    if h == 'mid':   back = f'<path d="M4,-326 C24,-322 30,-300 28,-272 L26,-254 L8,-258 C12,-275 12,-290 4,-300Z" fill="{c}"/>'
+    if h == 'curly': back = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in
+                                    [(14,-324,12),(22,-306,12),(24,-286,12),(22,-266,11),(16,-250,10),(-2,-330,12)])
+    if h == 'bun':   back = f'<circle cx="21" cy="-325" r="9.5" fill="{c}"/>'
+    s = back + (f'<rect x="-6" y="-286" width="14" height="18" fill="{skd}"/>'
+         f'<circle cx="0" cy="-306" r="23" fill="{sk}"/>'
+         f'<path d="M-21,-314 L-28,-300 L-21,-297Z" fill="{sk}"/>'
+         f'<ellipse cx="3" cy="-304" rx="4.5" ry="7" fill="{skd}"/>'
+         f'<ellipse cx="-13" cy="-309" rx="2" ry="2.7" fill="#2a1d17"/>'
+         f'<path d="M-17,-316 Q-13,-318 -9,-316" stroke="{c}" stroke-width="2" fill="none" stroke-linecap="round"/>'
+         f'<path d="M-21,-292 Q-16,-288 -12,-292" stroke="#8a2f2f" stroke-width="2" fill="none" stroke-linecap="round"/>'
+         f'<ellipse cx="-12" cy="-298" rx="4" ry="2.4" fill="#e58c86" opacity=".3"/>')
+    cap = (f'<path d="M-22,-312 C-18,-334 8,-338 20,-326 C26,-318 26,-304 22,-292 L16,-290 C14,-300 10,-308 4,-312 '
+           f'C-4,-316 -14,-318 -22,-312Z" fill="{c}"/>')
+    if h == 'curly':
+        cap += ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in [(-15,-326,9),(-3,-331,10),(10,-328,10)])
+    if h in ('long', 'mid'):
+        cap = (f'<path d="M-23,-306 C-22,-334 8,-338 20,-326 C26,-318 26,-304 24,-292 L10,-292 C10,-302 8,-312 2,-316 '
+               f'C-8,-318 -16,-316 -23,-306Z" fill="{c}"/>')
+    s += cap
+    if p.get('beard'):
+        s += f'<path d="M-24,-298 Q-22,-282 -10,-276 Q4,-274 12,-290 L10,-302 Q4,-292 -6,-294 Q-12,-292 -14,-296 Q-18,-292 -24,-298Z" fill="{c}"/>'
+    if p.get('glasses'):
+        s += '<g fill="none" stroke="#262626" stroke-width="1.8"><rect x="-20" y="-314" width="10" height="9.5" rx="3.5"/><path d="M-10,-310 L4,-308"/></g>'
+    return s
+
+def s_torso(p):
+    t = 'M-14,-276 C-26,-270 -27,-246 -24,-220 L-21,-148 L22,-148 L22,-230 C23,-262 20,-276 8,-277Z'
+    s = f'<path d="{t}" fill="{p["top"]}"/>'
+    if p.get('shirt'): s += '<path d="M-14,-276 C-26,-270 -27,-246 -24,-220 L-21,-148 L-12,-148 L-14,-270Z" fill="#1f8a55"/>'
+    if p.get('hood'):  s += '<path d="M2,-280 Q20,-282 18,-262 L8,-262Z" fill="#2c2c2e"/>'
+    if p.get('vest'):  s += ('<path d="M-12,-268 C-24,-262 -25,-246 -23,-220 L-21,-172 L22,-172 L22,-230 C23,-258 18,-270 8,-272Z" fill="url(#knit)"/>'
+                             '<path d="M-12,-268 L-22,-200 M-21,-174 L22,-174" stroke="#c9343c" stroke-width="5"/>')
+    if p.get('belt'):  s += '<rect x="-21" y="-158" width="43" height="9" fill="#1c1c1c"/>'
+    if p.get('bow'):   s += '<path d="M-14,-272 L-18,-240" stroke="#2b3550" stroke-width="3.5" stroke-linecap="round"/>'
+    s += f'<path d="{t}" fill="url(#sh)"/>'
+    return s
+
+def side(i, p):
+    inner = (f'<g class="bob">{s_arm(i,p,True)}{s_leg(p,True)}{s_leg(p,False)}'
+             f'{s_torso(p)}{s_head(i,p)}{s_arm(i,p,False)}</g>')
+    face_right = (p['side'] == 'L') != (p['mode'] == 'moon')
+    if face_right:
+        inner = f'<g transform="scale(-1,1)">{inner}</g>'
+    return f'<g class="sidev">{inner}</g>'
+
+# ---------- PERSONA ----------
+def person(i, p, k):
+    sx = -130 if p['side'] == 'L' else 1130
+    mode = p['mode']
+    dur = abs(p['x'] - sx) / SPEED[mode]
+    arr = FIRST + k * GAP
+    dl = arr - dur
+    T = PERIOD[mode]
+    st = (f'--x:{p["x"]}px;--sx:{sx}px;--dur:{dur:.2f}s;--d:{dl:.2f}s;--a:{arr:.2f}s;'
+          f'--T:{T}s;--T2:{T/2}s;--h:{-T/2:.2f}s;--hd:{FIRST + 7*GAP + .45 + k*.09:.2f}s')
+    return (f'<g class="p {mode}" style="{st}">'
+            f'<ellipse cx="0" cy="0" rx="{40*p["s"]:.0f}" ry="7" fill="#3a2510" opacity=".18"/>'
+            f'<g transform="scale({p["s"]})"><g class="trip">{side(i,p)}</g>'
+            f'<g class="hop">{front(i,p)}</g></g></g>')
+
+people = ''.join(person(i, P[i], k) for k, i in enumerate(ORDER))
+ALL = FIRST + 7 * GAP
+HOP, FLASH, TXT = ALL + 1.4, ALL + 2.1, ALL + 2.3
+
 random.seed(7)
 snow = ''.join(
     f'<circle class="f" cx="{random.uniform(0,1000):.0f}" cy="-10" r="{random.uniform(2,5):.1f}" '
-    f'style="--fd:{random.uniform(5,10):.1f}s;--fdl:-{random.uniform(0,10):.1f}s;--fx:{random.uniform(-40,40):.0f}px"/>'
-    for _ in range(46))
-
-# Llums
-bulbs = ''.join(
-    f'<circle class="b" cx="{x}" cy="{22 + 10*((x//50)%2)}" r="6" fill="{c}" style="--bd:-{(k%4)*0.4:.1f}s"/>'
-    for k, (x, c) in enumerate((x, ['#ffcf4a', '#e8364f', '#3fbf7f', '#59b7ff'][(x//50) % 4]) for x in range(25, 1000, 50)))
-
-# Blocs de la paret
+    f'style="--fd:{random.uniform(6,11):.1f}s;--fdl:-{random.uniform(0,11):.1f}s;--fx:{random.uniform(-50,50):.0f}px"/>'
+    for _ in range(50))
+cols = ['#ffcf4a', '#e8364f', '#3fbf7f', '#59b7ff']
+bulbs = ''.join(f'<circle class="b" cx="{x}" cy="{24 + 9*((x//50)%2)}" r="6" fill="{cols[(x//50)%4]}" style="--bd:-{((x//50)%4)*.4:.1f}s"/>'
+                for x in range(25, 1000, 50))
 wall = ''
 for r, y in enumerate(range(0, 330, 82)):
-    off = 0 if r % 2 == 0 else 170
-    wall += f'<line x1="0" y1="{y}" x2="1000" y2="{y}" />'
-    for x in range(off, 1000, 340):
-        wall += f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y+82}" />'
+    wall += f'<line x1="0" y1="{y}" x2="1000" y2="{y}"/>'
+    for x in range(0 if r % 2 == 0 else 170, 1000, 340):
+        wall += f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y+82}"/>'
+tiles = ''.join(f'<line x1="0" y1="{y}" x2="1000" y2="{y}"/>' for y in range(562, 620, 16)) + \
+        ''.join(f'<line x1="{x}" y1="548" x2="{x-30}" y2="620"/>' for x in range(0, 1060, 26))
 
-tiles = ''.join(f'<line x1="0" y1="{y}" x2="1000" y2="{y}"/>' for y in range(560, 620, 16)) + \
-        ''.join(f'<line x1="{x}" y1="545" x2="{x - 30}" y2="620"/>' for x in range(0, 1060, 26))
+CSS = '''
+:root{color-scheme:light dark}
+html,body{margin:0;background:#7d1d2c}
+body{min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box}
+body>div{width:min(100%,1000px)}
+.card{border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+svg{display:block;width:100%;height:auto}
+.replay{display:block;margin:14px auto 0;font:600 16px/1 system-ui,sans-serif;color:#fff;background:none;border:2px solid #fff;border-radius:999px;padding:12px 22px;cursor:pointer}
+.replay:focus-visible{outline:3px solid #ffcf4a;outline-offset:3px}
+
+/* desplaçament */
+.p{transform:translate(var(--x),GGpx);animation:move var(--dur) linear var(--d) both}
+.run{animation-timing-function:cubic-bezier(.3,.2,.5,1)}
+@keyframes move{from{transform:translate(var(--sx),GGpx)}}
+
+/* perfil mentre camina -> gir -> de cara */
+.sidev{transform:scaleX(0);animation:out .16s ease-in var(--a) backwards}
+@keyframes out{from{transform:none}}
+.front{animation:in .2s ease-out calc(var(--a) + .16s) backwards}
+@keyframes in{from{transform:scaleX(0)}}
+
+/* cicle de caminar */
+.bob{animation:bob var(--T2) ease-in-out var(--d) infinite}
+@keyframes bob{0%,100%{transform:translateY(10px)}50%{transform:translateY(0)}}
+.th,.kn,.ft{animation:th var(--T) linear var(--d) infinite}
+.far{filter:brightness(.72)}
+.kn{animation-name:kn}.ft{animation-name:ft}
+.far .th,.far .kn,.far .ft{animation-delay:calc(var(--d) + var(--h))}
+@keyframes th{0%,100%{transform:rotate(24deg)}15%{transform:rotate(16deg)}35%{transform:rotate(-6deg)}50%{transform:rotate(-22deg)}65%{transform:rotate(-10deg)}82%{transform:rotate(18deg)}}
+@keyframes kn{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}35%{transform:rotate(-4deg)}50%{transform:rotate(-12deg)}65%{transform:rotate(-60deg)}82%{transform:rotate(-22deg)}}
+@keyframes ft{0%,100%{transform:rotate(-16deg)}15%{transform:rotate(-2deg)}35%{transform:rotate(10deg)}50%{transform:rotate(26deg)}65%{transform:rotate(36deg)}82%{transform:rotate(0)}}
+.ar{animation:ar var(--T) ease-in-out var(--d) infinite}
+.far .ar{animation-name:ar2}
+@keyframes ar{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+@keyframes ar2{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+
+/* personalitats */
+.skip .bob{animation-name:skip}
+@keyframes skip{0%,100%{transform:translateY(10px)}50%{transform:translateY(-16px)}}
+.run .trip{transform:rotate(-9deg);animation:brake .5s ease-out calc(var(--a) - .45s) both}
+@keyframes brake{from{transform:rotate(-9deg)}55%{transform:rotate(12deg)}to{transform:rotate(0)}}
+.run .ar{animation-name:runar}.run .far .ar{animation-name:runar2}
+@keyframes runar{0%,100%{transform:rotate(-50deg)}50%{transform:rotate(45deg)}}
+@keyframes runar2{0%,100%{transform:rotate(45deg)}50%{transform:rotate(-50deg)}}
+.moon .th,.moon .kn,.moon .ft{animation-direction:reverse}
+.moon .ar{animation:none;transform:rotate(-8deg)}
+.moon .trip{transform:rotate(4deg)}
+.trip.trip{}
+.p.trip .trip{animation:stumble 1s ease-in-out calc(var(--a) - 1.2s) both}
+@keyframes stumble{0%{transform:none}25%{transform:rotate(-26deg) translateY(6px)}45%{transform:rotate(10deg)}62%{transform:rotate(-6deg)}80%,100%{transform:none}}
+.wave{animation:wave .5s ease-in-out calc(var(--a) + .5s) 4 alternate}
+@keyframes wave{0%{transform:rotate(130deg)}100%{transform:rotate(165deg)}}
+
+/* final: barrets, salt, flaix, text */
+.hat{animation:hat .7s cubic-bezier(.35,1.6,.6,1) var(--hd) backwards}
+@keyframes hat{from{transform:translateY(-420px) rotate(-30deg);opacity:1}}
+.hop{animation:hop .5s cubic-bezier(.3,0,.4,1) HOPs 2}
+.p:nth-of-type(even) .hop{animation-delay:HOP2s}
+@keyframes hop{45%{transform:translateY(-24px)}}
+.flash{opacity:0;animation:flash .7s ease-out FLASHs backwards}
+@keyframes flash{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
+.msg{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) TXTs both;transform-origin:500px 120px}
+.msg2{animation-delay:TXT2s}
+@keyframes pop{from{opacity:0;transform:scale(.4) translateY(30px)}}
+.f{fill:#fff;opacity:.85;animation:fall var(--fd) linear var(--fdl) infinite}
+@keyframes fall{to{transform:translate(var(--fx),640px)}}
+.b{animation:tw 1.6s ease-in-out var(--bd) infinite alternate}
+@keyframes tw{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.f{display:none}}
+'''
+CSS = (CSS.replace('GG', str(G)).replace('HOP2', f'{HOP+.12:.2f}').replace('HOP', f'{HOP:.2f}')
+          .replace('FLASH', f'{FLASH:.2f}').replace('TXT2', f'{TXT+.5:.2f}').replace('TXT', f'{TXT:.2f}'))
 
 html = f'''<!DOCTYPE html>
 <html lang="ca">
@@ -155,50 +341,16 @@ html = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bon Nadal! Bones festes!</title>
-<meta name="claude:search" content="Felicitació de Nadal animada feta amb HTML, SVG i CSS. Vuit personatges il·lustrats entren caminant un a un davant d'una paret fins a quedar junts en fila, fan un saltet i apareix el missatge Bon Nadal! Bones festes! mentre neva. Postal nadalenca, christmas card.">
+<meta name="claude:search" content="Felicitació de Nadal animada feta amb HTML, SVG i CSS. Vuit personatges il·lustrats entren caminant de perfil pels dos costats, cadascun amb la seva gràcia (un corre i frena, una salta, un fa el moonwalk, una ensopega), es giren cap a la càmera, els cauen barrets de Pare Noel, salten, hi ha un flaix de foto i apareix Bon Nadal! Bones festes! mentre neva. Postal nadalenca, christmas card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
-<style>
-:root{{color-scheme:light dark}}
-html,body{{margin:0;background:#7d1d2c}}
-body{{min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box}}
-body>div{{width:min(100%,1000px)}}
-.card{{border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}}
-svg{{display:block;width:100%;height:auto}}
-.replay{{display:block;margin:14px auto 0;font:600 16px/1 system-ui,sans-serif;color:#fff;background:none;border:2px solid #fff;border-radius:999px;padding:12px 22px;cursor:pointer}}
-.replay:focus-visible{{outline:3px solid #ffcf4a;outline-offset:3px}}
-
-.p{{transform:translate(var(--x),{GROUND}px);animation:walk var(--dur) linear var(--d) both}}
-@keyframes walk{{from{{transform:translate({START_X}px,{GROUND}px)}}to{{transform:translate(var(--x),{GROUND}px)}}}}
-.p .bob{{animation:bob {STEP/2}s ease-in-out var(--d) calc(var(--n) * 2) alternate}}
-@keyframes bob{{to{{transform:translateY(-5px)}}}}
-.p .l1,.p .l2,.p .a1,.p .a2{{animation:step {STEP}s ease-in-out var(--d) var(--n)}}
-.p .l2,.p .a2{{animation-name:step2}}
-@keyframes step{{25%{{transform:scaleY(.8)}}50%{{transform:none}}}}
-@keyframes step2{{75%{{transform:scaleY(.8)}}}}
-.p .a1,.p .a2{{animation-name:swing}}
-.p .a2{{animation-name:swing2}}
-@keyframes swing{{25%{{transform:rotate(16deg)}}75%{{transform:rotate(-16deg)}}}}
-@keyframes swing2{{25%{{transform:rotate(-16deg)}}75%{{transform:rotate(16deg)}}}}
-.p .hop{{animation:hop .55s cubic-bezier(.3,0,.4,1) {HOP:.2f}s 2}}
-.p:nth-of-type(even) .hop{{animation-delay:{HOP+0.12:.2f}s}}
-@keyframes hop{{40%{{transform:translateY(-22px)}}}}
-
-.msg{{animation:pop 1.1s cubic-bezier(.2,1.4,.4,1) {TXT:.2f}s both;transform-origin:500px 120px}}
-.msg2{{animation-delay:{TXT+0.5:.2f}s}}
-@keyframes pop{{from{{opacity:0;transform:scale(.4) translateY(30px)}}}}
-.f{{fill:#fff;opacity:.85;animation:fall var(--fd) linear var(--fdl) infinite}}
-@keyframes fall{{to{{transform:translate(var(--fx),640px)}}}}
-.b{{animation:tw 1.6s ease-in-out var(--bd) infinite alternate}}
-@keyframes tw{{to{{opacity:.35}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.f{{display:none}}}}
-</style>
+<style>{CSS}</style>
 </head>
 <body>
 <div>
 <div class="card" id="card">
 <svg viewBox="0 0 1000 620" role="img" aria-labelledby="t">
-<title id="t">Vuit persones arriben caminant una a una, es queden juntes i apareix: Bon Nadal! Bones festes!</title>
+<title id="t">Vuit persones arriben caminant, es giren cap a la càmera, es posen barrets de Pare Noel i apareix: Bon Nadal! Bones festes!</title>
 <defs>
  <pattern id="plaid" width="16" height="16" patternUnits="userSpaceOnUse">
   <rect width="16" height="16" fill="#2c3a55"/><rect width="16" height="5" y="5" fill="#8a7a62" opacity=".8"/>
@@ -214,38 +366,47 @@ svg{{display:block;width:100%;height:auto}}
  <pattern id="knit" width="10" height="10" patternUnits="userSpaceOnUse">
   <rect width="10" height="10" fill="#a8c3dc"/><path d="M0,0 L5,6 L10,0" fill="none" stroke="#8eaecb" stroke-width="2"/>
  </pattern>
- <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcc8"/><stop offset="1" stop-color="#e6cdb5"/></linearGradient>
+ <linearGradient id="sh" x1="0" x2="1">
+  <stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".3" stop-color="#000" stop-opacity="0"/>
+  <stop offset=".62" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".26"/>
+ </linearGradient>
+ <radialGradient id="faceSh" cx=".42" cy=".38" r=".7">
+  <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#7a3d20" stop-opacity=".22"/>
+ </radialGradient>
+ <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2dfcc"/><stop offset="1" stop-color="#e6cdb5"/></linearGradient>
+ <radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a1a0a" stop-opacity=".28"/></radialGradient>
 </defs>
 
-<rect width="1000" height="620" fill="url(#sky)"/>
+<rect width="1000" height="620" fill="url(#wallG)"/>
 <g stroke="#c9ad93" stroke-width="3" opacity=".7">{wall}</g>
-<rect y="330" width="1000" height="215" fill="#dcc4a2"/>
+<rect y="330" width="1000" height="218" fill="#dcc4a2"/>
 <rect y="330" width="1000" height="10" fill="#cdb18d"/>
-<g fill="#c3a57e" opacity=".35"><circle cx="90" cy="420" r="3"/><circle cx="300" cy="470" r="2"/><circle cx="640" cy="400" r="3"/><circle cx="880" cy="490" r="2"/><circle cx="470" cy="510" r="2"/></g>
-<rect y="545" width="1000" height="75" fill="#d8ccb6"/>
+<g fill="#b89a72" opacity=".35"><circle cx="90" cy="420" r="3"/><circle cx="300" cy="470" r="2"/><circle cx="640" cy="400" r="3"/><circle cx="880" cy="490" r="2"/><circle cx="470" cy="510" r="2"/><circle cx="760" cy="440" r="2.5"/></g>
+<rect y="548" width="1000" height="72" fill="#d8ccb6"/>
 <g stroke="#bfb29a" stroke-width="2">{tiles}</g>
-
-<path d="M0,20 Q125,50 250,22 T500,22 T750,22 T1000,22" fill="none" stroke="#3b3b3b" stroke-width="2"/>
+<path d="M0,22 Q125,52 250,24 T500,24 T750,24 T1000,24" fill="none" stroke="#3b3b3b" stroke-width="2"/>
 {bulbs}
 
 {people}
 
+<rect width="1000" height="620" fill="url(#vig)" pointer-events="none"/>
 <g class="msg" font-family="Pacifico, 'Brush Script MT', cursive" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
- <text x="500" y="128" font-size="84" fill="#b3122e" stroke-width="12">Bon Nadal!</text>
+ <text x="500" y="126" font-size="84" fill="#b3122e" stroke-width="12">Bon Nadal!</text>
 </g>
 <g class="msg msg2" font-family="Pacifico, 'Brush Script MT', cursive" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-linejoin="round">
- <text x="500" y="196" font-size="50" fill="#1f6b45" stroke-width="10">Bones festes!</text>
+ <text x="500" y="194" font-size="50" fill="#1f6b45" stroke-width="10">Bones festes!</text>
 </g>
 <g>{snow}</g>
+<rect class="flash" width="1000" height="620" fill="#fff"/>
 </svg>
 </div>
 <button class="replay" id="replay" type="button">Torna a veure-la</button>
 </div>
 <script>
-{{const b=document.getElementById('replay');b.addEventListener('click',()=>{{const c=document.getElementById('card');const n=c.cloneNode(true);c.replaceWith(n)}})}}
+{{const b=document.getElementById('replay');b.addEventListener('click',()=>{{const c=document.getElementById('card');c.replaceWith(c.cloneNode(true))}})}}
 </script>
 </body>
 </html>
 '''
 open(OUT, 'w').write(html)
-print('ok', ALL, TXT)
+print('ok', round(ALL,2), round(TXT,2))
