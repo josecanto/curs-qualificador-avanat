@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>4 · Les fórmules del taller</title>
+</head>
+<body>
+<p>Totes s'han comprovat amb el motor de càlcul de Moodle i valors de prova. Els <strong>pesos</strong> són exemples: substituïu-los pels de la vostra programació.</p>
+<h4>Batxillerat · Informàtica I</h4>
+<p><strong>Una CE com a mitjana dels seus criteris</strong></p>
+<pre><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
+</code></pre>
+<p><strong>Nota de la matèria</strong> (CE1 25 %, CE2 30 %, CE3 30 %, CE4 15 %)</p>
+<pre><code>=[[CE1]]*0,25+[[CE2]]*0,3+[[CE3]]*0,3+[[CE4]]*0,15
+</code></pre>
+<p><strong>Acumulatiu</strong></p>
+<pre><code>=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
+</code></pre>
+<p><strong>Evolutiu</strong></p>
+<pre><code>=if([[CE3_PFINAL]]&gt;0;[[CE3_PFINAL]];[[CE3_P2]])
+</code></pre>
+<p><strong>Suficiència</strong></p>
+<pre><code>=if(average([[CE3_P1]];[[CE3_P2]])&gt;=5;[[CE3_PFINAL]];[[CE3_P2]])
+</code></pre>
+<p><strong>Millor de tres pràctiques</strong></p>
+<pre><code>=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
+</code></pre>
+<p><strong>Progrés</strong> i <strong>progrés normalitzat</strong></p>
+<pre><code>=if(and([[CE3_P1]]&gt;0;[[CE3_PFINAL]]&gt;0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)
+</code></pre>
+<pre><code>=if(and([[CE3_P1]]&gt;0;[[CE3_PFINAL]]&gt;0);round(([[CE3_PFINAL]]-[[CE3_P1]])/(10-[[CE3_P1]])*10;1);0)
+</code></pre>
+<h4>Criteris avaluats com a resultats (escala de 1 a 4)</h4>
+<p>Un resultat és un ítem d'escala: els seus valors són 1 (<em>No assolit</em>), 2, 3 i 4 (<em>Excel·lent</em>). Per a usar-lo com a nota cal convertir-lo. Un criteri sense qualificar val 0, per davall del nivell 1: per això el <code>max(0;…)</code>.</p>
+<p><strong>Un criteri: de l'escala 1–4 a nota sobre 10</strong></p>
+<pre><code>=round(max(0;([[CA3_1]]-1)/3*10);1)
+</code></pre>
+<p>Nivell 1 → 0 · 2 → 3,3 · 3 → 6,7 · 4 → 10 · sense qualificar → 0.</p>
+<p><strong>La CE3 com a mitjana dels tres criteris</strong></p>
+<pre><code>=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+</code></pre>
+<p><strong>La CE3 amb pesos</strong> (30 / 30 / 40 %)</p>
+<pre><code>=round(max(0;([[CA3_1]]-1)/3*10)*0,3+max(0;([[CA3_2]]-1)/3*10)*0,3+max(0;([[CA3_3]]-1)/3*10)*0,4;1)
+</code></pre>
+<p><strong>Nombre de criteris assolits</strong> (nivell 3 o més)</p>
+<pre><code>=([[CA3_1]]&gt;=3)+([[CA3_2]]&gt;=3)+([[CA3_3]]&gt;=3)
+</code></pre>
+<p><strong>La CE3 amb mínim</strong>: si algun criteri no arriba a <em>Assolit</em>, com a màxim un 4</p>
+<pre><code>=if(min([[CA3_1]];[[CA3_2]];[[CA3_3]])&gt;=3;round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1);min(4;round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)))
+</code></pre>
+<div class="alert alert-warning" role="note">
+<p>⚠ Un resultat només es pot usar en una fórmula si té <strong>Número ID</strong>. Comproveu que el vostre Aules ho permet.</p>
+</div>
+<h4>FP · AFI · Gestió de la documentació jurídica i empresarial</h4>
+<p><strong>Un RA a partir dels seus criteris amb pesos</strong></p>
+<pre><code>=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
+</code></pre>
+<p><strong>Última evidència en un RA</strong></p>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
+</code></pre>
+<p><strong>70 % evidència final + 30 % procés</strong></p>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))
+</code></pre>
+<p><strong>Nota del mòdul amb mínim de 5 en cada RA</strong> (RA1 15 %, RA2 15 %, RA3 25 %, RA4 25 %, RA5 20 %)</p>
+<pre><code>=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])&gt;=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))
+</code></pre>
+<p><strong>Ajust professional limitat</strong> (com a màxim +1, només si el RA arriba a 4)</p>
+<pre><code>=if([[RA5_NOTA]]&gt;=4;[[RA5_NOTA]]+min([[RA5_AJUST]];1);[[RA5_NOTA]])
+</code></pre>
+<h4>ESPA · Àmbit cientificotecnològic, mòdul IV</h4>
+<p><strong>Compensació amb llindar entre CE8 i CE9</strong></p>
+<pre><code>=if(and([[CE8]]&gt;=4;[[CE9]]&gt;=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))
+</code></pre>
+<p><strong>Informe científic per criteris amb pesos</strong></p>
+<pre><code>=round([[CA2_2]]*0,3+[[CA2_3]]*0,35+[[CA3_4]]*0,15+[[CA4_3]]*0,2;1)
+</code></pre>
+<p><strong>Nota de l'àmbit</strong> (totes les CE pesen igual)</p>
+<pre><code>=average([[CE1]];[[CE2]];[[CE3]];[[CE4]];[[CE5]];[[CE6]];[[CE7]];[[CE8]];[[CE9]];[[CE10]];[[CE11]])
+</code></pre>
+<p><strong>Percentatge de lliuraments</strong> (ítem ocult)</p>
+<pre><code>=(([[CE2_T1]]&gt;0)+([[CE2_T2]]&gt;0)+([[CE2_T3]]&gt;0)+([[CE2_T4]]&gt;0))/4*10
+</code></pre>
+<p><strong>Alerta d'abandó</strong> (1 si ha lliurat menys de 3 de 4 tasques)</p>
+<pre><code>=if((([[CE2_T1]]&gt;0)+([[CE2_T2]]&gt;0)+([[CE2_T3]]&gt;0)+([[CE2_T4]]&gt;0))&lt;3;1;0)
+</code></pre>
+<p><strong>Alerta de dispersió entre grups</strong> (1 si la diferència supera 2 punts)</p>
+<pre><code>=if((max([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]])-min([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]]))&gt;2;1;0)
+</code></pre>
+<div class="alert alert-warning" role="note">
+<p>⚠ <strong>Límits.</strong> El resultat d'un element calculat queda sempre entre la seua qualificació mínima i màxima: un progrés negatiu es mostra com a 0 si el mínim és 0.</p>
+</div>
+</body>
+</html>

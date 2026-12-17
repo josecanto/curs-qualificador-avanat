@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>1 · Millora real o esforç al final? (AFI)</title>
+</head>
+<body>
+<p>La Laia cursa el CFGS d'Administració i Finances a distància i treballa a temps complet. Lliura de manera irregular, però les notes del mòdul de Gestió de la documentació jurídica i empresarial semblen anar a millor.</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>RA · evidència</th>
+<th>S3</th>
+<th>S6</th>
+<th>S9</th>
+<th>S12 (final)</th>
+<th>Càlcul actual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RA4 · Contracte de compravenda</td>
+<td>4</td>
+<td>—</td>
+<td>6</td>
+<td>8</td>
+<td>Evolutiu: la final</td>
+</tr>
+<tr>
+<td>RA2 · Recerca de normativa al BOE i al DOGV</td>
+<td>5</td>
+<td>6</td>
+<td>—</td>
+<td>7</td>
+<td>Mitjana</td>
+</tr>
+<tr>
+<td>RA1 · Qüestionari sobre administracions públiques</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>Mitjana</td>
+</tr>
+<tr>
+<td>RA5 · Instància i recurs administratiu</td>
+<td>—</td>
+<td>4</td>
+<td>—</td>
+<td>6</td>
+<td>Evolutiu: l'última</td>
+</tr>
+<tr>
+<td>RA3 · Estatuts i acta de constitució</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>Evolutiu: l'última</td>
+</tr>
+</tbody>
+</table></div>
+<div class="alert alert-info" role="note">
+<p>✋ <strong>La vostra lectura.</strong> La nota del mòdul és ≈ 6,4, tots els RA arriben a 5 i el RA4 passa de 4 a 8. Com valoreu la seua evolució?</p>
+</div>
+<details>
+<summary>Lectura pedagògica</summary>
+<ul>
+<li><strong>Esforç concentrat en RA4.</strong> De S9 a S12 puja 2 punts en una sola tasca; de S3 a S9 havia pujat 2 en sis setmanes.</li>
+<li><strong>RA1 en descens:</strong> 6 → 5 → 4 i rebot a 5. Descuida la part més teòrica.</li>
+<li><strong>No-lliuraments selectius:</strong> RA2 de S9 i RA5 de S3 i S9 buides.</li>
+</ul>
+<p><strong>La pregunta clau:</strong> el 8 final és fruit de l'aprenentatge del mòdul o d'un esforç concentrat al final? El nostre disseny ho incentiva?</p>
+<p><strong>Alternativa:</strong> 70 % evidència final + 30 % procés en RA4.</p>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]]*0,7+average([[RA4_T1]];[[RA4_T2]])*0,3;average([[RA4_T1]];[[RA4_T2]]))
+</code></pre>
+<p>Amb 4, 6 i 8: 8 × 0,7 + 5 × 0,3 = <strong>7,1</strong>.</p>
+</details>
+<div class="alert alert-primary" role="note">
+<p><strong>Debat.</strong> És més just el 70/30 que el 100 % evolutiu? Per a una alumna adulta que treballa, quin model té més sentit?</p>
+</div>
+</body>
+</html>

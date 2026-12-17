@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>5 · Quan el qualificador i la docent no coincideixen (AFI)</title>
+</head>
+<body>
+<p>La Joana fa setze anys que és professora d'FP. Ha muntat el qualificador del mòdul per RA amb la regla de la programació: <strong>cada RA ha d'arribar a 5 per a aprovar el mòdul</strong>.</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>RA</th>
+<th>Nota</th>
+<th>Pes</th>
+<th>Contribució</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RA1 · Administracions públiques</td>
+<td>8,4</td>
+<td>15 %</td>
+<td>1,26</td>
+</tr>
+<tr>
+<td>RA2 · Informació jurídica</td>
+<td>7,4</td>
+<td>15 %</td>
+<td>1,11</td>
+</tr>
+<tr>
+<td>RA3 · Documents societaris</td>
+<td>7,0</td>
+<td>25 %</td>
+<td>1,75</td>
+</tr>
+<tr>
+<td>RA4 · Contractació</td>
+<td>8,0</td>
+<td>25 %</td>
+<td>2,00</td>
+</tr>
+<tr>
+<td>RA5 · Documentació per a organismes públics</td>
+<td><strong>4,0</strong></td>
+<td>20 %</td>
+<td>0,80</td>
+</tr>
+<tr>
+<td><strong>Ponderada</strong></td>
+<td></td>
+<td></td>
+<td><strong>6,92</strong></td>
+</tr>
+<tr>
+<td><strong>Nota del mòdul</strong> (RA5 &lt; 5)</td>
+<td></td>
+<td></td>
+<td><strong>4</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="alert alert-secondary" role="note">
+<p><strong>El que sap la Joana.</strong> La Valentina ha tingut una situació familiar molt difícil al segon trimestre. Participa a les tutories col·lectives i ajuda companyes al fòrum. El descens de RA5 (emplenar impresos, terminis, signatura electrònica) coincideix amb les setmanes difícils.</p>
+<p>✋ <strong>Què faríeu?</strong> Penseu-ho abans d'obrir les opcions.</p>
+</div>
+<details>
+<summary>Les quatre opcions de la Joana</summary>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Opció</th>
+<th>Acció</th>
+<th>Avantatge</th>
+<th>Risc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Aplicar la regla. Mòdul no superat</td>
+<td>Coherència total</td>
+<td>Una alumna mereixedora no supera el mòdul per circumstàncies externes</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Ajust professional de +1 en RA5</td>
+<td>El judici docent complementa el sistema</td>
+<td>Cal documentar-ho molt bé</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Baixar el mínim a 4 per a tothom</td>
+<td>Equitatiu si hi ha més casos</td>
+<td>Canvia les regles a final de curs</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Proposar al departament una revisió per a casos excepcionals</td>
+<td>Solució col·legiada</td>
+<td>No resol el cas ara</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fórmula amb ajust limitat:</strong> <code>RA5_AJUST</code> val normalment 0 i mai pot sumar més d'un punt.</p>
+<pre><code>=if([[RA5_NOTA]]&gt;=4;[[RA5_NOTA]]+min([[RA5_AJUST]];1);[[RA5_NOTA]])
+</code></pre>
+<p>Amb l'ajust, RA5 = 5 i la nota del mòdul passaria a 7,12.</p>
+</details>
+<div class="alert alert-primary" role="note">
+<p><strong>Debat.</strong> El qualificador hauria de permetre un marge de judici professional? I en FP, on cada RA és una capacitat professional, té sentit?</p>
+<p><strong>El qualificador no substitueix el judici docent: el fa explícit, el complementa i li dona suport.</strong></p>
+</div>
+</body>
+</html>

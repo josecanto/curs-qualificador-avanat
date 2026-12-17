@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>4 · La competència que cada tutor avalua diferent (ESPA IV)</title>
+</head>
+<body>
+<p>El mòdul IV té quatre grups amb tutors diferents. La coordinació compara les mitjanes per CE al final del quadrimestre.</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>CE</th>
+<th>Grup A</th>
+<th>Grup B</th>
+<th>Grup C</th>
+<th>Grup D</th>
+<th>Mitjana</th>
+<th>Desviació típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CE1 · Resolució de problemes</td>
+<td>7,2</td>
+<td>6,8</td>
+<td>7,1</td>
+<td>7,0</td>
+<td>7,0</td>
+<td>0,17</td>
+</tr>
+<tr>
+<td>CE2 · Mètode científic</td>
+<td>6,1</td>
+<td>5,9</td>
+<td>6,3</td>
+<td>6,0</td>
+<td>6,1</td>
+<td>0,17</td>
+</tr>
+<tr>
+<td>CE5 · Solucions tecnològiques</td>
+<td>6,8</td>
+<td>7,2</td>
+<td>6,5</td>
+<td>7,1</td>
+<td>6,9</td>
+<td>0,32</td>
+</tr>
+<tr>
+<td>CE8 · Raonament matemàtic</td>
+<td>6,3</td>
+<td>6,1</td>
+<td>6,4</td>
+<td>6,2</td>
+<td>6,3</td>
+<td>0,13</td>
+</tr>
+<tr>
+<td><strong>CE7 · Sostenibilitat, salut i economia</strong></td>
+<td>5,8</td>
+<td>4,1</td>
+<td>7,2</td>
+<td>3,9</td>
+<td>5,3</td>
+<td><strong>1,55</strong></td>
+</tr>
+<tr>
+<td>CE11 · Cos humà i hàbits saludables</td>
+<td>7,8</td>
+<td>7,6</td>
+<td>7,9</td>
+<td>7,7</td>
+<td>7,8</td>
+<td>0,13</td>
+</tr>
+</tbody>
+</table></div>
+<div class="alert alert-info" role="note">
+<p>✋ <strong>La vostra lectura.</strong> La CE7 té la mitjana més baixa. Què en concloeu?</p>
+</div>
+<details>
+<summary>Lectura pedagògica</summary>
+<p>La clau és la <strong>desviació típica</strong>: 1,55 davant de 0,13–0,32. Una diferència de 3,3 punts entre grups del mateix mòdul no s'explica per l'alumnat:</p>
+<ul>
+<li><strong>criteris aplicats de manera diferent</strong> (la CE7 té cinc criteris molt amplis);</li>
+<li><strong>instrucció diferent</strong>: cada tutor posa l'accent en una part;</li>
+<li><strong>evidències diferents</strong>: un projecte en un grup, un qüestionari en un altre.</li>
+</ul>
+<p><strong>Conclusió:</strong> les notes de CE7 no són comparables fins que no hi haja un acord del departament. El qualificador ha revelat un problema de coordinació.</p>
+<p><strong>Ítem de control</strong> (ocult): val 1 si la diferència entre grups supera 2 punts.</p>
+<pre><code>=if((max([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]])-min([[CE7_GA]];[[CE7_GB]];[[CE7_GC]];[[CE7_GD]]))&gt;2;1;0)
+</code></pre>
+<p>Els parèntesis al voltant de la resta són imprescindibles.</p>
+</details>
+<div class="alert alert-primary" role="note">
+<p><strong>Debat.</strong> Si férem ara un acord de departament sobre la CE7, quin seria el primer punt?</p>
+</div>
+</body>
+</html>

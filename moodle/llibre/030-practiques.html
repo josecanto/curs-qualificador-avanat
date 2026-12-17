@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Quadern de pràctiques</title>
+</head>
+<body>
+<p class="text-muted">Activitats i exercicis</p>
+<p class="lead">Les activitats de les dues sessions i els exercicis de fórmules amb exemples d&#x27;Informàtica I, AFI i ESPA. Intenteu-los abans d&#x27;obrir la solució.</p>
+
+<h3>Sessió 1 · Activitats</h3>
+<h4>1.1 · Com useu ara el qualificador?</h4>
+<ol>
+<li>Com calculeu la nota final? <em>(mitjana de tasques · percentatges per tipus d'activitat · per criteris d'avaluació · altres)</em></li>
+<li>Com està organitzat el qualificador? <em>(per tasques · per temes o UT · per CE o RA · mixt)</em></li>
+<li>Els criteris d'avaluació de la vostra programació apareixen al qualificador? Useu fórmules o ítems manuals?</li>
+</ol>
+<h4>1.2 · Detectar problemes en un qualificador real</h4>
+<p>Observeu el qualificador de la <a href="006-sessio-1-4-analisi-d-un-qualificador-real_sub.html">Sessió 1</a> i trobeu-hi dos o tres problemes.</p>
+<div class="alert alert-info" role="note">
+<p>✋ <strong>Preguntes guia.</strong> Com està organitzat? Què s'avalua realment: tasques o criteris? Es veu el grau d'assoliment de cada CE o RA? Té en compte el progrés? És clar per a l'alumnat?</p>
+</div>
+<details>
+<summary>Comprovació</summary>
+<p>Està bé si heu trobat almenys tres d'estos problemes: organització per unitats, fragmentació, ús de la mitjana, compensació entre competències o RA, notes que l'alumnat no pot interpretar, agregacions incoherents.</p>
+</details>
+<h4>1.3 · Aprovaríeu este mòdul?</h4>
+<p>AFI, Gestió de la documentació jurídica i empresarial: UT1 6 · UT2 5 · UT3 7 · UT4 7 · Examen final 5 → <strong>aprova</strong>.
+Per RA: RA1, RA3 i RA4 bé; <strong>RA2 (informació jurídica) no assolit</strong>.</p>
+<p>Expliqueu en dues frases per què el qualificador diu una cosa i la realitat una altra.</p>
+<h3>Sessió 2 · Activitats de xat</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Activitat</th>
+<th>Què heu d'escriure al xat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1 · El vostre qualificador en una frase</td>
+<td>Una metàfora, una queixa o un orgull</td>
+</tr>
+<tr>
+<td>2.2 · Quina nota té en Carles en CE3?</td>
+<td>Informàtica I, pràctiques 4 · 6 · 8: la nota i la lògica</td>
+</tr>
+<tr>
+<td>2.3 · Quin model triaríeu?</td>
+<td>Acumulatiu, evolutiu o de suficiència, i per què, pensant en una matèria o mòdul vostre</td>
+</tr>
+<tr>
+<td>2.4 · Un criteri real</td>
+<td>Un criteri en llengua natural (p. ex. «per a aprovar el mòdul cal superar tots els RA»)</td>
+</tr>
+<tr>
+<td>2.5 · Quina eina triaríeu?</td>
+<td>Rúbrica, resultats o activitats separades per a una activitat vostra que avalue diversos criteris, i per què</td>
+</tr>
+<tr>
+<td>2.5 · Quin patró veieu més?</td>
+<td>«El patró que més he vist és el ___, sobretot en…»</td>
+</tr>
+</tbody>
+</table></div>
+<div class="alert alert-info" role="note">
+<p>✋ <strong>Activitat 2.4: classifiqueu el vostre criteri.</strong> És de <strong>mínim</strong> (un llindar que no es pot compensar) o de <strong>compensació</strong> (com es combinen dues competències o RA)?</p>
+</div>
+<h3>Exercicis de fórmules</h3>
+<p>Escriviu les fórmules amb la sintaxi d'Aules: <code>;</code> entre arguments i coma decimal. Teniu la <a href="019-formules.html">guia de fórmules</a> i els <a href="025-referents.html">referents d'avaluació</a> a mà.</p>
+<h4>Exercici 1 · Una CE a partir dels seus criteris (Informàtica I)</h4>
+<p>La nota de la CE3 (programació) és la mitjana dels seus tres criteris: <code>CA3_1</code>, <code>CA3_2</code> i <code>CA3_3</code>.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
+</code></pre>
+<p>Amb 6, 7 i 8 dona 7.</p>
+</details>
+<h4>Exercici 2 · La millor de tres pràctiques (Informàtica I)</h4>
+<p>La nota del criteri 3.3 és la millor de les pràctiques <code>CE3_P1</code>, <code>CE3_P2</code> i <code>CE3_PFINAL</code>.</p>
+<p><em>Pista:</em> hi ha una funció que retorna el valor més alt.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
+</code></pre>
+</details>
+<h4>Exercici 3 · L'última evidència d'un RA (AFI)</h4>
+<p>Si <code>RA4_FINAL</code> té nota, és la nota del RA4. Si no, la mitjana de <code>RA4_T1</code> i <code>RA4_T2</code>.</p>
+<p><em>Pista:</em> una tasca sense nota val 0 dins de la fórmula.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
+</code></pre>
+<p>Amb 4, 6 i 8 dona 8. Si la final està buida, dona 5.</p>
+</details>
+<h4>Exercici 4 · Mínim per RA (AFI)</h4>
+<p>La nota del mòdul és la ponderada dels RA (RA1 15 %, RA2 15 %, RA3 25 %, RA4 25 %, RA5 20 %) si tots arriben a 5. Si algun no hi arriba, com a màxim un 4.</p>
+<p><em>Pista:</em> <code>min(...)</code> dona el RA més baix.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=if(min([[RA1]];[[RA2]];[[RA3]];[[RA4]];[[RA5]])&gt;=5;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2;min(4;[[RA1]]*0,15+[[RA2]]*0,15+[[RA3]]*0,25+[[RA4]]*0,25+[[RA5]]*0,2))
+</code></pre>
+<p>Tots els RA a 8 menys RA5 = 4 → ponderada 7,2, però la nota del mòdul és 4.</p>
+</details>
+<h4>Exercici 5 · Compensació amb llindar (ESPA)</h4>
+<p>CE8 i CE9 es fan mitjana si totes dues arriben a 4; si no, compta la més baixa.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=if(and([[CE8]]&gt;=4;[[CE9]]&gt;=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))
+</code></pre>
+<p>7 i 6 → 6,5 · 9 i 2 → 2.</p>
+</details>
+<h4>Exercici 6 · Percentatge de lliuraments (ESPA)</h4>
+<p>Un ítem ocult que diga, sobre 10, quina part de les quatre tasques <code>CE2_T1</code>…<code>CE2_T4</code> s'ha lliurat.</p>
+<p><em>Pista:</em> una comparació com <code>[[CE2_T1]]&gt;0</code> val 1 si és certa.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=(([[CE2_T1]]&gt;0)+([[CE2_T2]]&gt;0)+([[CE2_T3]]&gt;0)+([[CE2_T4]]&gt;0))/4*10
+</code></pre>
+<p>Dues tasques de quatre → 5. Totes → 10.</p>
+</details>
+<h4>Exercici 7 · Resultats: de l'escala a la nota (Informàtica I)</h4>
+<p>Els criteris <code>CA3_1</code>, <code>CA3_2</code> i <code>CA3_3</code> es qualifiquen com a <strong>resultats</strong> amb una escala de 4 nivells (1 = No assolit … 4 = Excel·lent). Calculeu la CE3 sobre 10 com a mitjana dels tres criteris: el nivell 1 ha de valdre 0 i el 4, 10, i un criteri sense qualificar no ha de donar un valor negatiu.</p>
+<p><em>Pista:</em> <code>([[CA3_1]]-1)/3*10</code> passa de l'escala 1–4 a 0–10.</p>
+<details>
+<summary>Solució</summary>
+<pre><code>=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+</code></pre>
+<p>Nivells 3, 4 i 2 → 6,7. Tots al nivell 1 → 0. Tots al 4 → 10.</p>
+</details>
+<h4>Exercici 8 · Troba l'error</h4>
+<ol>
+<li><code>=average([[CA1_1]],[[CA1_2]])</code></li>
+<li><code>=if([[RA5]]-[[RA4]]&gt;2;1;0)</code></li>
+<li><code>if(min([[RA1]];[[RA2]])&gt;=5;1;0)</code></li>
+<li><code>=max([CE3_P1];[CE3_P2])</code></li>
+<li><code>=average([[CA1.1]];[[CA1.2]])</code></li>
+<li><code>=([[CA3_1]]-1)/3*10</code> (el criteri és un resultat amb escala 1–4)</li>
+</ol>
+<details>
+<summary>Solució</summary>
+<ol>
+<li>Separa amb comes: ha de ser <code>;</code>.</li>
+<li>Falten parèntesis: <code>([[RA5]]-[[RA4]])&gt;2</code>.</li>
+<li>Falta el <code>=</code> del principi.</li>
+<li>Els claudàtors han de ser dobles.</li>
+<li>Un ID amb punts no és recomanable: useu <code>CA1_1</code>.</li>
+<li>Sense <code>max(0;…)</code>, un criteri sense qualificar val 0 i dona −3,3: <code>=max(0;([[CA3_1]]-1)/3*10)</code>.</li>
+</ol>
+</details>
+<h3>Autoavaluació</h3>
+<details>
+<summary>1. Què s'avalua en Batxillerat i ESPA, i què en FP?</summary>
+<p>En Batxillerat i ESPA, el grau d'assoliment de les competències específiques a través dels seus criteris. En FP, el dels resultats d'aprenentatge a través dels seus criteris.</p>
+</details>
+<details>
+<summary>2. Per què la mitjana de 4, 6 i 8 no reflecteix el grau d'assoliment actual?</summary>
+<p>Perquè dona el mateix pes als errors inicials que a l'evidència final: mesura el passat, no el progrés.</p>
+</details>
+<details>
+<summary>3. Com es pot qualificar per criteris si una tasca n'evidencia tres?</summary>
+<p>Amb un ítem manual per criteri i la CE o el RA calculats a partir d'ells.</p>
+</details>
+<details>
+<summary>4. Què heu de fer abans d'escriure qualsevol fórmula?</summary>
+<p>Dissenyar la nomenclatura d'IDs i assignar el Número ID a tots els ítems que usarà la fórmula.</p>
+</details>
+<details>
+<summary>5. Quin patró és especialment important en l'alumnat adult a distància?</summary>
+<p>L'abandó silenciós: descens de les notes seguit de no-lliuraments. Cal un contacte personal i immediat.</p>
+</details>
+<details>
+<summary>6. Una rúbrica envia cada fila al qualificador? Quina eina sí que ho fa?</summary>
+<p>No: dona una sola nota a l'activitat. Els <strong>resultats</strong> creen un ítem del qualificador per criteri; si no estan habilitats, es fan servir ítems manuals.</p>
+</details>
+</body>
+</html>

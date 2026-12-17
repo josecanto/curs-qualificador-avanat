@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>5 · Calcular la CE o el RA a partir dels criteris</title>
+</head>
+<body>
+<p>Arriben els criteris com a resultats o com a <strong>ítems manuals</strong> (columnes del qualificador no vinculades a cap activitat), la competència es calcula a partir d'ells. Amb ítems manuals, amb notes de 0 a 10:</p>
+<p><strong>Una CE com a mitjana dels seus criteris</strong></p>
+<pre><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])
+</code></pre>
+<p><strong>Amb resultats</strong> (escala de 1 a 4): cal convertir-la a nota sobre 10, de manera que el nivell 1 valga 0 i el 4 valga 10.</p>
+<pre><code>=round(average(max(0;([[CA3_1]]-1)/3*10);max(0;([[CA3_2]]-1)/3*10);max(0;([[CA3_3]]-1)/3*10));1)
+</code></pre>
+<p><code>([[CA3_1]]-1)/3*10</code> passa de l'escala 1–4 a 0–10. El <code>max(0;…)</code> hi és perquè un criteri sense qualificar val 0, per davall del nivell 1. Amb nivells 3, 4 i 2 dona 6,7.</p>
+<p><strong>Un RA amb criteris que no pesen igual</strong> (es dona més pes a emplenar el model, 4.e)</p>
+<pre><code>=round([[RA4_A]]*0,1+[[RA4_B]]*0,1+[[RA4_C]]*0,1+[[RA4_D]]*0,15+[[RA4_E]]*0,25+[[RA4_F]]*0,15+[[RA4_G]]*0,05+[[RA4_H]]*0,1;1)
+</code></pre>
+<div class="alert alert-success" role="note">
+<p>Una mitjana ponderada simple també es pot fer sense fórmula, amb l'agregació <strong>Mitjana ponderada de qualificacions</strong> de la categoria. La fórmula és necessària quan hi ha condicions.</p>
+</div>
+<h4>Altres usos dels ítems manuals</h4>
+<ul>
+<li><strong>Progrés:</strong> <code>=if(and([[CE3_P1]]&gt;0;[[CE3_PFINAL]]&gt;0);round([[CE3_PFINAL]]-[[CE3_P1]];1);0)</code></li>
+<li><strong>Ajust professional</strong> limitat a un punt, documentat i visible.</li>
+<li><strong>Control</strong> (ocults a l'alumnat): percentatge de lliuraments, dispersió entre grups.</li>
+</ul>
+</body>
+</html>

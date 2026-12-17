@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>5 · Si la fórmula no funciona</title>
+</head>
+<body>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Causa probable</th>
+<th>Solució</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error en desar la fórmula</td>
+<td>Un ID mal escrit (majúscula, espai, punt)</td>
+<td>Copieu l'ID del camp <em>Número ID</em> i enganxeu-lo</td>
+</tr>
+<tr>
+<td>Error en desar la fórmula</td>
+<td>Falta el <code>=</code> o heu posat claudàtors simples</td>
+<td><code>=</code> al principi i <code>[[ID]]</code></td>
+</tr>
+<tr>
+<td>Error de «multiplicació implícita»</td>
+<td>Arguments separats amb comes</td>
+<td>Separeu amb <code>;</code></td>
+</tr>
+<tr>
+<td>La fórmula no s'accepta</td>
+<td><code>ISBLANK</code>, <code>NOT</code>, <code>&lt;&gt;</code> o textos</td>
+<td>Useu <code>[[X]]&gt;0</code> i retorneu números</td>
+</tr>
+<tr>
+<td>Resultat absurd en una condició</td>
+<td>Comparació sense parèntesis</td>
+<td><code>([[A]]-[[B]])&gt;2</code></td>
+</tr>
+<tr>
+<td>Resultat estrany amb no-lliuraments</td>
+<td>La nota buida compta com a 0</td>
+<td>Afegiu una condició <code>[[X]]&gt;0</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="alert alert-success" role="note">
+<p><strong>Abans d'usar-la amb alumnat real</strong>, proveu la fórmula al curs de proves amb casos extrems: totes les notes, alguna buida, un RA per davall de 5.</p>
+</div>
+</body>
+</html>

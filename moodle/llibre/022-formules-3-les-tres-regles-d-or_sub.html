@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>3 · Les tres regles d'or</title>
+</head>
+<body>
+<h4>1. Separeu sempre amb punt i coma</h4>
+<p>Amb la interfície en valencià, la coma és el separador decimal. Si separeu amb comes, Aules les llig com a decimals i la fórmula dona error.</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>❌ Incorrecte</th>
+<th>✓ Correcte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=average([[CA1_1]],[[CA1_2]])</code></td>
+<td><code>=average([[CA1_1]];[[CA1_2]])</code></td>
+</tr>
+<tr>
+<td><code>=if([[RA5]]&gt;=5,[[RA5]],0)</code></td>
+<td><code>=if([[RA5]]&gt;=5;[[RA5]];0)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Els decimals podeu escriure'ls amb coma (<code>0,7</code>); el punt (<code>0.7</code>) també s'accepta.</p>
+<h4>2. Una nota buida val 0</h4>
+<p>Una tasca sense qualificar compta com a 0 dins de la fórmula. Per a preguntar «té nota?», useu <code>[[X]]&gt;0</code>:</p>
+<pre><code>=if([[CE3_PFINAL]]&gt;0;[[CE3_PFINAL]];[[CE3_P2]])
+</code></pre>
+<p>Si totes les notes que usa la fórmula estan buides, el resultat també queda buit.</p>
+<h4>3. Poseu parèntesis a les comparacions</h4>
+<p>Aules fa les comparacions <strong>abans</strong> que les sumes i les restes. <code>[[A]]-[[B]]&gt;2</code> es calcula com <code>[[A]]-([[B]]&gt;2)</code>, i el resultat és absurd.</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>❌ Incorrecte</th>
+<th>✓ Correcte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=if([[RA5]]-[[RA4]]&gt;2;1;0)</code></td>
+<td><code>=if(([[RA5]]-[[RA4]])&gt;2;1;0)</code></td>
+</tr>
+</tbody>
+</table></div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>2 · Tres models de càlcul</title>
+</head>
+<body>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Model</th>
+<th>Lògica</th>
+<th>En Carles (4 · 6 · 8)</th>
+<th>Risc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acumulatiu</strong></td>
+<td>Totes les evidències valen igual</td>
+<td>6</td>
+<td>Amaga el progrés</td>
+</tr>
+<tr>
+<td><strong>Evolutiu</strong></td>
+<td>L'última evidència és el grau d'assoliment actual</td>
+<td>8</td>
+<td>Premia qui només treballa al final</td>
+</tr>
+<tr>
+<td><strong>Suficiència</strong></td>
+<td>La final, si abans hi ha un mínim</td>
+<td>8</td>
+<td>Cal fixar bé el mínim</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Acumulatiu</strong></p>
+<pre><code>=average([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])
+</code></pre>
+<p><strong>Evolutiu</strong>: si la pràctica final té nota, val la final; si no, la segona.</p>
+<pre><code>=if([[CE3_PFINAL]]&gt;0;[[CE3_PFINAL]];[[CE3_P2]])
+</code></pre>
+<p><strong>Suficiència</strong>: la final, si la mitjana de les anteriors arriba a 5.</p>
+<pre><code>=if(average([[CE3_P1]];[[CE3_P2]])&gt;=5;[[CE3_PFINAL]];[[CE3_P2]])
+</code></pre>
+<h4>Un exemple complet en FP</h4>
+<p>AFI, Gestió de la documentació jurídica i empresarial, <strong>RA4</strong> (emplenar els models de contractació privats):</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>ID a Aules</th>
+<th>Evidència</th>
+<th>Quan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RA4_T1</code></td>
+<td>Contracte de compravenda</td>
+<td>Setmana 4</td>
+</tr>
+<tr>
+<td><code>RA4_T2</code></td>
+<td>Contracte d'arrendament</td>
+<td>Setmana 8</td>
+</tr>
+<tr>
+<td><code>RA4_FINAL</code></td>
+<td>Dossier de contractes signats digitalment</td>
+<td>Setmana 12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>En llengua natural:</strong> si ha presentat el dossier final, és el que representa el grau d'assoliment del RA4; si no, la mitjana dels dos contractes.</p>
+<pre><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))
+</code></pre>
+<div class="alert alert-success" role="note">
+<p>La pregunta no és quina fórmula és millor, sinó <strong>quin model reflecteix la vostra concepció de l'avaluació</strong>. I ha d'estar a la programació abans de començar.</p>
+</div>
+</body>
+</html>

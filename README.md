@@ -55,9 +55,28 @@ En acabar el taller, les persones participants sabran:
 | [`captures.md`](captures.md) | Llista de captures d'Aules: fetes i pendents |
 | [`bibliografia.md`](bibliografia.md) | Dossier bibliogràfic sobre formació a distància (CEFIRE, 23/09/2025) |
 | [`aula/`](aula/index.html) | **Materials HTML per a l'alumnat del taller**: portada, Sessió 1, Sessió 2, guia de fórmules, quadern de pràctiques, casos pràctics, treball en línia i fitxa resum |
+| [`moodle/`](moodle/) | **ZIP per a importar el material de l'alumnat com a recurs Llibre de Moodle** (`llibre-qualificador-avancat-ceedcv.zip`, 39 capítols) i els HTML que el formen |
+| `eines/genera-llibre-moodle.py` | Genera el ZIP del llibre a partir de `aula/src/*.md` |
+| `eines/comprova-llibre-moodle.py` | Comprova el ZIP amb les regles de l'importador de Moodle |
 | `eines/md2html.py` | Regenera `text-formador.html` a partir de `text-formador.md` |
 | `eines/genera-aula.py` | Regenera `aula/*.html` a partir de `aula/src/*.md` (cal `pip install markdown`) |
 | `eines/prova-formules/` | Executa les fórmules amb el motor de càlcul de Moodle (`formules.json` genèriques, `formules-ceedcv.json` d'esta versió) |
+
+## Importar el material com a Llibre de Moodle
+
+1. Al curs, **Afig una activitat o un recurs → Llibre**. Poseu-li un nom (p. ex. «El qualificador avançat d'Aules al CEEDCV») i deseu.
+2. Dins del llibre, al menú d'**Administració del llibre**, trieu **Importa capítol**.
+3. **Tipus:** «Cada fitxer HTML representa un capítol». Pugeu `moodle/llibre-qualificador-avancat-ceedcv.zip` i premeu **Importa**.
+
+El llibre queda amb 9 capítols i 30 subcapítols (els noms de fitxer acaben en `_sub`). L'importador converteix els enllaços entre capítols i incorpora la imatge. Les pàgines no porten JavaScript ni fulls d'estil: usen l'aspecte del tema de Moodle. El **treball en línia** apareix com a llista de preguntes, perquè les plantilles interactives de `aula/` no funcionen dins d'un llibre: l'alumnat les respon en un document i les pugen a una tasca.
+
+Per a regenerar-lo després de canviar `aula/src/`:
+
+```bash
+python3 eines/genera-llibre-moodle.py && python3 eines/comprova-llibre-moodle.py
+```
+
+> ⚠ El ZIP s'ha comprovat amb les regles de l'importador de Moodle 4.5 (títols, ordre, subcapítols, enllaços, imatges), però **no s'ha provat important-lo a l'Aules del CEEDCV**. Reviseu el llibre després d'importar-lo.
 
 ## Abans de començar: coses que cal fer i verificar
 

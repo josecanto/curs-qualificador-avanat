@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Fitxa resum</title>
+</head>
+<body>
+<p class="text-muted">Per a tindre a mà</p>
+<p class="lead">Tot el taller en un full, per a imprimir o tindre oberta mentre treballeu al qualificador.</p>
+
+<h3>La idea en una frase</h3>
+<div class="alert alert-success" role="note">
+<p><strong>No avaluem activitats: avaluem el grau d'assoliment de les competències específiques o dels resultats d'aprenentatge, a través dels seus criteris.</strong> Automatitzar és fer explícites les decisions pedagògiques. La mitjana mesura el passat, no el progrés.</p>
+</div>
+<h3>1 · Organitzeu pels referents d&#x27;avaluació</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Ensenyament</th>
+<th>Categories</th>
+<th>Ítems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batxillerat · Informàtica I</td>
+<td><code>CE1</code>–<code>CE4</code></td>
+<td><code>CA1_1</code>…<code>CA4_3</code></td>
+</tr>
+<tr>
+<td>FP · AFI · GDJE</td>
+<td><code>RA1</code>–<code>RA5</code></td>
+<td><code>RA1_A</code>…<code>RA5_K</code></td>
+</tr>
+<tr>
+<td>ESPA · ACT mòdul IV</td>
+<td><code>CE1</code>–<code>CE11</code></td>
+<td><code>CA1_1</code>…<code>CA11_4</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Les tasques són <strong>evidències</strong> de criteris, no unitats d'avaluació.</p>
+<h3>2 · Trieu el model de càlcul</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Model</th>
+<th>Lògica</th>
+<th>4 · 6 · 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acumulatiu</td>
+<td>Tot compta igual</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Evolutiu</td>
+<td>L'última evidència és el grau d'assoliment</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Suficiència</td>
+<td>La final, si abans hi ha un mínim (≥ 5)</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3 · Números ID</h3>
+<ul>
+<li><code>CE1</code>, <code>RA4</code> per a categories; <code>CA1_3</code>, <code>RA4_E</code> per a criteris; <code>CE3_PFINAL</code>, <code>RA4_T2</code> per a evidències.</li>
+<li>Majúscules i guió baix; sense espais, accents ni punts.</li>
+<li>Claudàtors <strong>dobles</strong> només dins de la fórmula.</li>
+<li>Dissenyeu-los <strong>abans</strong> de crear els ítems.</li>
+</ul>
+<h3>4 · Fórmules essencials</h3>
+<p><strong>Regles:</strong> <code>;</code> entre arguments · coma decimal · nota buida = 0 · parèntesis a les comparacions.</p>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Decisió</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CE a partir dels criteris</td>
+<td><code>=average([[CA3_1]];[[CA3_2]];[[CA3_3]])</code></td>
+</tr>
+<tr>
+<td>Última evidència</td>
+<td><code>=if([[RA4_FINAL]]&gt;0;[[RA4_FINAL]];average([[RA4_T1]];[[RA4_T2]]))</code></td>
+</tr>
+<tr>
+<td>Millor de tres</td>
+<td><code>=max([[CE3_P1]];[[CE3_P2]];[[CE3_PFINAL]])</code></td>
+</tr>
+<tr>
+<td>Compensació (llindar 4)</td>
+<td><code>=if(and([[CE8]]&gt;=4;[[CE9]]&gt;=4);([[CE8]]+[[CE9]])/2;min([[CE8]];[[CE9]]))</code></td>
+</tr>
+<tr>
+<td>Mínim per RA</td>
+<td><code>=if(min([[RA1]];…;[[RA5]])&gt;=5;ponderada;min(4;ponderada))</code></td>
+</tr>
+<tr>
+<td>Lliuraments (sobre 10)</td>
+<td><code>=(([[T1]]&gt;0)+([[T2]]&gt;0)+([[T3]]&gt;0)+([[T4]]&gt;0))/4*10</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ruta:</strong> Qualificacions → Configuració del butlletí d'avaluació → Afig un element de qualificació → ⋯ → <strong>Edita el càlcul</strong>.</p>
+<h3>5 · Una activitat, diversos criteris</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Eina</th>
+<th>Al qualificador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rúbrica o guia</td>
+<td><strong>Una sola nota</strong> (el detall és per a l'alumne)</td>
+</tr>
+<tr>
+<td><strong>Resultats</strong></td>
+<td><strong>Un ítem per criteri</strong> (escala 1–4)</td>
+</tr>
+<tr>
+<td>Una activitat per criteri</td>
+<td>Una nota per activitat</td>
+</tr>
+<tr>
+<td>Competències</td>
+<td>Res: només seguiment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Resultat → nota sobre 10: <code>=round(max(0;([[CA3_1]]-1)/3*10);1)</code></p>
+<p><strong>Ítems manuals:</strong></p>
+<ol>
+<li><strong>Un ítem per criteri</strong> si no hi ha resultats.</li>
+<li><strong>Progrés</strong> (final − inicial, o normalitzat).</li>
+<li><strong>Ajust professional</strong> limitat (màxim +1), documentat i visible.</li>
+<li><strong>Control</strong> ocult: lliuraments, dispersió entre grups.</li>
+</ol>
+<h3>6 · Patrons d&#x27;alarma</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Patró</th>
+<th>Exemple</th>
+<th>Què fer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descens i abandó</td>
+<td>7 · 4 · — · —</td>
+<td>Missatge personal <strong>ja</strong></td>
+</tr>
+<tr>
+<td>Estable sense millora</td>
+<td>6 · 6 · 6</td>
+<td>Proposar una ampliació</td>
+</tr>
+<tr>
+<td>Descompensat amb bona mitjana</td>
+<td>CE1 8 · CE8 3</td>
+<td>Intervenir en la CE feble</td>
+</tr>
+<tr>
+<td>Patró de grup</td>
+<td>Una CE baixa o diferent entre tutors</td>
+<td>Revisar instrucció i coordinació</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7 · Què mostrar i què amagar</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Mostrar</th>
+<th>Amagar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nota per CE o RA i nota final</td>
+<td>Ítems de càlcul intermedis</td>
+</tr>
+<tr>
+<td>Nota de cada activitat i feedback</td>
+<td>Criteris desglossats (fins al feedback)</td>
+</tr>
+<tr>
+<td>Criteris i pesos a la guia</td>
+<td>Ítems d'ajust i de control</td>
+</tr>
+</tbody>
+</table></div>
+<p>Amagar un ítem <strong>no</strong> trenca la fórmula.</p>
+<h3>8 · Errors típics</h3>
+<div class="table-responsive"><table class="table table-bordered generaltable">
+<thead>
+<tr>
+<th>Problema</th>
+<th>Solució</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error en desar la fórmula</td>
+<td>Copieu l'ID del camp <em>Número ID</em>; reviseu <code>=</code> i <code>[[ ]]</code></td>
+</tr>
+<tr>
+<td>Error de «multiplicació implícita»</td>
+<td>Heu separat amb comes: useu <code>;</code></td>
+</tr>
+<tr>
+<td>La condició dona un resultat absurd</td>
+<td>Parèntesis: <code>([[A]]-[[B]])&gt;2</code></td>
+</tr>
+<tr>
+<td>Resultat estrany amb no-lliuraments</td>
+<td>La nota buida compta com a 0: useu <code>[[X]]&gt;0</code></td>
+</tr>
+</tbody>
+</table></div>
+</body>
+</html>
